@@ -1,18 +1,21 @@
 import { auth, signIn } from '@/auth'
 import AppLogo from '@/components/ui/AppLogo'
 import GoogleSignupButton from '@/components/ui/GoogleSignupButton'
+import { prisma } from '@/lib/prisma'
 import { redirect } from 'next/navigation'
 
 const page = async () => {
   const session = await auth()
 
   if (session?.user) {
-    redirect("/dashboard")
+    const user = await prisma.user.findUnique({where: {id: session?.user?.id}})
+    const redirectUrl = user?.username ? "/dashboard" : "/onboarding"
+    redirect(redirectUrl)
   }
 
   const handleAuth = async () => {
     "use server"
-    await signIn("google", { redirectTo: "/dashboard" })
+    await signIn("google", { redirectTo: "/onboarding" })
   }
   
   return (
@@ -22,17 +25,17 @@ const page = async () => {
 
         <div className='mt-6'>
           <p className='text-xl font-semibold text-foreground'>Welcome to Testas</p>
-          <p className='mt-1 text-sm text-muted'>
+          <p className='mt-1 text-sm text-muted-foreground'>
             Sign in to create campaigns and earn credits
           </p>
         </div>
 
         <div className='mt-8 w-full rounded-xl border border-border bg-card p-6'>
           <form action={handleAuth}>
-            <GoogleSignupButton fullWidth />
+            <GoogleSignupButton type={"submit"} />
           </form>
 
-          <p className='mt-4 text-xs text-muted'>
+          <p className='mt-4 text-xs text-muted-foreground'>
             By continuing, you agree to our{' '}
             <a href='/terms' className='underline hover:text-foreground'>
               Terms

@@ -1,15 +1,14 @@
 import { Play } from 'lucide-react'
 import HeroEyebrowBadge from './HeroEyebrowBadge'
-import Button from '../../ui/Button'
+import {Button} from '../../ui/button'
 import GoogleSignupButton from '../../ui/GoogleSignupButton'
-import HeroStats from './HeroStats'
 import { signIn } from '@/auth'
 import Link from 'next/link'
 
 const Hero = async () => {
   const handleAuth = async () => {
     "use server"
-    await signIn("google", {redirectTo: "/dashboard"})
+    await signIn("google", {redirectTo: "/auth"})
   }
 
   return (
@@ -43,7 +42,7 @@ const Hero = async () => {
 
           {/* Subtext */}
           <p
-            className="text-base md:text-lg max-w-2xl mt-6 leading-relaxed text-muted"
+            className="text-base md:text-lg max-w-2xl mt-6 leading-relaxed text-muted-foreground"
           >
             Create testing campaigns, earn credits by testing other apps, and meet Google
             Play closed testing requirements — all in one place.
@@ -59,15 +58,8 @@ const Hero = async () => {
             </Link>
 
             <form action={handleAuth}>
-              <GoogleSignupButton fullWidth />
+              <GoogleSignupButton type={"submit"} />
             </form>
-          </div>
-
-          {/* Stats */}
-          <div
-            className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm mt-12 text-muted"
-          >
-            <HeroStats />
           </div>
         </div>
       </div>

@@ -14,7 +14,7 @@ const WhyTestasCard = ({ icon, title, description }: WhyTestasCardProps) => {
         <h3 className="font-semibold text-foreground mb-1.5">
           {title}
         </h3>
-        <p className="text-sm text-muted leading-relaxed">
+        <p className="text-sm text-muted-foreground leading-relaxed">
           {description}
         </p>
       </div>

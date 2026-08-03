@@ -1,13 +1,9 @@
 import React from 'react'
-import Button from './Button'
+import {Button} from './button'
 
-interface GoogleSignupButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  fullWidth?: boolean
-}
-
-const GoogleSignupButton = ({ fullWidth = false, ...props }: GoogleSignupButtonProps) => {
+const GoogleSignupButton = ({ ...props }) => {
   return (
-    <Button variant='secondary' fullWidth={fullWidth} {...props}>
+    <Button variant='secondary' {...props}>
       <svg className="w-4 h-4" viewBox="0 0 24 24">
         <path fill="#4285F4" d="M23.49 12.27c0-.82-.07-1.6-.2-2.36H12v4.47h6.47c-.28 1.5-1.13 2.77-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.74z" />
         <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.11 0-5.75-2.1-6.69-4.92H1.3v3.09C3.26 21.3 7.3 24 12 24z" />

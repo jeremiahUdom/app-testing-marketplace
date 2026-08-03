@@ -9,7 +9,30 @@
 * 🟢 You can import this file directly.
 */
 
+export const CampaignStatus = {
+  OPEN: 'OPEN',
+  FULL: 'FULL',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type CampaignStatus = (typeof CampaignStatus)[keyof typeof CampaignStatus]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const ParticipantStatus = {
+  JOINED: 'JOINED',
+  FEEDBACK_SUBMITTED: 'FEEDBACK_SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type ParticipantStatus = (typeof ParticipantStatus)[keyof typeof ParticipantStatus]
+
+
+export const TransactionType = {
+  CREATE_CAMPAIGN: 'CREATE_CAMPAIGN',
+  TESTER_REWARD: 'TESTER_REWARD',
+  CAMPAIGN_REFUND: 'CAMPAIGN_REFUND'
+} as const
+
+export type TransactionType = (typeof TransactionType)[keyof typeof TransactionType]

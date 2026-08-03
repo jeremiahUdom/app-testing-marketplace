@@ -11,9 +11,9 @@ const HowItWorksCard = ({ icon, number, description }: HowItWorksCardProps) => {
         <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-primary/10 text-primary">
           {icon}
         </div>
-        <span className="text-sm font-mono text-muted">{number}</span>
+        <span className="text-sm font-mono text-muted-foreground">{number}</span>
       </div>
-      <p className="text-sm text-muted leading-relaxed">
+      <p className="text-sm text-muted-foreground leading-relaxed">
         {description}
       </p>
     </div>

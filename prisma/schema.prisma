@@ -18,15 +18,17 @@ model User {
   email         String    @unique
   emailVerified DateTime?
   image         String?
-  username      String    @unique
-  credits       String
+  username      String?   @unique
+  credits       Int       @default(0)
 
   accounts      Account[]
   sessions      Session[]
   // Optional for WebAuthn support
   Authenticator Authenticator[]
 
-  campaign Campaign[]
+  createdCampaigns       Campaign[]
+  campaignParticipations CampaignParticipant[]
+  transactions           CreditTransaction[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -88,19 +90,96 @@ model Authenticator {
 }
 
 model Campaign {
-  id               String  @id @default(cuid())
+  id               String         @id @default(cuid())
   title            String
   description      String
-  testLink         String
+  appLink          String
   testInstructions String?
-  testasNeeded     Int
-  status           String
-  creditsDeposited String
-  creditsRemaining String
+  testersNeeded    Int
+  status           CampaignStatus @default(OPEN)
+  rewardPerTester  Int
+  creditsDeposited Int
+  creditsRemaining Int
 
-  createdAt DateTime @default(now())
+  deadline  DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  creatorId String
+  creator   User   @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+
+  campaignParticipants CampaignParticipant[]
+
+  @@index([creatorId])
+  @@index([status])
+}
+
+model CampaignParticipant {
+  id             String            @id @default(cuid())
+  creditsAwarded Int               @default(0)
+  status         ParticipantStatus @default(JOINED)
+
+  joinedAt  DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user   User?   @relation(fields: [userId], references: [id])
-  userId String?
+  // FKs
+  campaignId String
+  userId     String
+
+  feedbacks Feedback[]
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, userId])
+  @@index([campaignId])
+  @@index([userId])
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  comment   String
+  createdAt DateTime @default(now())
+
+  // FKs
+  campaignParticipantId String
+
+  campaignParticipant CampaignParticipant @relation(fields: [campaignParticipantId], references: [id], onDelete: Cascade)
+
+  @@index([campaignParticipantId])
+}
+
+model CreditTransaction {
+  id          String          @id @default(cuid())
+  amount      Int
+  description String?
+  type        TransactionType
+  createdAt   DateTime        @default(now())
+
+  // FKs
+  userId String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+enum CampaignStatus {
+  OPEN
+  FULL
+  COMPLETED
+  CANCELLED
+}
+
+enum ParticipantStatus {
+  JOINED
+  FEEDBACK_SUBMITTED
+  APPROVED
+  REJECTED
+}
+
+enum TransactionType {
+  CREATE_CAMPAIGN
+  TESTER_REWARD
+  CAMPAIGN_REFUND
 }

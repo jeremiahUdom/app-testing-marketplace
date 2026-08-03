@@ -50,10 +50,10 @@ const CampaignCard = ({ campaign }: CampaignCardProps) => {
       </div>
 
       {/* Description */}
-      <p className="text-sm text-muted leading-relaxed mb-5">{description}</p>
+      <p className="text-sm text-muted-foreground leading-relaxed mb-5">{description}</p>
 
       {/* Testers / slots */}
-      <div className="flex items-center justify-between text-sm text-muted mb-2">
+      <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
         <span>{testersCount} / {testersGoal} testers</span>
         <span>{slotsLeft} slots left</span>
       </div>
@@ -72,7 +72,7 @@ const CampaignCard = ({ campaign }: CampaignCardProps) => {
           <Link2 className="w-4 h-4" />
           +{rewardPerTester} cr / tester
         </span>
-        <span className="flex items-center gap-1.5 text-muted">
+        <span className="flex items-center gap-1.5 text-muted-foreground">
           <Clock className="w-4 h-4" />
           {postedAt}
         </span>

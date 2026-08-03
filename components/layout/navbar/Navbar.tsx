@@ -3,10 +3,9 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import AppLogo from '@/components/ui/AppLogo'
-import Button from '@/components/ui/Button'
+import {Button} from '@/components/ui/button'
 
 const Navbar = () => {
-  // const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
 
   useEffect(() => {
@@ -15,13 +14,6 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
-  
-  // useEffect(() => {
-  //   document.body.style.overflow = isMobileMenuOpen ? 'hidden' : ''
-  //   return () => {
-  //     document.body.style.overflow = ''
-  //   }
-  // }, [isMobileMenuOpen])
 
   return (
     <>
@@ -51,46 +43,8 @@ const Navbar = () => {
               </Button>
             </Link>
           </div>
-
-          {/* MIGHT DELETE LATER */}
-          {/* <div className="md:flex items-center">
-            <Actions />
-          </div> */}
-          {/* <div className="flex items-center gap-4">
-            <Link
-              href="/auth"
-              className="
-                rounded-lg
-                bg-primary
-                px-5
-                py-2.5
-                text-base
-                font-medium
-                text-foreground
-                transition-all
-                duration-200
-                hover:scale-[1.02]
-                hover:opacity-90
-              "
-            >
-              Get Started
-            </Link>
-          </div> */}
-
-          {/* will come back later */}
-          {/* <div className="md:hidden"> */}
-            {/* <MobileMenuButton 
-              setIsOpen={setIsMobileMenuOpen}
-            /> */}
-          {/* </div> */}
         </nav>
       </header>
-      
-      {/* will come back later */}
-      {/* <MobileMenu 
-        isOpen={isMobileMenuOpen}
-        setIsOpen={setIsMobileMenuOpen}
-      /> */}
     </>
   )
 }

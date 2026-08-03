@@ -14,7 +14,7 @@ const Footer = () => {
               </div>
               <span className="font-bold text-foreground text-lg">Testas</span>
             </div>
-            <p className="text-sm text-muted leading-relaxed">
+            <p className="text-sm text-muted-foreground leading-relaxed">
               The credit economy for Android closed testing. Built by developers, for developers.
             </p>
           </div>
@@ -25,7 +25,7 @@ const Footer = () => {
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-border-soft">
-          <p className="text-sm text-muted text-center md:text-left">
+          <p className="text-sm text-muted-foreground text-center md:text-left">
             © {new Date().getFullYear()} Testas. All rights reserved.
           </p>
         </div>
