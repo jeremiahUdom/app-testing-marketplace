@@ -23,6 +23,7 @@ const DashboardLayout = async ({
     select: {
       id: true,
       username: true,
+      email: true,
       image: true,
     }
   })
@@ -36,27 +37,17 @@ const DashboardLayout = async ({
   }
 
   return (
-    // <>
-    //   <main className="flex flex-col flex-1 min-h-screen md:flex-row bg-background">
-    //     <Sidebar 
-    //       userId={user.id}
-    //       userName={user.username}
-    //       userImage={user.image}
-    //     />
-        
-    //     <div className="md:ml-64">
-    //       {children}
-    //     </div>
-    //   </main>
-    // </>
     <SidebarProvider>
       <AppSidebar 
         userId={user.id}
         userName={user.username}
         userImage={user.image}
+        userEmail={user.email}
       />
-      <main>
-        <SidebarTrigger />
+      <main className="flex flex-1 min-h-screen flex-col">
+        <header className="flex h-16 w-full items-center px-4">
+          <SidebarTrigger />
+        </header>
         {children}
       </main>
     </SidebarProvider>

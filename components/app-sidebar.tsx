@@ -21,20 +21,33 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+  ChevronsUpDown,
+  CircleUserRound,
+  LogOut,
+  Settings,
+} from "lucide-react"
 import { SIDEBAR_GROUPS } from "@/features/dashboard/constant/SideBarLinks";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronsUpDown } from "lucide-react";
+import { signOut } from "@/auth"
 
 export function AppSidebar({
   userId,
   userName,
   userImage,
+  userEmail
 }: {
   userId: string;
   userName: string;
   userImage: string | null;
+  userEmail: string | null;
 }) {
+  const handleSignout = async () => {
+    "use server"
+    await signOut()
+  }
+
   return (
     <Sidebar className="bg-card">
       <SidebarHeader>
@@ -73,20 +86,59 @@ export function AppSidebar({
         <SidebarMenu>
           <SidebarMenuItem>
             <DropdownMenu>
-              <DropdownMenuTrigger render={<ChevronsUpDown />}>
-                <SidebarMenuButton>
+              <DropdownMenuTrigger render={
+                <SidebarMenuButton 
+                  size="lg"
+                  className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                />
+              }>
+                {
+                  userImage ?
                   <Image
-                    src={userImage ?? `https://api.dicebear.com/10.x/lorelei/svg?seed=${userId}`}
-                    alt={`${userName}'s Profile Picture`}
-                    width={30}
-                    height={30}
-                    className='rounded-full'
-                  />
-                  <span className="text-sm text-foreground">
-                    Hello, {userName}
-                  </span>
-                </SidebarMenuButton>
+                  src={userImage}
+                  alt="Profile Picture"
+                  width={30}
+                  height={30}
+                  className='rounded-full'
+                />
+                  :
+                  <CircleUserRound className="size-8 text-muted-foreground" />
+                }
+
+                <span className="grid flex-1 text-left leading-tight min-w-0">
+                  <p className="text-sm text-foreground">Hello, {userName}</p>
+                  <p className="text-xs text-muted-foreground">{userEmail}</p>
+                </span>
+                <ChevronsUpDown className="ml-auto size-4 shrink-0 opacity-50" />
               </DropdownMenuTrigger>
+              
+              <DropdownMenuContent 
+                className="w-[--radix-popper-anchor-width]"
+                align="end"
+              >
+                <DropdownMenuGroup>
+                  <DropdownMenuItem>
+                    <Settings className="mr-2 size-4" />
+                    <span>Settings</span>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+
+                <DropdownMenuSeparator />
+                
+                <DropdownMenuGroup>
+                  <DropdownMenuItem 
+                    className="text-destructive"
+                    variant={"destructive"}
+                  >
+                    <form action={handleSignout}>
+                      <button type="submit" className="flex w-full items-center">
+                        <LogOut className="mr-2 size-4" />
+                        <span>Logout</span>
+                      </button>
+                    </form>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
             </DropdownMenu>
           </SidebarMenuItem>
         </SidebarMenu>
