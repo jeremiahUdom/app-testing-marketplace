@@ -2,8 +2,8 @@ import Hero from "@/components/landing/hero/Hero";
 import HowItWorks from "@/components/landing/howitworks/HowItWorks";
 import Footer from "@/components/layout/footer/Footer";
 import WhyTestas from "@/components/landing/whytestas/WhyTestas";
-import FeaturedCampaigns from "@/features/campaign/components/FeaturedCampaigns";
-import { mockCampaigns } from "@/features/campaign/constants/mockCampaigns";
+import FeaturedCampaigns from "@/features/campaigns/components/FeaturedCampaigns";
+import { mockCampaigns } from "@/features/campaigns/constants/mockCampaigns";
 import FAQ from "@/components/landing/faq/components/FAQ";
 import Navbar from "@/components/layout/navbar/Navbar";
 

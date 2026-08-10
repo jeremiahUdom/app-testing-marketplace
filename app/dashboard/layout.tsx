@@ -1,0 +1,67 @@
+import { auth } from '@/auth'
+import { prisma } from '@/lib/prisma'
+import { redirect } from 'next/navigation'
+import React from 'react'
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { AppSidebar } from "@/components/app-sidebar"
+import { Button } from "@/components/ui/button"
+
+const DashboardLayout = async ({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) => {
+  const session = await auth()
+
+  if (!session?.user) {
+    redirect("/auth")
+  }
+
+  const user = await prisma.user.findUnique({
+    where: {
+      id: session.user.id
+    },
+    select: {
+      id: true,
+      username: true,
+      email: true,
+      image: true,
+    }
+  })
+
+  if (!user) {
+    redirect("/")
+  }
+
+  if (!user.username) {
+    redirect("/onboarding")
+  }
+
+  return (
+    <SidebarProvider>
+      <AppSidebar 
+        userId={user.id}
+        userName={user.username}
+        userImage={user.image}
+        userEmail={user.email}
+      />
+      <main className="flex flex-1 min-h-screen flex-col">
+        <header className="flex h-16 w-full items-center px-4">
+          <SidebarTrigger />
+          <div className="flex-1 flex justify-end">
+            <div className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary">
+              0 cr
+            </div>
+            
+            <Button>
+              Create Campaign
+            </Button>
+          </div>
+        </header>
+        {children}
+      </main>
+    </SidebarProvider>
+  )
+}
+
+export default DashboardLayout

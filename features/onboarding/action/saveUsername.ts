@@ -16,7 +16,7 @@ export const saveUsername = async (previousState: UsernameFormState, formData: F
   const session = await auth()
 
   if (!session?.user) {
-    throw new Error("You are not authorised to perform this action")
+    redirect("/auth")
   }
 
   // validate form data
@@ -55,6 +55,7 @@ export const saveUsername = async (previousState: UsernameFormState, formData: F
       }
     }
 
+    // TODO: handle this error gracefully
     throw error;
   }
 

@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   allowedDevOrigins: [
-    'chart-mambo-collected-subject.trycloudflare.com',
+    'reasoning-pharmacy-privilege-newfoundland.trycloudflare.com',
   ],
   images: {
     remotePatterns: [
@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "api.dicebear.com",
+      },
+      {
+        protocol: "https",
+        hostname: "deihkw0wxs.ufs.sh",
       },
     ]
   },

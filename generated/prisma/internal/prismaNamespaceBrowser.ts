@@ -148,16 +148,15 @@ export type AuthenticatorScalarFieldEnum = (typeof AuthenticatorScalarFieldEnum)
 
 export const CampaignScalarFieldEnum = {
   id: 'id',
-  title: 'title',
+  appName: 'appName',
   description: 'description',
-  appLink: 'appLink',
+  googlePlayTestLink: 'googlePlayTestLink',
   testInstructions: 'testInstructions',
+  appIconUrl: 'appIconUrl',
   testersNeeded: 'testersNeeded',
   status: 'status',
-  rewardPerTester: 'rewardPerTester',
   creditsDeposited: 'creditsDeposited',
   creditsRemaining: 'creditsRemaining',
-  deadline: 'deadline',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   creatorId: 'creatorId'

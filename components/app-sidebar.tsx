@@ -11,13 +11,11 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import AppLogo from "./ui/AppLogo"
-import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -33,7 +31,6 @@ import Image from "next/image";
 import { signOut } from "@/auth"
 
 export function AppSidebar({
-  userId,
   userName,
   userImage,
   userEmail
@@ -116,15 +113,6 @@ export function AppSidebar({
                 className="w-[--radix-popper-anchor-width]"
                 align="end"
               >
-                <DropdownMenuGroup>
-                  <DropdownMenuItem>
-                    <Settings className="mr-2 size-4" />
-                    <span>Settings</span>
-                  </DropdownMenuItem>
-                </DropdownMenuGroup>
-
-                <DropdownMenuSeparator />
-                
                 <DropdownMenuGroup>
                   <DropdownMenuItem 
                     className="text-destructive"
