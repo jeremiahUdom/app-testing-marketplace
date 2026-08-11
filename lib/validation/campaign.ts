@@ -15,9 +15,14 @@ export const createCampaignSchema = object({
   description: string()
     .trim()
     .min(20, "Description should be at least 20 characters")
-    .max(1000, "Description is too long"),
+    .max(500, "Description should be 500 characters or less"),
 
-  instructions: array(string().min(1)).min(1, "Add at least one instruction"),
+  instructions: array(
+    string()
+    .trim()
+    .min(5, "Instruction should be at least 5 characters")
+    .max(200, "Instruction should be 250 characters or less")
+  ).min(1, "Add at least one instruction"),
 
   testersNeeded: coerce
     .number()

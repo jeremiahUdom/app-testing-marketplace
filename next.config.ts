@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   allowedDevOrigins: [
-    'reasoning-pharmacy-privilege-newfoundland.trycloudflare.com',
+    'donation-bedroom-everything-opt.trycloudflare.com',
   ],
   images: {
     remotePatterns: [

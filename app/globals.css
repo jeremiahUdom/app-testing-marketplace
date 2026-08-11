@@ -42,7 +42,7 @@
   --sidebar-border:oklch(0.91 0.006 280);
   --sidebar-ring:oklch(0.51 0.245 277.3);
   --success: oklch(0.72 0.18 150);
-  --success-foreground: oklch(0.98 0 0);
+  --success-foreground: oklch(0.20 0.05 150);
   --warning: oklch(0.82 0.16 85);
   --warning-foreground: oklch(0.20 0 0);
   --info: oklch(0.67 0.16 240);

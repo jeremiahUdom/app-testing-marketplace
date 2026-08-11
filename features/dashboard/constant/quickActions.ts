@@ -20,6 +20,6 @@ export const QUICK_ACTIONS = [
     title: "Manage Campaigns",
     description: "Manage your active campaigns",
     icon: ListTodo,
-    path: "",
+    path: "/dashboard/campaigns",
   }
 ] as const

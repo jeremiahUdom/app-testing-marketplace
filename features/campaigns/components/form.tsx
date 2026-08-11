@@ -14,8 +14,9 @@ import {
 import InstructionsList from './instructions-list'
 import { FormField } from './form-field'
 import { useTesterReward } from '../hooks/useTestersReward'
-import Image from 'next/image'
 import AppIconPicker from './app-icon-picker'
+import { REWARD_PER_TESTER } from '../lib/constants/constants'
+import AppDescriptionInput from './app-description-input'
 
 const initialState = {
   success: false,
@@ -62,7 +63,7 @@ const Form = () => {
           </FormField>
 
           <FormField label="Description" htmlFor="description" error={state.errors?.description?.[0]}>
-            <Textarea id="description" name='description' placeholder="Briefly describe your app and what it does..." className='text-sm' />
+            <AppDescriptionInput />
           </FormField>
 
           <Field>
@@ -99,7 +100,7 @@ const Form = () => {
                 className='text-sm'
                 disabled 
               />
-              <FieldDescription className='text-xs text-muted-foreground'>5 cr per tester</FieldDescription>
+              <FieldDescription className='text-xs text-muted-foreground'>{REWARD_PER_TESTER} cr per tester</FieldDescription>
             </Field>
           </div>
         </FieldGroup>
