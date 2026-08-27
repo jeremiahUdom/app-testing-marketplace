@@ -26,7 +26,9 @@ export const saveUsername = async (previousState: UsernameFormState, formData: F
 
   if (!validatedFields.success) {
     return {
-      error: "3-20 characters, letters, numbers, underscores and cannot start or end with an underscore",
+      username: formData.get("username") as string,
+      error: "INVALID_INPUT",
+      message: "3-20 characters, letters, numbers, underscores and cannot start or end with an underscore"
     }
   }
 
@@ -46,11 +48,15 @@ export const saveUsername = async (previousState: UsernameFormState, formData: F
       switch (error.code) {
         case "P2002":
           return {
-            error: "Username already taken"
+            username: validatedFields.data.username,
+            error: "USERNAME_ALREADY_TAKEN",
+            message: "Username already taken",
           }
         case "P2025":
           return {
-            error: "User not found"
+            username: validatedFields.data.username,
+            error: "USERNAME_NOT_FOUND",
+            message: "Username not found",
           }
       }
     }

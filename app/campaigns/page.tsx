@@ -1,9 +1,18 @@
+import { getAvailableCampaigns } from '@/features/campaigns/actions/get'
+import CampaignsGrid from '@/features/campaigns/components/campaigns-grid'
 import React from 'react'
 
-const page = () => {
+const page = async () => {
+  const campaigns = await getAvailableCampaigns()
+
   return (
-    <div className='w-full flex flex-1 flex-col gap-6 lg:grid lg:grid-cols-[2fr_1fr] px-6 pb-6'>
-      
+    <div className='flex flex-1 flex-col gap-8 w-full max-w-6xl mx-auto py-16'>
+      <div>
+        <p className='text-xs text-primary uppercase mb-4'>- OPEN CAMPAIGNS</p>
+        <h1 className='text-foreground font-bold text-2xl'>Browse. Join. Earn credits.</h1>
+        <p className='text-muted-foreground text-sm'>Browse open closed-testing campaigns and earn credits</p>
+      </div>
+      <CampaignsGrid campaigns={campaigns.data} />
     </div>
   )
 }

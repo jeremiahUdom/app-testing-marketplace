@@ -42,6 +42,10 @@ export type CampaignParticipantMinAggregateOutputType = {
   updatedAt: Date | null
   campaignId: string | null
   userId: string | null
+  approvedAt: Date | null
+  completedAt: Date | null
+  rejectedAt: Date | null
+  testDeadline: Date | null
 }
 
 export type CampaignParticipantMaxAggregateOutputType = {
@@ -52,6 +56,10 @@ export type CampaignParticipantMaxAggregateOutputType = {
   updatedAt: Date | null
   campaignId: string | null
   userId: string | null
+  approvedAt: Date | null
+  completedAt: Date | null
+  rejectedAt: Date | null
+  testDeadline: Date | null
 }
 
 export type CampaignParticipantCountAggregateOutputType = {
@@ -62,6 +70,10 @@ export type CampaignParticipantCountAggregateOutputType = {
   updatedAt: number
   campaignId: number
   userId: number
+  approvedAt: number
+  completedAt: number
+  rejectedAt: number
+  testDeadline: number
   _all: number
 }
 
@@ -82,6 +94,10 @@ export type CampaignParticipantMinAggregateInputType = {
   updatedAt?: true
   campaignId?: true
   userId?: true
+  approvedAt?: true
+  completedAt?: true
+  rejectedAt?: true
+  testDeadline?: true
 }
 
 export type CampaignParticipantMaxAggregateInputType = {
@@ -92,6 +108,10 @@ export type CampaignParticipantMaxAggregateInputType = {
   updatedAt?: true
   campaignId?: true
   userId?: true
+  approvedAt?: true
+  completedAt?: true
+  rejectedAt?: true
+  testDeadline?: true
 }
 
 export type CampaignParticipantCountAggregateInputType = {
@@ -102,6 +122,10 @@ export type CampaignParticipantCountAggregateInputType = {
   updatedAt?: true
   campaignId?: true
   userId?: true
+  approvedAt?: true
+  completedAt?: true
+  rejectedAt?: true
+  testDeadline?: true
   _all?: true
 }
 
@@ -199,6 +223,10 @@ export type CampaignParticipantGroupByOutputType = {
   updatedAt: Date
   campaignId: string
   userId: string
+  approvedAt: Date | null
+  completedAt: Date | null
+  rejectedAt: Date | null
+  testDeadline: Date
   _count: CampaignParticipantCountAggregateOutputType | null
   _avg: CampaignParticipantAvgAggregateOutputType | null
   _sum: CampaignParticipantSumAggregateOutputType | null
@@ -232,9 +260,14 @@ export type CampaignParticipantWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"CampaignParticipant"> | Date | string
   campaignId?: Prisma.StringFilter<"CampaignParticipant"> | string
   userId?: Prisma.StringFilter<"CampaignParticipant"> | string
-  feedbacks?: Prisma.FeedbackListRelationFilter
+  approvedAt?: Prisma.DateTimeNullableFilter<"CampaignParticipant"> | Date | string | null
+  completedAt?: Prisma.DateTimeNullableFilter<"CampaignParticipant"> | Date | string | null
+  rejectedAt?: Prisma.DateTimeNullableFilter<"CampaignParticipant"> | Date | string | null
+  testDeadline?: Prisma.DateTimeFilter<"CampaignParticipant"> | Date | string
   campaign?: Prisma.XOR<Prisma.CampaignScalarRelationFilter, Prisma.CampaignWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  feedbacks?: Prisma.FeedbackListRelationFilter
+  userActivities?: Prisma.UserActivityListRelationFilter
 }
 
 export type CampaignParticipantOrderByWithRelationInput = {
@@ -245,9 +278,14 @@ export type CampaignParticipantOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  feedbacks?: Prisma.FeedbackOrderByRelationAggregateInput
+  approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  rejectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  testDeadline?: Prisma.SortOrder
   campaign?: Prisma.CampaignOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
+  feedbacks?: Prisma.FeedbackOrderByRelationAggregateInput
+  userActivities?: Prisma.UserActivityOrderByRelationAggregateInput
 }
 
 export type CampaignParticipantWhereUniqueInput = Prisma.AtLeast<{
@@ -262,9 +300,14 @@ export type CampaignParticipantWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"CampaignParticipant"> | Date | string
   campaignId?: Prisma.StringFilter<"CampaignParticipant"> | string
   userId?: Prisma.StringFilter<"CampaignParticipant"> | string
-  feedbacks?: Prisma.FeedbackListRelationFilter
+  approvedAt?: Prisma.DateTimeNullableFilter<"CampaignParticipant"> | Date | string | null
+  completedAt?: Prisma.DateTimeNullableFilter<"CampaignParticipant"> | Date | string | null
+  rejectedAt?: Prisma.DateTimeNullableFilter<"CampaignParticipant"> | Date | string | null
+  testDeadline?: Prisma.DateTimeFilter<"CampaignParticipant"> | Date | string
   campaign?: Prisma.XOR<Prisma.CampaignScalarRelationFilter, Prisma.CampaignWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  feedbacks?: Prisma.FeedbackListRelationFilter
+  userActivities?: Prisma.UserActivityListRelationFilter
 }, "id" | "campaignId_userId">
 
 export type CampaignParticipantOrderByWithAggregationInput = {
@@ -275,6 +318,10 @@ export type CampaignParticipantOrderByWithAggregationInput = {
   updatedAt?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  rejectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  testDeadline?: Prisma.SortOrder
   _count?: Prisma.CampaignParticipantCountOrderByAggregateInput
   _avg?: Prisma.CampaignParticipantAvgOrderByAggregateInput
   _max?: Prisma.CampaignParticipantMaxOrderByAggregateInput
@@ -293,6 +340,10 @@ export type CampaignParticipantScalarWhereWithAggregatesInput = {
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"CampaignParticipant"> | Date | string
   campaignId?: Prisma.StringWithAggregatesFilter<"CampaignParticipant"> | string
   userId?: Prisma.StringWithAggregatesFilter<"CampaignParticipant"> | string
+  approvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"CampaignParticipant"> | Date | string | null
+  completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"CampaignParticipant"> | Date | string | null
+  rejectedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"CampaignParticipant"> | Date | string | null
+  testDeadline?: Prisma.DateTimeWithAggregatesFilter<"CampaignParticipant"> | Date | string
 }
 
 export type CampaignParticipantCreateInput = {
@@ -301,9 +352,14 @@ export type CampaignParticipantCreateInput = {
   status?: $Enums.ParticipantStatus
   joinedAt?: Date | string
   updatedAt?: Date | string
-  feedbacks?: Prisma.FeedbackCreateNestedManyWithoutCampaignParticipantInput
+  approvedAt?: Date | string | null
+  completedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  testDeadline: Date | string
   campaign: Prisma.CampaignCreateNestedOneWithoutCampaignParticipantsInput
   user: Prisma.UserCreateNestedOneWithoutCampaignParticipationsInput
+  feedbacks?: Prisma.FeedbackCreateNestedManyWithoutCampaignParticipantInput
+  userActivities?: Prisma.UserActivityCreateNestedManyWithoutActorInput
 }
 
 export type CampaignParticipantUncheckedCreateInput = {
@@ -314,7 +370,12 @@ export type CampaignParticipantUncheckedCreateInput = {
   updatedAt?: Date | string
   campaignId: string
   userId: string
+  approvedAt?: Date | string | null
+  completedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  testDeadline: Date | string
   feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutCampaignParticipantInput
+  userActivities?: Prisma.UserActivityUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type CampaignParticipantUpdateInput = {
@@ -323,9 +384,14 @@ export type CampaignParticipantUpdateInput = {
   status?: Prisma.EnumParticipantStatusFieldUpdateOperationsInput | $Enums.ParticipantStatus
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  feedbacks?: Prisma.FeedbackUpdateManyWithoutCampaignParticipantNestedInput
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaign?: Prisma.CampaignUpdateOneRequiredWithoutCampaignParticipantsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignParticipationsNestedInput
+  feedbacks?: Prisma.FeedbackUpdateManyWithoutCampaignParticipantNestedInput
+  userActivities?: Prisma.UserActivityUpdateManyWithoutActorNestedInput
 }
 
 export type CampaignParticipantUncheckedUpdateInput = {
@@ -336,7 +402,12 @@ export type CampaignParticipantUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutCampaignParticipantNestedInput
+  userActivities?: Prisma.UserActivityUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type CampaignParticipantCreateManyInput = {
@@ -347,6 +418,10 @@ export type CampaignParticipantCreateManyInput = {
   updatedAt?: Date | string
   campaignId: string
   userId: string
+  approvedAt?: Date | string | null
+  completedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  testDeadline: Date | string
 }
 
 export type CampaignParticipantUpdateManyMutationInput = {
@@ -355,6 +430,10 @@ export type CampaignParticipantUpdateManyMutationInput = {
   status?: Prisma.EnumParticipantStatusFieldUpdateOperationsInput | $Enums.ParticipantStatus
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CampaignParticipantUncheckedUpdateManyInput = {
@@ -365,6 +444,10 @@ export type CampaignParticipantUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CampaignParticipantListRelationFilter = {
@@ -390,6 +473,10 @@ export type CampaignParticipantCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  approvedAt?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
+  rejectedAt?: Prisma.SortOrder
+  testDeadline?: Prisma.SortOrder
 }
 
 export type CampaignParticipantAvgOrderByAggregateInput = {
@@ -404,6 +491,10 @@ export type CampaignParticipantMaxOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  approvedAt?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
+  rejectedAt?: Prisma.SortOrder
+  testDeadline?: Prisma.SortOrder
 }
 
 export type CampaignParticipantMinOrderByAggregateInput = {
@@ -414,6 +505,10 @@ export type CampaignParticipantMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  approvedAt?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
+  rejectedAt?: Prisma.SortOrder
+  testDeadline?: Prisma.SortOrder
 }
 
 export type CampaignParticipantSumOrderByAggregateInput = {
@@ -423,6 +518,11 @@ export type CampaignParticipantSumOrderByAggregateInput = {
 export type CampaignParticipantScalarRelationFilter = {
   is?: Prisma.CampaignParticipantWhereInput
   isNot?: Prisma.CampaignParticipantWhereInput
+}
+
+export type CampaignParticipantNullableScalarRelationFilter = {
+  is?: Prisma.CampaignParticipantWhereInput | null
+  isNot?: Prisma.CampaignParticipantWhereInput | null
 }
 
 export type CampaignParticipantCreateNestedManyWithoutUserInput = {
@@ -527,14 +627,35 @@ export type CampaignParticipantUpdateOneRequiredWithoutFeedbacksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignParticipantUpdateToOneWithWhereWithoutFeedbacksInput, Prisma.CampaignParticipantUpdateWithoutFeedbacksInput>, Prisma.CampaignParticipantUncheckedUpdateWithoutFeedbacksInput>
 }
 
+export type CampaignParticipantCreateNestedOneWithoutUserActivitiesInput = {
+  create?: Prisma.XOR<Prisma.CampaignParticipantCreateWithoutUserActivitiesInput, Prisma.CampaignParticipantUncheckedCreateWithoutUserActivitiesInput>
+  connectOrCreate?: Prisma.CampaignParticipantCreateOrConnectWithoutUserActivitiesInput
+  connect?: Prisma.CampaignParticipantWhereUniqueInput
+}
+
+export type CampaignParticipantUpdateOneWithoutUserActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.CampaignParticipantCreateWithoutUserActivitiesInput, Prisma.CampaignParticipantUncheckedCreateWithoutUserActivitiesInput>
+  connectOrCreate?: Prisma.CampaignParticipantCreateOrConnectWithoutUserActivitiesInput
+  upsert?: Prisma.CampaignParticipantUpsertWithoutUserActivitiesInput
+  disconnect?: Prisma.CampaignParticipantWhereInput | boolean
+  delete?: Prisma.CampaignParticipantWhereInput | boolean
+  connect?: Prisma.CampaignParticipantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignParticipantUpdateToOneWithWhereWithoutUserActivitiesInput, Prisma.CampaignParticipantUpdateWithoutUserActivitiesInput>, Prisma.CampaignParticipantUncheckedUpdateWithoutUserActivitiesInput>
+}
+
 export type CampaignParticipantCreateWithoutUserInput = {
   id?: string
   creditsAwarded?: number
   status?: $Enums.ParticipantStatus
   joinedAt?: Date | string
   updatedAt?: Date | string
-  feedbacks?: Prisma.FeedbackCreateNestedManyWithoutCampaignParticipantInput
+  approvedAt?: Date | string | null
+  completedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  testDeadline: Date | string
   campaign: Prisma.CampaignCreateNestedOneWithoutCampaignParticipantsInput
+  feedbacks?: Prisma.FeedbackCreateNestedManyWithoutCampaignParticipantInput
+  userActivities?: Prisma.UserActivityCreateNestedManyWithoutActorInput
 }
 
 export type CampaignParticipantUncheckedCreateWithoutUserInput = {
@@ -544,7 +665,12 @@ export type CampaignParticipantUncheckedCreateWithoutUserInput = {
   joinedAt?: Date | string
   updatedAt?: Date | string
   campaignId: string
+  approvedAt?: Date | string | null
+  completedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  testDeadline: Date | string
   feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutCampaignParticipantInput
+  userActivities?: Prisma.UserActivityUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type CampaignParticipantCreateOrConnectWithoutUserInput = {
@@ -584,6 +710,10 @@ export type CampaignParticipantScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"CampaignParticipant"> | Date | string
   campaignId?: Prisma.StringFilter<"CampaignParticipant"> | string
   userId?: Prisma.StringFilter<"CampaignParticipant"> | string
+  approvedAt?: Prisma.DateTimeNullableFilter<"CampaignParticipant"> | Date | string | null
+  completedAt?: Prisma.DateTimeNullableFilter<"CampaignParticipant"> | Date | string | null
+  rejectedAt?: Prisma.DateTimeNullableFilter<"CampaignParticipant"> | Date | string | null
+  testDeadline?: Prisma.DateTimeFilter<"CampaignParticipant"> | Date | string
 }
 
 export type CampaignParticipantCreateWithoutCampaignInput = {
@@ -592,8 +722,13 @@ export type CampaignParticipantCreateWithoutCampaignInput = {
   status?: $Enums.ParticipantStatus
   joinedAt?: Date | string
   updatedAt?: Date | string
-  feedbacks?: Prisma.FeedbackCreateNestedManyWithoutCampaignParticipantInput
+  approvedAt?: Date | string | null
+  completedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  testDeadline: Date | string
   user: Prisma.UserCreateNestedOneWithoutCampaignParticipationsInput
+  feedbacks?: Prisma.FeedbackCreateNestedManyWithoutCampaignParticipantInput
+  userActivities?: Prisma.UserActivityCreateNestedManyWithoutActorInput
 }
 
 export type CampaignParticipantUncheckedCreateWithoutCampaignInput = {
@@ -603,7 +738,12 @@ export type CampaignParticipantUncheckedCreateWithoutCampaignInput = {
   joinedAt?: Date | string
   updatedAt?: Date | string
   userId: string
+  approvedAt?: Date | string | null
+  completedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  testDeadline: Date | string
   feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutCampaignParticipantInput
+  userActivities?: Prisma.UserActivityUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type CampaignParticipantCreateOrConnectWithoutCampaignInput = {
@@ -638,8 +778,13 @@ export type CampaignParticipantCreateWithoutFeedbacksInput = {
   status?: $Enums.ParticipantStatus
   joinedAt?: Date | string
   updatedAt?: Date | string
+  approvedAt?: Date | string | null
+  completedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  testDeadline: Date | string
   campaign: Prisma.CampaignCreateNestedOneWithoutCampaignParticipantsInput
   user: Prisma.UserCreateNestedOneWithoutCampaignParticipationsInput
+  userActivities?: Prisma.UserActivityCreateNestedManyWithoutActorInput
 }
 
 export type CampaignParticipantUncheckedCreateWithoutFeedbacksInput = {
@@ -650,6 +795,11 @@ export type CampaignParticipantUncheckedCreateWithoutFeedbacksInput = {
   updatedAt?: Date | string
   campaignId: string
   userId: string
+  approvedAt?: Date | string | null
+  completedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  testDeadline: Date | string
+  userActivities?: Prisma.UserActivityUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type CampaignParticipantCreateOrConnectWithoutFeedbacksInput = {
@@ -674,8 +824,13 @@ export type CampaignParticipantUpdateWithoutFeedbacksInput = {
   status?: Prisma.EnumParticipantStatusFieldUpdateOperationsInput | $Enums.ParticipantStatus
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaign?: Prisma.CampaignUpdateOneRequiredWithoutCampaignParticipantsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignParticipationsNestedInput
+  userActivities?: Prisma.UserActivityUpdateManyWithoutActorNestedInput
 }
 
 export type CampaignParticipantUncheckedUpdateWithoutFeedbacksInput = {
@@ -686,6 +841,87 @@ export type CampaignParticipantUncheckedUpdateWithoutFeedbacksInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userActivities?: Prisma.UserActivityUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type CampaignParticipantCreateWithoutUserActivitiesInput = {
+  id?: string
+  creditsAwarded?: number
+  status?: $Enums.ParticipantStatus
+  joinedAt?: Date | string
+  updatedAt?: Date | string
+  approvedAt?: Date | string | null
+  completedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  testDeadline: Date | string
+  campaign: Prisma.CampaignCreateNestedOneWithoutCampaignParticipantsInput
+  user: Prisma.UserCreateNestedOneWithoutCampaignParticipationsInput
+  feedbacks?: Prisma.FeedbackCreateNestedManyWithoutCampaignParticipantInput
+}
+
+export type CampaignParticipantUncheckedCreateWithoutUserActivitiesInput = {
+  id?: string
+  creditsAwarded?: number
+  status?: $Enums.ParticipantStatus
+  joinedAt?: Date | string
+  updatedAt?: Date | string
+  campaignId: string
+  userId: string
+  approvedAt?: Date | string | null
+  completedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  testDeadline: Date | string
+  feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutCampaignParticipantInput
+}
+
+export type CampaignParticipantCreateOrConnectWithoutUserActivitiesInput = {
+  where: Prisma.CampaignParticipantWhereUniqueInput
+  create: Prisma.XOR<Prisma.CampaignParticipantCreateWithoutUserActivitiesInput, Prisma.CampaignParticipantUncheckedCreateWithoutUserActivitiesInput>
+}
+
+export type CampaignParticipantUpsertWithoutUserActivitiesInput = {
+  update: Prisma.XOR<Prisma.CampaignParticipantUpdateWithoutUserActivitiesInput, Prisma.CampaignParticipantUncheckedUpdateWithoutUserActivitiesInput>
+  create: Prisma.XOR<Prisma.CampaignParticipantCreateWithoutUserActivitiesInput, Prisma.CampaignParticipantUncheckedCreateWithoutUserActivitiesInput>
+  where?: Prisma.CampaignParticipantWhereInput
+}
+
+export type CampaignParticipantUpdateToOneWithWhereWithoutUserActivitiesInput = {
+  where?: Prisma.CampaignParticipantWhereInput
+  data: Prisma.XOR<Prisma.CampaignParticipantUpdateWithoutUserActivitiesInput, Prisma.CampaignParticipantUncheckedUpdateWithoutUserActivitiesInput>
+}
+
+export type CampaignParticipantUpdateWithoutUserActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  creditsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumParticipantStatusFieldUpdateOperationsInput | $Enums.ParticipantStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  campaign?: Prisma.CampaignUpdateOneRequiredWithoutCampaignParticipantsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutCampaignParticipationsNestedInput
+  feedbacks?: Prisma.FeedbackUpdateManyWithoutCampaignParticipantNestedInput
+}
+
+export type CampaignParticipantUncheckedUpdateWithoutUserActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  creditsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumParticipantStatusFieldUpdateOperationsInput | $Enums.ParticipantStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutCampaignParticipantNestedInput
 }
 
 export type CampaignParticipantCreateManyUserInput = {
@@ -695,6 +931,10 @@ export type CampaignParticipantCreateManyUserInput = {
   joinedAt?: Date | string
   updatedAt?: Date | string
   campaignId: string
+  approvedAt?: Date | string | null
+  completedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  testDeadline: Date | string
 }
 
 export type CampaignParticipantUpdateWithoutUserInput = {
@@ -703,8 +943,13 @@ export type CampaignParticipantUpdateWithoutUserInput = {
   status?: Prisma.EnumParticipantStatusFieldUpdateOperationsInput | $Enums.ParticipantStatus
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  feedbacks?: Prisma.FeedbackUpdateManyWithoutCampaignParticipantNestedInput
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaign?: Prisma.CampaignUpdateOneRequiredWithoutCampaignParticipantsNestedInput
+  feedbacks?: Prisma.FeedbackUpdateManyWithoutCampaignParticipantNestedInput
+  userActivities?: Prisma.UserActivityUpdateManyWithoutActorNestedInput
 }
 
 export type CampaignParticipantUncheckedUpdateWithoutUserInput = {
@@ -714,7 +959,12 @@ export type CampaignParticipantUncheckedUpdateWithoutUserInput = {
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutCampaignParticipantNestedInput
+  userActivities?: Prisma.UserActivityUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type CampaignParticipantUncheckedUpdateManyWithoutUserInput = {
@@ -724,6 +974,10 @@ export type CampaignParticipantUncheckedUpdateManyWithoutUserInput = {
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CampaignParticipantCreateManyCampaignInput = {
@@ -733,6 +987,10 @@ export type CampaignParticipantCreateManyCampaignInput = {
   joinedAt?: Date | string
   updatedAt?: Date | string
   userId: string
+  approvedAt?: Date | string | null
+  completedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  testDeadline: Date | string
 }
 
 export type CampaignParticipantUpdateWithoutCampaignInput = {
@@ -741,8 +999,13 @@ export type CampaignParticipantUpdateWithoutCampaignInput = {
   status?: Prisma.EnumParticipantStatusFieldUpdateOperationsInput | $Enums.ParticipantStatus
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  feedbacks?: Prisma.FeedbackUpdateManyWithoutCampaignParticipantNestedInput
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCampaignParticipationsNestedInput
+  feedbacks?: Prisma.FeedbackUpdateManyWithoutCampaignParticipantNestedInput
+  userActivities?: Prisma.UserActivityUpdateManyWithoutActorNestedInput
 }
 
 export type CampaignParticipantUncheckedUpdateWithoutCampaignInput = {
@@ -752,7 +1015,12 @@ export type CampaignParticipantUncheckedUpdateWithoutCampaignInput = {
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutCampaignParticipantNestedInput
+  userActivities?: Prisma.UserActivityUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type CampaignParticipantUncheckedUpdateManyWithoutCampaignInput = {
@@ -762,6 +1030,10 @@ export type CampaignParticipantUncheckedUpdateManyWithoutCampaignInput = {
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -771,10 +1043,12 @@ export type CampaignParticipantUncheckedUpdateManyWithoutCampaignInput = {
 
 export type CampaignParticipantCountOutputType = {
   feedbacks: number
+  userActivities: number
 }
 
 export type CampaignParticipantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   feedbacks?: boolean | CampaignParticipantCountOutputTypeCountFeedbacksArgs
+  userActivities?: boolean | CampaignParticipantCountOutputTypeCountUserActivitiesArgs
 }
 
 /**
@@ -794,6 +1068,13 @@ export type CampaignParticipantCountOutputTypeCountFeedbacksArgs<ExtArgs extends
   where?: Prisma.FeedbackWhereInput
 }
 
+/**
+ * CampaignParticipantCountOutputType without action
+ */
+export type CampaignParticipantCountOutputTypeCountUserActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserActivityWhereInput
+}
+
 
 export type CampaignParticipantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -803,9 +1084,14 @@ export type CampaignParticipantSelect<ExtArgs extends runtime.Types.Extensions.I
   updatedAt?: boolean
   campaignId?: boolean
   userId?: boolean
-  feedbacks?: boolean | Prisma.CampaignParticipant$feedbacksArgs<ExtArgs>
+  approvedAt?: boolean
+  completedAt?: boolean
+  rejectedAt?: boolean
+  testDeadline?: boolean
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  feedbacks?: boolean | Prisma.CampaignParticipant$feedbacksArgs<ExtArgs>
+  userActivities?: boolean | Prisma.CampaignParticipant$userActivitiesArgs<ExtArgs>
   _count?: boolean | Prisma.CampaignParticipantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["campaignParticipant"]>
 
@@ -817,6 +1103,10 @@ export type CampaignParticipantSelectCreateManyAndReturn<ExtArgs extends runtime
   updatedAt?: boolean
   campaignId?: boolean
   userId?: boolean
+  approvedAt?: boolean
+  completedAt?: boolean
+  rejectedAt?: boolean
+  testDeadline?: boolean
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["campaignParticipant"]>
@@ -829,6 +1119,10 @@ export type CampaignParticipantSelectUpdateManyAndReturn<ExtArgs extends runtime
   updatedAt?: boolean
   campaignId?: boolean
   userId?: boolean
+  approvedAt?: boolean
+  completedAt?: boolean
+  rejectedAt?: boolean
+  testDeadline?: boolean
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["campaignParticipant"]>
@@ -841,13 +1135,18 @@ export type CampaignParticipantSelectScalar = {
   updatedAt?: boolean
   campaignId?: boolean
   userId?: boolean
+  approvedAt?: boolean
+  completedAt?: boolean
+  rejectedAt?: boolean
+  testDeadline?: boolean
 }
 
-export type CampaignParticipantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "creditsAwarded" | "status" | "joinedAt" | "updatedAt" | "campaignId" | "userId", ExtArgs["result"]["campaignParticipant"]>
+export type CampaignParticipantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "creditsAwarded" | "status" | "joinedAt" | "updatedAt" | "campaignId" | "userId" | "approvedAt" | "completedAt" | "rejectedAt" | "testDeadline", ExtArgs["result"]["campaignParticipant"]>
 export type CampaignParticipantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  feedbacks?: boolean | Prisma.CampaignParticipant$feedbacksArgs<ExtArgs>
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  feedbacks?: boolean | Prisma.CampaignParticipant$feedbacksArgs<ExtArgs>
+  userActivities?: boolean | Prisma.CampaignParticipant$userActivitiesArgs<ExtArgs>
   _count?: boolean | Prisma.CampaignParticipantCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CampaignParticipantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -862,9 +1161,10 @@ export type CampaignParticipantIncludeUpdateManyAndReturn<ExtArgs extends runtim
 export type $CampaignParticipantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CampaignParticipant"
   objects: {
-    feedbacks: Prisma.$FeedbackPayload<ExtArgs>[]
     campaign: Prisma.$CampaignPayload<ExtArgs>
     user: Prisma.$UserPayload<ExtArgs>
+    feedbacks: Prisma.$FeedbackPayload<ExtArgs>[]
+    userActivities: Prisma.$UserActivityPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -874,6 +1174,10 @@ export type $CampaignParticipantPayload<ExtArgs extends runtime.Types.Extensions
     updatedAt: Date
     campaignId: string
     userId: string
+    approvedAt: Date | null
+    completedAt: Date | null
+    rejectedAt: Date | null
+    testDeadline: Date
   }, ExtArgs["result"]["campaignParticipant"]>
   composites: {}
 }
@@ -1268,9 +1572,10 @@ readonly fields: CampaignParticipantFieldRefs;
  */
 export interface Prisma__CampaignParticipantClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  feedbacks<T extends Prisma.CampaignParticipant$feedbacksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CampaignParticipant$feedbacksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeedbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   campaign<T extends Prisma.CampaignDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CampaignDefaultArgs<ExtArgs>>): Prisma.Prisma__CampaignClient<runtime.Types.Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  feedbacks<T extends Prisma.CampaignParticipant$feedbacksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CampaignParticipant$feedbacksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeedbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  userActivities<T extends Prisma.CampaignParticipant$userActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CampaignParticipant$userActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1307,6 +1612,10 @@ export interface CampaignParticipantFieldRefs {
   readonly updatedAt: Prisma.FieldRef<"CampaignParticipant", 'DateTime'>
   readonly campaignId: Prisma.FieldRef<"CampaignParticipant", 'String'>
   readonly userId: Prisma.FieldRef<"CampaignParticipant", 'String'>
+  readonly approvedAt: Prisma.FieldRef<"CampaignParticipant", 'DateTime'>
+  readonly completedAt: Prisma.FieldRef<"CampaignParticipant", 'DateTime'>
+  readonly rejectedAt: Prisma.FieldRef<"CampaignParticipant", 'DateTime'>
+  readonly testDeadline: Prisma.FieldRef<"CampaignParticipant", 'DateTime'>
 }
     
 
@@ -1729,6 +2038,30 @@ export type CampaignParticipant$feedbacksArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   distinct?: Prisma.FeedbackScalarFieldEnum | Prisma.FeedbackScalarFieldEnum[]
+}
+
+/**
+ * CampaignParticipant.userActivities
+ */
+export type CampaignParticipant$userActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserActivity
+   */
+  select?: Prisma.UserActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserActivity
+   */
+  omit?: Prisma.UserActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserActivityInclude<ExtArgs> | null
+  where?: Prisma.UserActivityWhereInput
+  orderBy?: Prisma.UserActivityOrderByWithRelationInput | Prisma.UserActivityOrderByWithRelationInput[]
+  cursor?: Prisma.UserActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserActivityScalarFieldEnum | Prisma.UserActivityScalarFieldEnum[]
 }
 
 /**

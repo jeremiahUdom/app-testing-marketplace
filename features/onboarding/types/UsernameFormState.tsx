@@ -1,4 +1,5 @@
 export type UsernameFormState = {
-  message?: string;
-  error?: string;
+  username: string
+  message?: string
+  error?: string
 };

@@ -1,15 +1,19 @@
-import React from 'react'
 import Card from './card'
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
-import EmptyState from './empty-state'
+import { JoinedCampaign } from '@/features/campaigns/types/campaign'
+import JoinedCampaignTable from '@/features/campaigns/components/joined-campaigns-table'
 
-const JoinedCampaignsCard = () => {
+const JoinedCampaignsCard = ({
+  joinedCampaigns
+}:{
+  joinedCampaigns: JoinedCampaign[]
+}) => {
   return (
     <Card className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <span>
-          <p className="font-semibold text-foreground text-base">Joined Campaigns</p>
+          <h3 className="font-semibold text-foreground text-base">Joined Campaigns</h3>
           <p className="text-muted-foreground text-sm">Campaigns you joined</p>
         </span>
         <span>
@@ -20,11 +24,7 @@ const JoinedCampaignsCard = () => {
         </span>
       </div>
       <div className="flex-1 flex">
-        <EmptyState
-          title="No joined campaigns yet"
-          description="You haven't joined any campaigns yet. Join a campaign to get started!"
-          path="/"
-        />
+        <JoinedCampaignTable campaigns={joinedCampaigns} />
       </div>
     </Card>
   )

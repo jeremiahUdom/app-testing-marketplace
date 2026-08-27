@@ -33,13 +33,13 @@ export const SIDEBAR_GROUPS = [
       {
         id: "create-campaign",
         title: "Create Campaign",
-        href: "/campaigns/new",
+        href: "/campaigns/create",
         icon: Plus,
       },
       {
         id: "my-campaigns",
         title: "My Campaigns",
-        href: "/campaigns/mine",
+        href: "/dashboard/campaigns?tab=created&filter=all",
         icon: FolderKanban,
       },
     ],
@@ -53,12 +53,6 @@ export const SIDEBAR_GROUPS = [
         title: "Credits",
         href: "/credits",
         icon: Coins,
-      },
-      {
-        id: "settings",
-        title: "Settings",
-        href: "/settings",
-        icon: Settings,
       },
     ],
   },

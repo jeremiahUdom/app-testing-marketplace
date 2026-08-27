@@ -1,4 +1,4 @@
-import React from 'react'
+"use client"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -13,12 +13,19 @@ const Actions = () => {
   return (
     <div>
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8"><MoreHorizontalIcon /><span className="sr-only">Open menu</span></Button>} />
+        <DropdownMenuTrigger 
+          render={
+            <Button variant="ghost" size="icon" className="size-8">
+              <MoreHorizontalIcon />
+              <span className="sr-only">Open menu</span>
+            </Button>
+          } 
+        />
         <DropdownMenuContent align="end">
           <DropdownMenuItem>Manage</DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive">
-            Cancel
+            Close
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

@@ -4,7 +4,7 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/c
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { useActionState } from 'react'
-import { createCampaign } from '../actions/create'
+import { createCampaign } from '../actions/post'
 import { InfoIcon, Loader2 } from 'lucide-react'
 import {
   Alert,
@@ -103,6 +103,10 @@ const Form = () => {
               <FieldDescription className='text-xs text-muted-foreground'>{REWARD_PER_TESTER} cr per tester</FieldDescription>
             </Field>
           </div>
+
+          <FormField label="Testing Period(in days)" htmlFor="testingPeriod" error={state.errors?.testingPeriod?.[0]}>
+            <Input type='number' id="testingPeriod" name='testingPeriod' placeholder="e.g 14" className='text-sm' />
+          </FormField>
         </FieldGroup>
 
         <Button type='submit' className="flex self-end">

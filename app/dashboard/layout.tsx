@@ -5,6 +5,7 @@ import React from 'react'
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
 import { Button } from "@/components/ui/button"
+import Link from 'next/link'
 
 const DashboardLayout = async ({
   children,
@@ -13,13 +14,15 @@ const DashboardLayout = async ({
 }>) => {
   const session = await auth()
 
-  if (!session?.user) {
+  if (!session?.user?.id) {
     redirect("/auth")
   }
 
+  const userId = session.user.id
+
   const user = await prisma.user.findUnique({
     where: {
-      id: session.user.id
+      id: userId
     },
     select: {
       id: true,
@@ -54,7 +57,9 @@ const DashboardLayout = async ({
             </div>
             
             <Button>
-              Create Campaign
+              <Link href="/campaigns/create">
+                Create Campaign
+              </Link>
             </Button>
           </div>
         </header>

@@ -9,9 +9,12 @@ import { useActionState } from 'react'
 import { saveUsername } from '../action/saveUsername'
 import { Loader2 } from 'lucide-react';
 import { Input } from '@/components/ui/input'
+import { UsernameFormState } from '../types/UsernameFormState'
 
-const initialState = {
-  message: '',
+const initialState: UsernameFormState = {
+  error: "",
+  username: "",
+  message: "",
 }
 
 const UsernameForm = () => {
@@ -21,9 +24,13 @@ const UsernameForm = () => {
     <form action={formAction}>
       <Field className='mb-4'>
         <FieldLabel htmlFor="username">Username</FieldLabel>
-        <Input id="username" name="username" type="text" placeholder="Enter your username" />
+        <Input id="username" name="username" defaultValue={state.username} type="text" placeholder="Enter your username" />
         <FieldDescription>
-          3-20 characters, letters, numbers, underscores and cannot start or end with an underscore
+          {
+            state.message
+            ? state.message
+            : "3-20 characters, letters, numbers, underscores and cannot start or end with an underscore"
+          }
         </FieldDescription>
       </Field>
       <Button type={"submit"} disabled={pending}>

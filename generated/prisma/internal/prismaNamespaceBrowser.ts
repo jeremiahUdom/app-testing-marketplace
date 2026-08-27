@@ -59,7 +59,8 @@ export const ModelName = {
   Campaign: 'Campaign',
   CampaignParticipant: 'CampaignParticipant',
   Feedback: 'Feedback',
-  CreditTransaction: 'CreditTransaction'
+  CreditTransaction: 'CreditTransaction',
+  UserActivity: 'UserActivity'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -84,10 +85,10 @@ export const UserScalarFieldEnum = {
   email: 'email',
   emailVerified: 'emailVerified',
   image: 'image',
-  username: 'username',
-  credits: 'credits',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  credits: 'credits',
+  username: 'username'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -148,18 +149,19 @@ export type AuthenticatorScalarFieldEnum = (typeof AuthenticatorScalarFieldEnum)
 
 export const CampaignScalarFieldEnum = {
   id: 'id',
-  appName: 'appName',
   description: 'description',
-  googlePlayTestLink: 'googlePlayTestLink',
-  testInstructions: 'testInstructions',
-  appIconUrl: 'appIconUrl',
   testersNeeded: 'testersNeeded',
   status: 'status',
   creditsDeposited: 'creditsDeposited',
   creditsRemaining: 'creditsRemaining',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  creatorId: 'creatorId'
+  creatorId: 'creatorId',
+  appName: 'appName',
+  googlePlayTestLink: 'googlePlayTestLink',
+  testInstructions: 'testInstructions',
+  appIconUrl: 'appIconUrl',
+  testingPeriod: 'testingPeriod'
 } as const
 
 export type CampaignScalarFieldEnum = (typeof CampaignScalarFieldEnum)[keyof typeof CampaignScalarFieldEnum]
@@ -172,7 +174,11 @@ export const CampaignParticipantScalarFieldEnum = {
   joinedAt: 'joinedAt',
   updatedAt: 'updatedAt',
   campaignId: 'campaignId',
-  userId: 'userId'
+  userId: 'userId',
+  approvedAt: 'approvedAt',
+  completedAt: 'completedAt',
+  rejectedAt: 'rejectedAt',
+  testDeadline: 'testDeadline'
 } as const
 
 export type CampaignParticipantScalarFieldEnum = (typeof CampaignParticipantScalarFieldEnum)[keyof typeof CampaignParticipantScalarFieldEnum]
@@ -200,12 +206,34 @@ export const CreditTransactionScalarFieldEnum = {
 export type CreditTransactionScalarFieldEnum = (typeof CreditTransactionScalarFieldEnum)[keyof typeof CreditTransactionScalarFieldEnum]
 
 
+export const UserActivityScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  createdAt: 'createdAt',
+  campaignId: 'campaignId',
+  actorId: 'actorId',
+  creditTransactionId: 'creditTransactionId',
+  metadata: 'metadata'
+} as const
+
+export type UserActivityScalarFieldEnum = (typeof UserActivityScalarFieldEnum)[keyof typeof UserActivityScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -222,4 +250,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

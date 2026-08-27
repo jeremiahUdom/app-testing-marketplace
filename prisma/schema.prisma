@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -13,25 +8,22 @@ datasource db {
 }
 
 model User {
-  id            String    @id @default(cuid())
-  name          String?
-  email         String    @unique
-  emailVerified DateTime?
-  image         String?
-  username      String?   @unique
-  credits       Int       @default(0)
-
-  accounts      Account[]
-  sessions      Session[]
-  // Optional for WebAuthn support
-  Authenticator Authenticator[]
-
+  id                     String                @id @default(cuid())
+  name                   String?
+  email                  String                @unique
+  emailVerified          DateTime?
+  image                  String?
+  createdAt              DateTime              @default(now())
+  updatedAt              DateTime              @updatedAt
+  credits                Int                   @default(0)
+  username               String?               @unique
+  accounts               Account[]
+  Authenticator          Authenticator[]
   createdCampaigns       Campaign[]
   campaignParticipations CampaignParticipant[]
   transactions           CreditTransaction[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  sessions               Session[]
+  userActivities         UserActivity[]
 }
 
 model Account {
@@ -46,11 +38,9 @@ model Account {
   scope             String?
   id_token          String?
   session_state     String?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([provider, providerAccountId])
 }
@@ -59,10 +49,9 @@ model Session {
   sessionToken String   @unique
   userId       String
   expires      DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
 }
 
 model VerificationToken {
@@ -73,7 +62,6 @@ model VerificationToken {
   @@id([identifier, token])
 }
 
-// Optional for WebAuthn support
 model Authenticator {
   credentialID         String  @unique
   userId               String
@@ -83,35 +71,29 @@ model Authenticator {
   credentialDeviceType String
   credentialBackedUp   Boolean
   transports           String?
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user                 User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([userId, credentialID])
 }
 
 model Campaign {
-  id String @id @default(cuid())
-
-  appName            String
-  description        String
-  googlePlayTestLink String
-  testInstructions   String[] @default([])
-  appIconUrl         String?
-
-  testersNeeded Int
-
-  status CampaignStatus @default(OPEN)
-
-  creditsDeposited Int
-  creditsRemaining Int
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  creatorId String
-  creator   User   @relation(fields: [creatorId], references: [id], onDelete: Cascade)
-
+  id                   String                @id @default(cuid())
+  description          String
+  testersNeeded        Int
+  status               CampaignStatus        @default(OPEN)
+  creditsDeposited     Int
+  creditsRemaining     Int
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  creatorId            String
+  appName              String
+  googlePlayTestLink   String
+  testInstructions     String[]              @default([])
+  appIconUrl           String?
+  testingPeriod        Int
+  creator              User                  @relation(fields: [creatorId], references: [id], onDelete: Cascade)
   campaignParticipants CampaignParticipant[]
+  userActivities       UserActivity[]
 
   @@index([creatorId])
   @@index([status])
@@ -121,18 +103,18 @@ model CampaignParticipant {
   id             String            @id @default(cuid())
   creditsAwarded Int               @default(0)
   status         ParticipantStatus @default(JOINED)
-
-  joinedAt  DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  // FKs
-  campaignId String
-  userId     String
-
-  feedbacks Feedback[]
-
-  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
-  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  joinedAt       DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  campaignId     String
+  userId         String
+  approvedAt     DateTime?
+  completedAt    DateTime?
+  rejectedAt     DateTime?
+  testDeadline   DateTime
+  campaign       Campaign          @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  feedbacks      Feedback[]
+  userActivities UserActivity[]
 
   @@unique([campaignId, userId])
   @@index([campaignId])
@@ -140,14 +122,11 @@ model CampaignParticipant {
 }
 
 model Feedback {
-  id        String   @id @default(cuid())
-  comment   String
-  createdAt DateTime @default(now())
-
-  // FKs
+  id                    String              @id @default(cuid())
+  comment               String
+  createdAt             DateTime            @default(now())
   campaignParticipantId String
-
-  campaignParticipant CampaignParticipant @relation(fields: [campaignParticipantId], references: [id], onDelete: Cascade)
+  campaignParticipant   CampaignParticipant @relation(fields: [campaignParticipantId], references: [id], onDelete: Cascade)
 
   @@index([campaignParticipantId])
 }
@@ -158,13 +137,34 @@ model CreditTransaction {
   description String?
   type        TransactionType
   createdAt   DateTime        @default(now())
-
-  // FKs
-  userId String
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activities  UserActivity[]
 
   @@index([userId])
+}
+
+model UserActivity {
+  id        String       @id @default(cuid())
+  userId    String
+  type      ActivityType
+  createdAt DateTime     @default(now())
+
+  campaignId          String?
+  actorId             String?
+  creditTransactionId String?
+
+  metadata Json?
+
+  campaign          Campaign?            @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  actor             CampaignParticipant? @relation(fields: [actorId], references: [id], onDelete: Cascade)
+  user              User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  creditTransaction CreditTransaction?   @relation(fields: [creditTransactionId], references: [id])
+
+  @@index([userId, createdAt])
+  @@index([campaignId])
+  @@index([actorId])
+  @@index([creditTransactionId])
 }
 
 enum CampaignStatus {
@@ -172,17 +172,38 @@ enum CampaignStatus {
   FULL
   COMPLETED
   CANCELLED
+  EXPIRED
 }
 
 enum ParticipantStatus {
   JOINED
-  FEEDBACK_SUBMITTED
+  COMPLETED
   APPROVED
   REJECTED
+  EXPIRED
+  WITHDRAWN
 }
 
 enum TransactionType {
-  CREATE_CAMPAIGN
-  TESTER_REWARD
-  CAMPAIGN_REFUND
+  CREDIT_DEBIT
+  CREDIT_REWARD
+  CREDIT_REFUND
+}
+
+enum ActivityType {
+  CAMPAIGN_CREATED
+  CAMPAIGN_JOINED
+  CAMPAIGN_COMPLETED
+  CAMPAIGN_CANCELLED
+  TESTER_JOINED
+  TEST_COMPLETED
+  PARTICIPATION_APPROVED
+  PARTICIPATION_REJECTED
+  PARTICIPATION_WITHDRAWN
+  PARTICIPATION_EXPIRED
+  CREDITS_EARNED
+  CREDITS_REFUNDED
+  CREDITS_DEPOSITED
+  FEEDBACK_SUBMITTED
+  FEEDBACK_RECEIVED
 }

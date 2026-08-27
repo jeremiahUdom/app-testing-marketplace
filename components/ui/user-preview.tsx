@@ -1,9 +1,10 @@
 import React from 'react'
-import { ChevronsUpDown, CircleUserRound, LogOut } from 'lucide-react'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { ChevronsUpDown, CircleUserRound, LayoutDashboardIcon, LogOut } from 'lucide-react'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import Image from 'next/image'
 import { signOut } from '@/auth'
 import { handleSignout } from '@/app/actions/auth'
+import Link from 'next/link'
 
 type UserPreviewProps = {
   user?: {
@@ -55,6 +56,22 @@ const UserPreview = ({user, compactOnMobile = false}: UserPreviewProps) => {
         className="w-[--radix-popper-anchor-width]"
         align="end"
       >
+        <DropdownMenuGroup>
+          <DropdownMenuItem 
+            className="text-foreground"
+            variant="default"
+          >
+              <button type="submit" className="w-full items-center">
+                <Link className="flex w-full items-center" href={"/dashboard "}>
+                  <LayoutDashboardIcon className="mr-2 size-4" />
+                  <span>My Dashboard</span>
+                </Link>
+              </button>
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+
+        <DropdownMenuSeparator />
+
         <DropdownMenuGroup>
           <DropdownMenuItem 
             className="text-destructive"

@@ -13,11 +13,13 @@ export const usernameSchema = z.object({
 const page = async () => {
   const session = await auth()
 
-  if (!session?.user) {
-    redirect("/")
+  if (!session?.user?.id) {
+    redirect("/auth")
   }
 
-  const user = await prisma.user.findUnique({ where: { id: session?.user?.id }, select: { username: true } })
+  const userId = session.user.id
+
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { username: true } })
   
   if (user?.username) {
     redirect("/dashboard")

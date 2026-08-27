@@ -7,7 +7,7 @@ const QuickActionsCard = () => {
   return (
     <Card>
       <div className="flex items-center justify-between">
-        <p className="font-semibold text-foreground text-base">Quick Actions</p>
+        <h3 className="font-semibold text-foreground text-base">Quick Actions</h3>
       </div>
       <div className="flex flex-col gap-2 mt-4">
         {

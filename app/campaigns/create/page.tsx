@@ -6,13 +6,15 @@ import { redirect } from 'next/navigation'
 const page = async () => {  
   const session = await auth()
 
-  if (!session?.user) {
+  if (!session?.user?.id) {
     redirect("/auth")
   }
 
+  const userId = session.user.id
+
   const user = await prisma.user.findUnique({
     where: {
-      id: session.user.id
+      id: userId
     },
     select: {
       id: true,

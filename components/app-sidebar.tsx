@@ -16,14 +16,12 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import {
   ChevronsUpDown,
   CircleUserRound,
   LogOut,
-  Settings,
 } from "lucide-react"
 import { SIDEBAR_GROUPS } from "@/features/dashboard/constant/SideBarLinks";
 import Link from "next/link";

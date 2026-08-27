@@ -7,10 +7,14 @@ import { redirect } from 'next/navigation'
 const page = async () => {
   const session = await auth()
 
-  if (session?.user) {
-    const user = await prisma.user.findUnique({where: {id: session?.user?.id}})
-    const redirectUrl = user?.username ? "/dashboard" : "/onboarding"
-    redirect(redirectUrl)
+  if (session?.user?.id) {
+    const user = await prisma.user.findUnique({
+      where: {
+        id: session.user.id,
+      },
+    })
+
+    redirect(user?.username ? "/dashboard" : "/onboarding")
   }
 
   const handleAuth = async () => {

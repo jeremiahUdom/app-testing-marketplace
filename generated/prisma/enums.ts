@@ -13,7 +13,8 @@ export const CampaignStatus = {
   OPEN: 'OPEN',
   FULL: 'FULL',
   COMPLETED: 'COMPLETED',
-  CANCELLED: 'CANCELLED'
+  CANCELLED: 'CANCELLED',
+  EXPIRED: 'EXPIRED'
 } as const
 
 export type CampaignStatus = (typeof CampaignStatus)[keyof typeof CampaignStatus]
@@ -21,18 +22,41 @@ export type CampaignStatus = (typeof CampaignStatus)[keyof typeof CampaignStatus
 
 export const ParticipantStatus = {
   JOINED: 'JOINED',
-  FEEDBACK_SUBMITTED: 'FEEDBACK_SUBMITTED',
+  COMPLETED: 'COMPLETED',
   APPROVED: 'APPROVED',
-  REJECTED: 'REJECTED'
+  REJECTED: 'REJECTED',
+  EXPIRED: 'EXPIRED',
+  WITHDRAWN: 'WITHDRAWN'
 } as const
 
 export type ParticipantStatus = (typeof ParticipantStatus)[keyof typeof ParticipantStatus]
 
 
 export const TransactionType = {
-  CREATE_CAMPAIGN: 'CREATE_CAMPAIGN',
-  TESTER_REWARD: 'TESTER_REWARD',
-  CAMPAIGN_REFUND: 'CAMPAIGN_REFUND'
+  CREDIT_DEBIT: 'CREDIT_DEBIT',
+  CREDIT_REWARD: 'CREDIT_REWARD',
+  CREDIT_REFUND: 'CREDIT_REFUND'
 } as const
 
 export type TransactionType = (typeof TransactionType)[keyof typeof TransactionType]
+
+
+export const ActivityType = {
+  CAMPAIGN_CREATED: 'CAMPAIGN_CREATED',
+  CAMPAIGN_JOINED: 'CAMPAIGN_JOINED',
+  CAMPAIGN_COMPLETED: 'CAMPAIGN_COMPLETED',
+  CAMPAIGN_CANCELLED: 'CAMPAIGN_CANCELLED',
+  TESTER_JOINED: 'TESTER_JOINED',
+  TEST_COMPLETED: 'TEST_COMPLETED',
+  PARTICIPATION_APPROVED: 'PARTICIPATION_APPROVED',
+  PARTICIPATION_REJECTED: 'PARTICIPATION_REJECTED',
+  PARTICIPATION_WITHDRAWN: 'PARTICIPATION_WITHDRAWN',
+  PARTICIPATION_EXPIRED: 'PARTICIPATION_EXPIRED',
+  CREDITS_EARNED: 'CREDITS_EARNED',
+  CREDITS_REFUNDED: 'CREDITS_REFUNDED',
+  CREDITS_DEPOSITED: 'CREDITS_DEPOSITED',
+  FEEDBACK_SUBMITTED: 'FEEDBACK_SUBMITTED',
+  FEEDBACK_RECEIVED: 'FEEDBACK_RECEIVED'
+} as const
+
+export type ActivityType = (typeof ActivityType)[keyof typeof ActivityType]

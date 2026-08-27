@@ -13,13 +13,13 @@ export const QUICK_ACTIONS = [
     title: "Browse Campaigns",
     description: "Earn credits by testing campaigns",
     icon: Search,
-    path: "",
+    path: "/campaigns",
   },
   {
     id: "id-3",
     title: "Manage Campaigns",
     description: "Manage your active campaigns",
     icon: ListTodo,
-    path: "/dashboard/campaigns",
+    path: "/dashboard/campaigns?tab=created&status=all",
   }
 ] as const

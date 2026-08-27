@@ -1,5 +1,3 @@
-"use client"
-import React, { useEffect, useState } from 'react'
 import {
   Table,
   TableBody,
@@ -11,46 +9,24 @@ import {
 import { Badge } from "@/components/ui/badge"
 import Actions from '@/features/campaigns/components/actions'
 import CampaignInfo from '@/features/campaigns/components/campaign-info'
-import { CreatedCampaign, Filter } from '../types/campaign'
-import { getCreatedCampaigns } from '../actions/get'
+import { CreatedCampaign } from "../types/campaign"
+import { STATUS_CONFIG } from "../lib/constants/constants"
+import EmptyState from "@/features/dashboard/components/empty-state"
 
 type Props = {
-  filter: Filter
+  campaigns: CreatedCampaign[]
 }
 
-const CreatedCampaignTable = ({filter}: Props) => {
-  const [campaigns, setCampaigns] = useState<CreatedCampaign[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    const fetchCampaigns = async () => {
-      setLoading(true)
-      setError(null)
-
-      try {
-        const response = await getCreatedCampaigns(filter)
-
-        if (!response.success) {
-          setError(response.message)
-          setLoading(false)
-          return
-        }
-
-        setCampaigns(response.data)
-        setLoading(false)
-      } catch (error) {
-        console.error("Failed to load campaigns", error)
-        setError("Failed to load campaigns")
-        setLoading(false)
-      }
-    }
-
-    fetchCampaigns()
-  }, [filter])
-
-  if (error) {
-    return <p>{error}</p>
+const CreatedCampaignTable = ({campaigns = []}: Props) => {
+  if (campaigns.length === 0) {
+    return (
+      <EmptyState
+        title="No campaigns found"
+        description="We couldn't find any campaigns matching your current filter. Try another filter or create a new campaign to get started."
+        path="/campaigns/create"
+        action="Create Campaign"
+      />
+    )
   }
 
   return (
@@ -66,22 +42,26 @@ const CreatedCampaignTable = ({filter}: Props) => {
         </TableRow>
       </TableHeader>
       <TableBody>
-        <TableRow>
-          <TableCell className="font-medium">
-            <CampaignInfo />
-          </TableCell>
-          <TableCell>
-            <Badge variant={"active"}>
-              active
-            </Badge>
-          </TableCell>
-          <TableCell className='hidden lg:table-cell'>12</TableCell>
-          <TableCell className='hidden lg:table-cell'>0</TableCell>
-          <TableCell className='hidden lg:table-cell'>36 cr</TableCell>
-          <TableCell className='text-right'>
-            <Actions />
-          </TableCell>
-        </TableRow>
+        {
+          campaigns.map((item) => (
+            <TableRow key={item.id}>
+              <TableCell className="font-medium">
+                <CampaignInfo appIconUrl={item.appIconUrl} appName={item.appName} />
+              </TableCell>
+              <TableCell>
+                <Badge variant={STATUS_CONFIG[item.status].variant}>
+                  {STATUS_CONFIG[item.status].label}
+                </Badge>
+              </TableCell>
+              <TableCell className='hidden lg:table-cell'>{item.needed}</TableCell>
+              <TableCell className='hidden lg:table-cell'>{item.joined}</TableCell>
+              <TableCell className='hidden lg:table-cell'>{item.reserved} cr</TableCell>
+              <TableCell className='text-right'>
+                <Actions />
+              </TableCell>
+            </TableRow>
+          ))
+        }
       </TableBody>
     </Table>
   )

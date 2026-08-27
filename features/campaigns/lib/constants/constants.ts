@@ -22,3 +22,26 @@ export const FILTER_STATUS_MAP: Record<Filter, CampaignStatus[]> = {
     CampaignStatus.CANCELLED,
   ],
 };
+
+export const STATUS_CONFIG = {
+  OPEN: {
+    label: "Active",
+    variant: "active",
+  },
+  FULL: {
+    label: "Full",
+    variant: "secondary",
+  },
+  COMPLETED: {
+    label: "Completed",
+    variant: "default",
+  },
+  CANCELLED: {
+    label: "Cancelled",
+    variant: "destructive",
+  },
+  EXPIRED: {
+    label: "expired",
+    variant: "secondary",
+  }
+} as const

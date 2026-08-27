@@ -1,4 +1,4 @@
-import { object, string, url, coerce, array } from "zod"
+import { object, string, url, coerce, array, cuid2 } from "zod"
 
 export const createCampaignSchema = object({
   appName: string()
@@ -30,5 +30,11 @@ export const createCampaignSchema = object({
     .min(1, "At least 1 tester is required")
     .max(1000, "Too many testers"),
   
-  appIconUrl: url("Please upload a valid app icon").optional()
+  appIconUrl: url("Please upload a valid app icon").optional(),
+
+  testingPeriod: coerce
+    .number()
+    .int("Must be a whole number")
+    .min(7, "Testing period must not be less than 7 days")
+    .max(30, "Testing period must not be more than 30 days")
 })
