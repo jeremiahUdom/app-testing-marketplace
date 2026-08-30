@@ -12,11 +12,9 @@ type Props = {
 const EmptyState = ({ title, description, path , action}: Props) => {
   return (
     <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center">
-      <div>
+      <div className='px-4 lg:px-8'>
         <h3 className="font-semibold text-foreground">{title}</h3>
-        <span className="w-70 lg:w-100 mx-auto inline-block">
-          <p className="text-muted-foreground text-xs lg:text-sm">{description}</p>
-        </span>
+        <p className="text-muted-foreground text-center text-xs lg:text-sm">{description}</p>
       </div>
       {
         path &&

@@ -1,6 +1,6 @@
-import { UserActivity } from "@/features/campaigns/types/campaign"
+import { RecentActivity } from "@/features/campaigns/types/campaign"
 
-export const getActivityMessage = (activity: UserActivity) => {
+export const getActivityMessage = (activity: RecentActivity) => {
   const actor = activity.actor?.username ?? activity.actor?.name ?? "Someone"
   const campaign = activity.campaign?.appName ?? "a campaign"
 

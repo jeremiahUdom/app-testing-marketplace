@@ -22,7 +22,7 @@ const AppIcon = ({
         )
         : (
           <span
-            className="size-10 shrink-0 flex items-center justify-center rounded-full font-semibold text-white bg-red-400"
+            className="size-10 shrink-0 flex items-center justify-center rounded-full font-semibold text-white bg-primary"
           >
             {appName[0]}
           </span>

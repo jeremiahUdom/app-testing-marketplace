@@ -20,12 +20,14 @@ type Props = {
 const CreatedCampaignTable = ({campaigns = []}: Props) => {
   if (campaigns.length === 0) {
     return (
-      <EmptyState
-        title="No campaigns found"
-        description="We couldn't find any campaigns matching your current filter. Try another filter or create a new campaign to get started."
-        path="/campaigns/create"
-        action="Create Campaign"
-      />
+      <div className="flex-1 py-4 lg:py-0 flex items-center">
+        <EmptyState
+          title="No campaigns found"
+          description="We couldn't find any campaigns matching your current filter. Try another filter or create a new campaign to get started."
+          path="/campaigns/create"
+          action="Create Campaign"
+        />
+      </div>
     )
   }
 

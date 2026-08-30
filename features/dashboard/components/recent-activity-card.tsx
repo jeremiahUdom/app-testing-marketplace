@@ -17,10 +17,12 @@ const RecentActivityCard = async ({
 
       <div className="flex-1 flex">
         {recentActivities.length === 0 ? (
-          <EmptyState
-            title="No recent activity"
-            description="Your recent campaign activity will appear here."
-          />
+          <div className="flex-1 py-4 lg:py-0">
+            <EmptyState
+              title="No recent activity"
+              description="Your recent campaign activity will appear here."
+            />
+          </div>
         ) : (
           <RecentActivityList 
             activities={recentActivities}

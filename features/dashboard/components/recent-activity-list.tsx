@@ -1,9 +1,9 @@
-import { UserActivity } from '@/features/campaigns/types/campaign'
+import { RecentActivity } from '@/features/campaigns/types/campaign'
 import EmptyState from './empty-state'
 import RecentActivityItem from './recent-activity-item'
 
 type Props = {
-  activities: UserActivity[]
+  activities: RecentActivity[]
 }
 
 const RecentActivityList = ({ activities }: Props) => {

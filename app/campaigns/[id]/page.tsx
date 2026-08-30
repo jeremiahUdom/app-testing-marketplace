@@ -7,6 +7,7 @@ import { formatTimeAgo } from '@/features/campaigns/lib/helpers/formatTimeAgo'
 import { ArrowLeft, Clock } from 'lucide-react'
 import Link from 'next/link'
 import CampaignJoinCard from '@/features/campaigns/components/campaign-details/campaign-join-card'
+import { AlertDestructive } from '@/components/ui/alert-destructive'
 
 const page = async ({
   params,
@@ -17,14 +18,21 @@ const page = async ({
   const campaign = await getCampaignDetails(id)
   const data = campaign.data
 
-  if (!data) {
-    return null
+  if (!campaign.success || !data) {
+    return (
+      <div className="flex flex-1 items-center justify-center px-6">
+        <AlertDestructive
+          title="Failed to load campaign"
+          description={campaign.message}
+        />
+      </div>
+    )
   }
-  
+
   const datePosted = formatTimeAgo(data.createdAt)
 
   return (
-    <div className='flex flex-1 flex-col gap-8 w-full max-w-6xl mx-auto py-16'>
+    <div className='flex flex-1 flex-col gap-8 w-full max-w-6xl mx-auto py-16 relative'>
       <Link href={"/campaigns"} className='flex gap-2 items-center hover:text-primary transition-all cursor-pointer text-muted-foreground' replace>
         <ArrowLeft />
         Back to campaigns
@@ -59,7 +67,7 @@ const page = async ({
 
           <JoinCampaignForm 
             campaignId={id}
-            hasJoined={campaign.data?.hasJoined}
+            hasJoined={data.hasJoined}
             className='lg:hidden'
           />
         </div>

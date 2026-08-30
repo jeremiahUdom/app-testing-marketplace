@@ -40,7 +40,7 @@ const page = async ({
         <p className='text-muted-foreground text-sm'>Campaigns you created and joined</p>
       </div>
 
-      <CampaignTabs defaultTab={tab}>
+      <CampaignTabs defaultTab={tab} currentTab={tab}>
         <TabsContent value="created" className="flex-1 min-h-0 bg-card rounded-lg p-4 lg:p-6">
           <Suspense key={filter} fallback={<CreatedCampaignTableSkeleton />}>
             <CreatedCampaigns 

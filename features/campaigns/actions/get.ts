@@ -217,6 +217,10 @@ export const getJoinedCampaigns = async (filter: Filter, userId: string): Promis
         },
       },
       select: {
+        joinedAt: true,
+        testDeadline: true,
+        status: true,
+
         campaign: {
           select: {
             id: true,
@@ -237,13 +241,16 @@ export const getJoinedCampaigns = async (filter: Filter, userId: string): Promis
       }
     })
 
-    const data: JoinedCampaign[] = campaigns.map((campaign) => ({
-      id: campaign.campaign.id,
-      appName: campaign.campaign.appName,
-      appIconUrl: campaign.campaign.appIconUrl,
-      status: campaign.campaign.status,
+    const data: JoinedCampaign[] = campaigns.map((item) => ({
+      id: item.campaign.id,
+      appName: item.campaign.appName,
+      appIconUrl: item.campaign.appIconUrl,
+      status: item.campaign.status,
+      participantStatus: item.status,
+      joinedAt: item.joinedAt,
+      testDeadline: item.testDeadline,
       creator: {
-        username: campaign.campaign.creator.username,
+        username: item.campaign.creator.username,
       }
     }))
 

@@ -1,4 +1,4 @@
-import { ActivityType, CampaignStatus, TransactionType } from "@/generated/prisma/enums"
+import { ActivityType, CampaignStatus, ParticipantStatus, TransactionType } from "@/generated/prisma/enums"
 import { ServerActionResponse } from "@/types/types"
 
 export type Filter = "all" | "active" | "completed" | "cancelled"
@@ -50,7 +50,10 @@ export type JoinedCampaign = {
   id: string
   appName: string
   appIconUrl: string | null
-  status: CampaignStatus,
+  status: CampaignStatus
+  participantStatus: ParticipantStatus
+  joinedAt: Date
+  testDeadline: Date
   creator: {
     username: string | null
   }

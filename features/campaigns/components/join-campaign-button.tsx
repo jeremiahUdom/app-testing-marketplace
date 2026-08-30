@@ -7,6 +7,7 @@ import { joinCampaign } from '../actions/post'
 import { JoinCampaignResponse } from '../types/campaign'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
+import { AlertDestructive } from '@/components/ui/alert-destructive'
 
 const initialState: JoinCampaignResponse = {
   success: false,
@@ -38,13 +39,24 @@ const JoinCampaignButton = ({
   }
 
   return (
-    <form action={formAction}>
-      <Input type="hidden" value={campaignId} name='campaignId' id='campaignId' />
+    <div>
+      {!state.success && state.message && (
+        <div className="mb-4">
+          <AlertDestructive
+            title="Unable to join campaign"
+            description={state.message}
+          />
+        </div>
+      )}
 
-      <Button type="submit" className={cn(className)}>
-        {pending ? <Loader2 className='h-6 w-6 animate-spin' /> : "Join Campaign"}
-      </Button>
-    </form>
+      <form action={formAction}>
+        <Input type="hidden" value={campaignId} name='campaignId' id='campaignId' />
+
+        <Button type="submit" className={cn(className)}>
+          {pending ? <Loader2 className='h-6 w-6 animate-spin' /> : "Join Campaign"}
+        </Button>
+      </form>
+    </div>
   )
 }
 
