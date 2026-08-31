@@ -1,7 +1,6 @@
 import { auth } from "@/auth"
-import { AlertDestructive } from "@/components/ui/alert-destructive"
 import { getCreatedCampaigns, getJoinedCampaigns, getUserActivities } from "@/features/campaigns/actions/get"
-import ErrorStack from "@/features/dashboard/components/error-stack"
+import ErrorStack from "@/components/ui/error-stack"
 import JoinedCampaignsCard from "@/features/dashboard/components/joined-campaigns-card"
 import MyCampaignsCard from "@/features/dashboard/components/my-campaigns-card"
 import QuickActionsCard from "@/features/dashboard/components/quick-actions-card"
@@ -29,7 +28,6 @@ const page = async () => {
 
   return (
     <div className="w-full flex flex-1 flex-col gap-6 lg:grid lg:grid-cols-[2fr_1fr] px-6 pb-6 relative">
-      {/* Error stack */}
       <ErrorStack
         errors={[
           ...(!myCampaigns.success

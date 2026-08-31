@@ -4,7 +4,6 @@ import {
   Plus,
   FolderKanban,
   Coins,
-  Settings,
 } from "lucide-react";
 
 export const SIDEBAR_GROUPS = [
@@ -51,7 +50,7 @@ export const SIDEBAR_GROUPS = [
       {
         id: "credits",
         title: "Credits",
-        href: "/credits",
+        href: "/dashboard/credits",
         icon: Coins,
       },
     ],

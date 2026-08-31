@@ -10,7 +10,7 @@ const CampaignInfo = ({
 }: {
   appIconUrl: string | null
   appName: string,
-  status: ParticipantStatus,
+  status?: ParticipantStatus,
   progress?: {
     currentDay: number,
     totalDays: number,
