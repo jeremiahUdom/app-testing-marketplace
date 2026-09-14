@@ -48,15 +48,25 @@ export type Authenticator = Prisma.AuthenticatorModel
  */
 export type Campaign = Prisma.CampaignModel
 /**
+ * Model CampaignTask
+ * 
+ */
+export type CampaignTask = Prisma.CampaignTaskModel
+/**
+ * Model CampaignParticipantTask
+ * 
+ */
+export type CampaignParticipantTask = Prisma.CampaignParticipantTaskModel
+/**
  * Model CampaignParticipant
  * 
  */
 export type CampaignParticipant = Prisma.CampaignParticipantModel
 /**
- * Model Feedback
+ * Model CampaignFeedback
  * 
  */
-export type Feedback = Prisma.FeedbackModel
+export type CampaignFeedback = Prisma.CampaignFeedbackModel
 /**
  * Model CreditTransaction
  * 

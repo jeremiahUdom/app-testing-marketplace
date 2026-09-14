@@ -22,8 +22,9 @@ const JoinCampaignButton = ({
 }: {
   campaignId: string,
   className?: string,
-  hasJoined?: boolean
+  hasJoined?: boolean,
 }) => {
+  // TODO: use usestate here for the pending state and error, you do not need action state
   const [state, formAction, pending] = useActionState(joinCampaign, initialState)
 
   if (hasJoined) {

@@ -32,7 +32,6 @@ const JoinedCampaignTable = ({campaigns = []}: Props) => {
       <TableHeader>
         <TableRow>
           <TableHead>Campaign</TableHead>
-          <TableHead className="text-center hidden lg:table-cell">Status</TableHead>
           <TableHead className="text-right w-[1%]"></TableHead>
         </TableRow>
       </TableHeader>

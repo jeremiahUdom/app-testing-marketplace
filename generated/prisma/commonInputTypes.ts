@@ -219,6 +219,23 @@ export type EnumCampaignStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumCampaignStatusFilter<$PrismaModel>
 }
 
+export type EnumParticipantTaskStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ParticipantTaskStatus | Prisma.EnumParticipantTaskStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ParticipantTaskStatus[] | Prisma.ListEnumParticipantTaskStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ParticipantTaskStatus[] | Prisma.ListEnumParticipantTaskStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumParticipantTaskStatusFilter<$PrismaModel> | $Enums.ParticipantTaskStatus
+}
+
+export type EnumParticipantTaskStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ParticipantTaskStatus | Prisma.EnumParticipantTaskStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ParticipantTaskStatus[] | Prisma.ListEnumParticipantTaskStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ParticipantTaskStatus[] | Prisma.ListEnumParticipantTaskStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumParticipantTaskStatusWithAggregatesFilter<$PrismaModel> | $Enums.ParticipantTaskStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumParticipantTaskStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumParticipantTaskStatusFilter<$PrismaModel>
+}
+
 export type EnumParticipantStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.ParticipantStatus | Prisma.EnumParticipantStatusFieldRefInput<$PrismaModel>
   in?: $Enums.ParticipantStatus[] | Prisma.ListEnumParticipantStatusFieldRefInput<$PrismaModel>
@@ -537,6 +554,23 @@ export type NestedEnumCampaignStatusWithAggregatesFilter<$PrismaModel = never> =
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumCampaignStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumCampaignStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumParticipantTaskStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ParticipantTaskStatus | Prisma.EnumParticipantTaskStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ParticipantTaskStatus[] | Prisma.ListEnumParticipantTaskStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ParticipantTaskStatus[] | Prisma.ListEnumParticipantTaskStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumParticipantTaskStatusFilter<$PrismaModel> | $Enums.ParticipantTaskStatus
+}
+
+export type NestedEnumParticipantTaskStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ParticipantTaskStatus | Prisma.EnumParticipantTaskStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ParticipantTaskStatus[] | Prisma.ListEnumParticipantTaskStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ParticipantTaskStatus[] | Prisma.ListEnumParticipantTaskStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumParticipantTaskStatusWithAggregatesFilter<$PrismaModel> | $Enums.ParticipantTaskStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumParticipantTaskStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumParticipantTaskStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumParticipantStatusFilter<$PrismaModel = never> = {

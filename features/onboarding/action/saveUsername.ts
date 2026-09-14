@@ -1,14 +1,14 @@
 "use server"
 
 import { auth } from "@/auth"
-import { z } from "zod"
+import { object } from "zod"
 import { usernameValidator } from "@/lib/validation/username"
 import { UsernameFormState } from "../types/UsernameFormState"
 import { prisma } from "@/lib/prisma"
 import { Prisma } from "@/generated/prisma/client"
 import { redirect } from "next/navigation"
 
-const usernameSchema = z.object({
+const usernameSchema = object({
   username: usernameValidator,
 });
 

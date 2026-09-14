@@ -30,8 +30,8 @@ export type UserActivityMinAggregateOutputType = {
   type: $Enums.ActivityType | null
   createdAt: Date | null
   campaignId: string | null
-  actorId: string | null
   creditTransactionId: string | null
+  actorId: string | null
 }
 
 export type UserActivityMaxAggregateOutputType = {
@@ -40,8 +40,8 @@ export type UserActivityMaxAggregateOutputType = {
   type: $Enums.ActivityType | null
   createdAt: Date | null
   campaignId: string | null
-  actorId: string | null
   creditTransactionId: string | null
+  actorId: string | null
 }
 
 export type UserActivityCountAggregateOutputType = {
@@ -50,9 +50,9 @@ export type UserActivityCountAggregateOutputType = {
   type: number
   createdAt: number
   campaignId: number
-  actorId: number
-  creditTransactionId: number
   metadata: number
+  creditTransactionId: number
+  actorId: number
   _all: number
 }
 
@@ -63,8 +63,8 @@ export type UserActivityMinAggregateInputType = {
   type?: true
   createdAt?: true
   campaignId?: true
-  actorId?: true
   creditTransactionId?: true
+  actorId?: true
 }
 
 export type UserActivityMaxAggregateInputType = {
@@ -73,8 +73,8 @@ export type UserActivityMaxAggregateInputType = {
   type?: true
   createdAt?: true
   campaignId?: true
-  actorId?: true
   creditTransactionId?: true
+  actorId?: true
 }
 
 export type UserActivityCountAggregateInputType = {
@@ -83,9 +83,9 @@ export type UserActivityCountAggregateInputType = {
   type?: true
   createdAt?: true
   campaignId?: true
-  actorId?: true
-  creditTransactionId?: true
   metadata?: true
+  creditTransactionId?: true
+  actorId?: true
   _all?: true
 }
 
@@ -167,9 +167,9 @@ export type UserActivityGroupByOutputType = {
   type: $Enums.ActivityType
   createdAt: Date
   campaignId: string | null
-  actorId: string | null
-  creditTransactionId: string | null
   metadata: runtime.JsonValue | null
+  creditTransactionId: string | null
+  actorId: string | null
   _count: UserActivityCountAggregateOutputType | null
   _min: UserActivityMinAggregateOutputType | null
   _max: UserActivityMaxAggregateOutputType | null
@@ -199,13 +199,13 @@ export type UserActivityWhereInput = {
   type?: Prisma.EnumActivityTypeFilter<"UserActivity"> | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFilter<"UserActivity"> | Date | string
   campaignId?: Prisma.StringNullableFilter<"UserActivity"> | string | null
-  actorId?: Prisma.StringNullableFilter<"UserActivity"> | string | null
-  creditTransactionId?: Prisma.StringNullableFilter<"UserActivity"> | string | null
   metadata?: Prisma.JsonNullableFilter<"UserActivity">
-  campaign?: Prisma.XOR<Prisma.CampaignNullableScalarRelationFilter, Prisma.CampaignWhereInput> | null
+  creditTransactionId?: Prisma.StringNullableFilter<"UserActivity"> | string | null
+  actorId?: Prisma.StringNullableFilter<"UserActivity"> | string | null
   actor?: Prisma.XOR<Prisma.CampaignParticipantNullableScalarRelationFilter, Prisma.CampaignParticipantWhereInput> | null
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  campaign?: Prisma.XOR<Prisma.CampaignNullableScalarRelationFilter, Prisma.CampaignWhereInput> | null
   creditTransaction?: Prisma.XOR<Prisma.CreditTransactionNullableScalarRelationFilter, Prisma.CreditTransactionWhereInput> | null
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type UserActivityOrderByWithRelationInput = {
@@ -214,13 +214,13 @@ export type UserActivityOrderByWithRelationInput = {
   type?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   campaignId?: Prisma.SortOrderInput | Prisma.SortOrder
-  actorId?: Prisma.SortOrderInput | Prisma.SortOrder
-  creditTransactionId?: Prisma.SortOrderInput | Prisma.SortOrder
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
-  campaign?: Prisma.CampaignOrderByWithRelationInput
+  creditTransactionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  actorId?: Prisma.SortOrderInput | Prisma.SortOrder
   actor?: Prisma.CampaignParticipantOrderByWithRelationInput
-  user?: Prisma.UserOrderByWithRelationInput
+  campaign?: Prisma.CampaignOrderByWithRelationInput
   creditTransaction?: Prisma.CreditTransactionOrderByWithRelationInput
+  user?: Prisma.UserOrderByWithRelationInput
 }
 
 export type UserActivityWhereUniqueInput = Prisma.AtLeast<{
@@ -232,13 +232,13 @@ export type UserActivityWhereUniqueInput = Prisma.AtLeast<{
   type?: Prisma.EnumActivityTypeFilter<"UserActivity"> | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFilter<"UserActivity"> | Date | string
   campaignId?: Prisma.StringNullableFilter<"UserActivity"> | string | null
-  actorId?: Prisma.StringNullableFilter<"UserActivity"> | string | null
-  creditTransactionId?: Prisma.StringNullableFilter<"UserActivity"> | string | null
   metadata?: Prisma.JsonNullableFilter<"UserActivity">
-  campaign?: Prisma.XOR<Prisma.CampaignNullableScalarRelationFilter, Prisma.CampaignWhereInput> | null
+  creditTransactionId?: Prisma.StringNullableFilter<"UserActivity"> | string | null
+  actorId?: Prisma.StringNullableFilter<"UserActivity"> | string | null
   actor?: Prisma.XOR<Prisma.CampaignParticipantNullableScalarRelationFilter, Prisma.CampaignParticipantWhereInput> | null
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  campaign?: Prisma.XOR<Prisma.CampaignNullableScalarRelationFilter, Prisma.CampaignWhereInput> | null
   creditTransaction?: Prisma.XOR<Prisma.CreditTransactionNullableScalarRelationFilter, Prisma.CreditTransactionWhereInput> | null
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id">
 
 export type UserActivityOrderByWithAggregationInput = {
@@ -247,9 +247,9 @@ export type UserActivityOrderByWithAggregationInput = {
   type?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   campaignId?: Prisma.SortOrderInput | Prisma.SortOrder
-  actorId?: Prisma.SortOrderInput | Prisma.SortOrder
-  creditTransactionId?: Prisma.SortOrderInput | Prisma.SortOrder
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
+  creditTransactionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  actorId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserActivityCountOrderByAggregateInput
   _max?: Prisma.UserActivityMaxOrderByAggregateInput
   _min?: Prisma.UserActivityMinOrderByAggregateInput
@@ -264,9 +264,9 @@ export type UserActivityScalarWhereWithAggregatesInput = {
   type?: Prisma.EnumActivityTypeWithAggregatesFilter<"UserActivity"> | $Enums.ActivityType
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserActivity"> | Date | string
   campaignId?: Prisma.StringNullableWithAggregatesFilter<"UserActivity"> | string | null
-  actorId?: Prisma.StringNullableWithAggregatesFilter<"UserActivity"> | string | null
-  creditTransactionId?: Prisma.StringNullableWithAggregatesFilter<"UserActivity"> | string | null
   metadata?: Prisma.JsonNullableWithAggregatesFilter<"UserActivity">
+  creditTransactionId?: Prisma.StringNullableWithAggregatesFilter<"UserActivity"> | string | null
+  actorId?: Prisma.StringNullableWithAggregatesFilter<"UserActivity"> | string | null
 }
 
 export type UserActivityCreateInput = {
@@ -274,10 +274,10 @@ export type UserActivityCreateInput = {
   type: $Enums.ActivityType
   createdAt?: Date | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  campaign?: Prisma.CampaignCreateNestedOneWithoutUserActivitiesInput
   actor?: Prisma.CampaignParticipantCreateNestedOneWithoutUserActivitiesInput
-  user: Prisma.UserCreateNestedOneWithoutUserActivitiesInput
+  campaign?: Prisma.CampaignCreateNestedOneWithoutUserActivitiesInput
   creditTransaction?: Prisma.CreditTransactionCreateNestedOneWithoutActivitiesInput
+  user: Prisma.UserCreateNestedOneWithoutUserActivitiesInput
 }
 
 export type UserActivityUncheckedCreateInput = {
@@ -286,9 +286,9 @@ export type UserActivityUncheckedCreateInput = {
   type: $Enums.ActivityType
   createdAt?: Date | string
   campaignId?: string | null
-  actorId?: string | null
-  creditTransactionId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: string | null
+  actorId?: string | null
 }
 
 export type UserActivityUpdateInput = {
@@ -296,10 +296,10 @@ export type UserActivityUpdateInput = {
   type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  campaign?: Prisma.CampaignUpdateOneWithoutUserActivitiesNestedInput
   actor?: Prisma.CampaignParticipantUpdateOneWithoutUserActivitiesNestedInput
-  user?: Prisma.UserUpdateOneRequiredWithoutUserActivitiesNestedInput
+  campaign?: Prisma.CampaignUpdateOneWithoutUserActivitiesNestedInput
   creditTransaction?: Prisma.CreditTransactionUpdateOneWithoutActivitiesNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutUserActivitiesNestedInput
 }
 
 export type UserActivityUncheckedUpdateInput = {
@@ -308,9 +308,9 @@ export type UserActivityUncheckedUpdateInput = {
   type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserActivityCreateManyInput = {
@@ -319,9 +319,9 @@ export type UserActivityCreateManyInput = {
   type: $Enums.ActivityType
   createdAt?: Date | string
   campaignId?: string | null
-  actorId?: string | null
-  creditTransactionId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: string | null
+  actorId?: string | null
 }
 
 export type UserActivityUpdateManyMutationInput = {
@@ -337,9 +337,9 @@ export type UserActivityUncheckedUpdateManyInput = {
   type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserActivityListRelationFilter = {
@@ -358,9 +358,9 @@ export type UserActivityCountOrderByAggregateInput = {
   type?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
-  actorId?: Prisma.SortOrder
-  creditTransactionId?: Prisma.SortOrder
   metadata?: Prisma.SortOrder
+  creditTransactionId?: Prisma.SortOrder
+  actorId?: Prisma.SortOrder
 }
 
 export type UserActivityMaxOrderByAggregateInput = {
@@ -369,8 +369,8 @@ export type UserActivityMaxOrderByAggregateInput = {
   type?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
-  actorId?: Prisma.SortOrder
   creditTransactionId?: Prisma.SortOrder
+  actorId?: Prisma.SortOrder
 }
 
 export type UserActivityMinOrderByAggregateInput = {
@@ -379,8 +379,8 @@ export type UserActivityMinOrderByAggregateInput = {
   type?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
-  actorId?: Prisma.SortOrder
   creditTransactionId?: Prisma.SortOrder
+  actorId?: Prisma.SortOrder
 }
 
 export type UserActivityCreateNestedManyWithoutUserInput = {
@@ -560,8 +560,8 @@ export type UserActivityCreateWithoutUserInput = {
   type: $Enums.ActivityType
   createdAt?: Date | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  campaign?: Prisma.CampaignCreateNestedOneWithoutUserActivitiesInput
   actor?: Prisma.CampaignParticipantCreateNestedOneWithoutUserActivitiesInput
+  campaign?: Prisma.CampaignCreateNestedOneWithoutUserActivitiesInput
   creditTransaction?: Prisma.CreditTransactionCreateNestedOneWithoutActivitiesInput
 }
 
@@ -570,9 +570,9 @@ export type UserActivityUncheckedCreateWithoutUserInput = {
   type: $Enums.ActivityType
   createdAt?: Date | string
   campaignId?: string | null
-  actorId?: string | null
-  creditTransactionId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: string | null
+  actorId?: string | null
 }
 
 export type UserActivityCreateOrConnectWithoutUserInput = {
@@ -610,9 +610,9 @@ export type UserActivityScalarWhereInput = {
   type?: Prisma.EnumActivityTypeFilter<"UserActivity"> | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFilter<"UserActivity"> | Date | string
   campaignId?: Prisma.StringNullableFilter<"UserActivity"> | string | null
-  actorId?: Prisma.StringNullableFilter<"UserActivity"> | string | null
-  creditTransactionId?: Prisma.StringNullableFilter<"UserActivity"> | string | null
   metadata?: Prisma.JsonNullableFilter<"UserActivity">
+  creditTransactionId?: Prisma.StringNullableFilter<"UserActivity"> | string | null
+  actorId?: Prisma.StringNullableFilter<"UserActivity"> | string | null
 }
 
 export type UserActivityCreateWithoutCampaignInput = {
@@ -621,8 +621,8 @@ export type UserActivityCreateWithoutCampaignInput = {
   createdAt?: Date | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   actor?: Prisma.CampaignParticipantCreateNestedOneWithoutUserActivitiesInput
-  user: Prisma.UserCreateNestedOneWithoutUserActivitiesInput
   creditTransaction?: Prisma.CreditTransactionCreateNestedOneWithoutActivitiesInput
+  user: Prisma.UserCreateNestedOneWithoutUserActivitiesInput
 }
 
 export type UserActivityUncheckedCreateWithoutCampaignInput = {
@@ -630,9 +630,9 @@ export type UserActivityUncheckedCreateWithoutCampaignInput = {
   userId: string
   type: $Enums.ActivityType
   createdAt?: Date | string
-  actorId?: string | null
-  creditTransactionId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: string | null
+  actorId?: string | null
 }
 
 export type UserActivityCreateOrConnectWithoutCampaignInput = {
@@ -667,8 +667,8 @@ export type UserActivityCreateWithoutActorInput = {
   createdAt?: Date | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   campaign?: Prisma.CampaignCreateNestedOneWithoutUserActivitiesInput
-  user: Prisma.UserCreateNestedOneWithoutUserActivitiesInput
   creditTransaction?: Prisma.CreditTransactionCreateNestedOneWithoutActivitiesInput
+  user: Prisma.UserCreateNestedOneWithoutUserActivitiesInput
 }
 
 export type UserActivityUncheckedCreateWithoutActorInput = {
@@ -677,8 +677,8 @@ export type UserActivityUncheckedCreateWithoutActorInput = {
   type: $Enums.ActivityType
   createdAt?: Date | string
   campaignId?: string | null
-  creditTransactionId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: string | null
 }
 
 export type UserActivityCreateOrConnectWithoutActorInput = {
@@ -712,8 +712,8 @@ export type UserActivityCreateWithoutCreditTransactionInput = {
   type: $Enums.ActivityType
   createdAt?: Date | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  campaign?: Prisma.CampaignCreateNestedOneWithoutUserActivitiesInput
   actor?: Prisma.CampaignParticipantCreateNestedOneWithoutUserActivitiesInput
+  campaign?: Prisma.CampaignCreateNestedOneWithoutUserActivitiesInput
   user: Prisma.UserCreateNestedOneWithoutUserActivitiesInput
 }
 
@@ -723,8 +723,8 @@ export type UserActivityUncheckedCreateWithoutCreditTransactionInput = {
   type: $Enums.ActivityType
   createdAt?: Date | string
   campaignId?: string | null
-  actorId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  actorId?: string | null
 }
 
 export type UserActivityCreateOrConnectWithoutCreditTransactionInput = {
@@ -758,9 +758,9 @@ export type UserActivityCreateManyUserInput = {
   type: $Enums.ActivityType
   createdAt?: Date | string
   campaignId?: string | null
-  actorId?: string | null
-  creditTransactionId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: string | null
+  actorId?: string | null
 }
 
 export type UserActivityUpdateWithoutUserInput = {
@@ -768,8 +768,8 @@ export type UserActivityUpdateWithoutUserInput = {
   type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  campaign?: Prisma.CampaignUpdateOneWithoutUserActivitiesNestedInput
   actor?: Prisma.CampaignParticipantUpdateOneWithoutUserActivitiesNestedInput
+  campaign?: Prisma.CampaignUpdateOneWithoutUserActivitiesNestedInput
   creditTransaction?: Prisma.CreditTransactionUpdateOneWithoutActivitiesNestedInput
 }
 
@@ -778,9 +778,9 @@ export type UserActivityUncheckedUpdateWithoutUserInput = {
   type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserActivityUncheckedUpdateManyWithoutUserInput = {
@@ -788,9 +788,9 @@ export type UserActivityUncheckedUpdateManyWithoutUserInput = {
   type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserActivityCreateManyCampaignInput = {
@@ -798,9 +798,9 @@ export type UserActivityCreateManyCampaignInput = {
   userId: string
   type: $Enums.ActivityType
   createdAt?: Date | string
-  actorId?: string | null
-  creditTransactionId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: string | null
+  actorId?: string | null
 }
 
 export type UserActivityUpdateWithoutCampaignInput = {
@@ -809,8 +809,8 @@ export type UserActivityUpdateWithoutCampaignInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   actor?: Prisma.CampaignParticipantUpdateOneWithoutUserActivitiesNestedInput
-  user?: Prisma.UserUpdateOneRequiredWithoutUserActivitiesNestedInput
   creditTransaction?: Prisma.CreditTransactionUpdateOneWithoutActivitiesNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutUserActivitiesNestedInput
 }
 
 export type UserActivityUncheckedUpdateWithoutCampaignInput = {
@@ -818,9 +818,9 @@ export type UserActivityUncheckedUpdateWithoutCampaignInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserActivityUncheckedUpdateManyWithoutCampaignInput = {
@@ -828,9 +828,9 @@ export type UserActivityUncheckedUpdateManyWithoutCampaignInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserActivityCreateManyActorInput = {
@@ -839,8 +839,8 @@ export type UserActivityCreateManyActorInput = {
   type: $Enums.ActivityType
   createdAt?: Date | string
   campaignId?: string | null
-  creditTransactionId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: string | null
 }
 
 export type UserActivityUpdateWithoutActorInput = {
@@ -849,8 +849,8 @@ export type UserActivityUpdateWithoutActorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   campaign?: Prisma.CampaignUpdateOneWithoutUserActivitiesNestedInput
-  user?: Prisma.UserUpdateOneRequiredWithoutUserActivitiesNestedInput
   creditTransaction?: Prisma.CreditTransactionUpdateOneWithoutActivitiesNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutUserActivitiesNestedInput
 }
 
 export type UserActivityUncheckedUpdateWithoutActorInput = {
@@ -859,8 +859,8 @@ export type UserActivityUncheckedUpdateWithoutActorInput = {
   type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserActivityUncheckedUpdateManyWithoutActorInput = {
@@ -869,8 +869,8 @@ export type UserActivityUncheckedUpdateManyWithoutActorInput = {
   type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  creditTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserActivityCreateManyCreditTransactionInput = {
@@ -879,8 +879,8 @@ export type UserActivityCreateManyCreditTransactionInput = {
   type: $Enums.ActivityType
   createdAt?: Date | string
   campaignId?: string | null
-  actorId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  actorId?: string | null
 }
 
 export type UserActivityUpdateWithoutCreditTransactionInput = {
@@ -888,8 +888,8 @@ export type UserActivityUpdateWithoutCreditTransactionInput = {
   type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  campaign?: Prisma.CampaignUpdateOneWithoutUserActivitiesNestedInput
   actor?: Prisma.CampaignParticipantUpdateOneWithoutUserActivitiesNestedInput
+  campaign?: Prisma.CampaignUpdateOneWithoutUserActivitiesNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutUserActivitiesNestedInput
 }
 
@@ -899,8 +899,8 @@ export type UserActivityUncheckedUpdateWithoutCreditTransactionInput = {
   type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserActivityUncheckedUpdateManyWithoutCreditTransactionInput = {
@@ -909,8 +909,8 @@ export type UserActivityUncheckedUpdateManyWithoutCreditTransactionInput = {
   type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -921,13 +921,13 @@ export type UserActivitySelect<ExtArgs extends runtime.Types.Extensions.Internal
   type?: boolean
   createdAt?: boolean
   campaignId?: boolean
-  actorId?: boolean
-  creditTransactionId?: boolean
   metadata?: boolean
-  campaign?: boolean | Prisma.UserActivity$campaignArgs<ExtArgs>
+  creditTransactionId?: boolean
+  actorId?: boolean
   actor?: boolean | Prisma.UserActivity$actorArgs<ExtArgs>
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  campaign?: boolean | Prisma.UserActivity$campaignArgs<ExtArgs>
   creditTransaction?: boolean | Prisma.UserActivity$creditTransactionArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userActivity"]>
 
 export type UserActivitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -936,13 +936,13 @@ export type UserActivitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   type?: boolean
   createdAt?: boolean
   campaignId?: boolean
-  actorId?: boolean
-  creditTransactionId?: boolean
   metadata?: boolean
-  campaign?: boolean | Prisma.UserActivity$campaignArgs<ExtArgs>
+  creditTransactionId?: boolean
+  actorId?: boolean
   actor?: boolean | Prisma.UserActivity$actorArgs<ExtArgs>
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  campaign?: boolean | Prisma.UserActivity$campaignArgs<ExtArgs>
   creditTransaction?: boolean | Prisma.UserActivity$creditTransactionArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userActivity"]>
 
 export type UserActivitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -951,13 +951,13 @@ export type UserActivitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   type?: boolean
   createdAt?: boolean
   campaignId?: boolean
-  actorId?: boolean
-  creditTransactionId?: boolean
   metadata?: boolean
-  campaign?: boolean | Prisma.UserActivity$campaignArgs<ExtArgs>
+  creditTransactionId?: boolean
+  actorId?: boolean
   actor?: boolean | Prisma.UserActivity$actorArgs<ExtArgs>
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  campaign?: boolean | Prisma.UserActivity$campaignArgs<ExtArgs>
   creditTransaction?: boolean | Prisma.UserActivity$creditTransactionArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userActivity"]>
 
 export type UserActivitySelectScalar = {
@@ -966,38 +966,38 @@ export type UserActivitySelectScalar = {
   type?: boolean
   createdAt?: boolean
   campaignId?: boolean
-  actorId?: boolean
-  creditTransactionId?: boolean
   metadata?: boolean
+  creditTransactionId?: boolean
+  actorId?: boolean
 }
 
-export type UserActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "type" | "createdAt" | "campaignId" | "actorId" | "creditTransactionId" | "metadata", ExtArgs["result"]["userActivity"]>
+export type UserActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "type" | "createdAt" | "campaignId" | "metadata" | "creditTransactionId" | "actorId", ExtArgs["result"]["userActivity"]>
 export type UserActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  campaign?: boolean | Prisma.UserActivity$campaignArgs<ExtArgs>
   actor?: boolean | Prisma.UserActivity$actorArgs<ExtArgs>
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  campaign?: boolean | Prisma.UserActivity$campaignArgs<ExtArgs>
   creditTransaction?: boolean | Prisma.UserActivity$creditTransactionArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type UserActivityIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  campaign?: boolean | Prisma.UserActivity$campaignArgs<ExtArgs>
   actor?: boolean | Prisma.UserActivity$actorArgs<ExtArgs>
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  campaign?: boolean | Prisma.UserActivity$campaignArgs<ExtArgs>
   creditTransaction?: boolean | Prisma.UserActivity$creditTransactionArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type UserActivityIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  campaign?: boolean | Prisma.UserActivity$campaignArgs<ExtArgs>
   actor?: boolean | Prisma.UserActivity$actorArgs<ExtArgs>
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  campaign?: boolean | Prisma.UserActivity$campaignArgs<ExtArgs>
   creditTransaction?: boolean | Prisma.UserActivity$creditTransactionArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $UserActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "UserActivity"
   objects: {
-    campaign: Prisma.$CampaignPayload<ExtArgs> | null
     actor: Prisma.$CampaignParticipantPayload<ExtArgs> | null
-    user: Prisma.$UserPayload<ExtArgs>
+    campaign: Prisma.$CampaignPayload<ExtArgs> | null
     creditTransaction: Prisma.$CreditTransactionPayload<ExtArgs> | null
+    user: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1005,9 +1005,9 @@ export type $UserActivityPayload<ExtArgs extends runtime.Types.Extensions.Intern
     type: $Enums.ActivityType
     createdAt: Date
     campaignId: string | null
-    actorId: string | null
-    creditTransactionId: string | null
     metadata: runtime.JsonValue | null
+    creditTransactionId: string | null
+    actorId: string | null
   }, ExtArgs["result"]["userActivity"]>
   composites: {}
 }
@@ -1402,10 +1402,10 @@ readonly fields: UserActivityFieldRefs;
  */
 export interface Prisma__UserActivityClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  campaign<T extends Prisma.UserActivity$campaignArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserActivity$campaignArgs<ExtArgs>>): Prisma.Prisma__CampaignClient<runtime.Types.Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   actor<T extends Prisma.UserActivity$actorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserActivity$actorArgs<ExtArgs>>): Prisma.Prisma__CampaignParticipantClient<runtime.Types.Result.GetResult<Prisma.$CampaignParticipantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  campaign<T extends Prisma.UserActivity$campaignArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserActivity$campaignArgs<ExtArgs>>): Prisma.Prisma__CampaignClient<runtime.Types.Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   creditTransaction<T extends Prisma.UserActivity$creditTransactionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserActivity$creditTransactionArgs<ExtArgs>>): Prisma.Prisma__CreditTransactionClient<runtime.Types.Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1440,9 +1440,9 @@ export interface UserActivityFieldRefs {
   readonly type: Prisma.FieldRef<"UserActivity", 'ActivityType'>
   readonly createdAt: Prisma.FieldRef<"UserActivity", 'DateTime'>
   readonly campaignId: Prisma.FieldRef<"UserActivity", 'String'>
-  readonly actorId: Prisma.FieldRef<"UserActivity", 'String'>
-  readonly creditTransactionId: Prisma.FieldRef<"UserActivity", 'String'>
   readonly metadata: Prisma.FieldRef<"UserActivity", 'Json'>
+  readonly creditTransactionId: Prisma.FieldRef<"UserActivity", 'String'>
+  readonly actorId: Prisma.FieldRef<"UserActivity", 'String'>
 }
     
 
@@ -1844,25 +1844,6 @@ export type UserActivityDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
- * UserActivity.campaign
- */
-export type UserActivity$campaignArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Campaign
-   */
-  select?: Prisma.CampaignSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Campaign
-   */
-  omit?: Prisma.CampaignOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CampaignInclude<ExtArgs> | null
-  where?: Prisma.CampaignWhereInput
-}
-
-/**
  * UserActivity.actor
  */
 export type UserActivity$actorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1879,6 +1860,25 @@ export type UserActivity$actorArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.CampaignParticipantInclude<ExtArgs> | null
   where?: Prisma.CampaignParticipantWhereInput
+}
+
+/**
+ * UserActivity.campaign
+ */
+export type UserActivity$campaignArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Campaign
+   */
+  select?: Prisma.CampaignSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Campaign
+   */
+  omit?: Prisma.CampaignOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignInclude<ExtArgs> | null
+  where?: Prisma.CampaignWhereInput
 }
 
 /**

@@ -84,7 +84,6 @@ export type CampaignCountAggregateOutputType = {
   creatorId: number
   appName: number
   googlePlayTestLink: number
-  testInstructions: number
   appIconUrl: number
   testingPeriod: number
   _all: number
@@ -149,7 +148,6 @@ export type CampaignCountAggregateInputType = {
   creatorId?: true
   appName?: true
   googlePlayTestLink?: true
-  testInstructions?: true
   appIconUrl?: true
   testingPeriod?: true
   _all?: true
@@ -253,7 +251,6 @@ export type CampaignGroupByOutputType = {
   creatorId: string
   appName: string
   googlePlayTestLink: string
-  testInstructions: string[]
   appIconUrl: string | null
   testingPeriod: number
   _count: CampaignCountAggregateOutputType | null
@@ -293,12 +290,13 @@ export type CampaignWhereInput = {
   creatorId?: Prisma.StringFilter<"Campaign"> | string
   appName?: Prisma.StringFilter<"Campaign"> | string
   googlePlayTestLink?: Prisma.StringFilter<"Campaign"> | string
-  testInstructions?: Prisma.StringNullableListFilter<"Campaign">
   appIconUrl?: Prisma.StringNullableFilter<"Campaign"> | string | null
   testingPeriod?: Prisma.IntFilter<"Campaign"> | number
   creator?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   campaignParticipants?: Prisma.CampaignParticipantListRelationFilter
+  campaignTasks?: Prisma.CampaignTaskListRelationFilter
   userActivities?: Prisma.UserActivityListRelationFilter
+  feedbacks?: Prisma.CampaignFeedbackListRelationFilter
 }
 
 export type CampaignOrderByWithRelationInput = {
@@ -313,12 +311,13 @@ export type CampaignOrderByWithRelationInput = {
   creatorId?: Prisma.SortOrder
   appName?: Prisma.SortOrder
   googlePlayTestLink?: Prisma.SortOrder
-  testInstructions?: Prisma.SortOrder
   appIconUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   testingPeriod?: Prisma.SortOrder
   creator?: Prisma.UserOrderByWithRelationInput
   campaignParticipants?: Prisma.CampaignParticipantOrderByRelationAggregateInput
+  campaignTasks?: Prisma.CampaignTaskOrderByRelationAggregateInput
   userActivities?: Prisma.UserActivityOrderByRelationAggregateInput
+  feedbacks?: Prisma.CampaignFeedbackOrderByRelationAggregateInput
 }
 
 export type CampaignWhereUniqueInput = Prisma.AtLeast<{
@@ -336,12 +335,13 @@ export type CampaignWhereUniqueInput = Prisma.AtLeast<{
   creatorId?: Prisma.StringFilter<"Campaign"> | string
   appName?: Prisma.StringFilter<"Campaign"> | string
   googlePlayTestLink?: Prisma.StringFilter<"Campaign"> | string
-  testInstructions?: Prisma.StringNullableListFilter<"Campaign">
   appIconUrl?: Prisma.StringNullableFilter<"Campaign"> | string | null
   testingPeriod?: Prisma.IntFilter<"Campaign"> | number
   creator?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   campaignParticipants?: Prisma.CampaignParticipantListRelationFilter
+  campaignTasks?: Prisma.CampaignTaskListRelationFilter
   userActivities?: Prisma.UserActivityListRelationFilter
+  feedbacks?: Prisma.CampaignFeedbackListRelationFilter
 }, "id">
 
 export type CampaignOrderByWithAggregationInput = {
@@ -356,7 +356,6 @@ export type CampaignOrderByWithAggregationInput = {
   creatorId?: Prisma.SortOrder
   appName?: Prisma.SortOrder
   googlePlayTestLink?: Prisma.SortOrder
-  testInstructions?: Prisma.SortOrder
   appIconUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   testingPeriod?: Prisma.SortOrder
   _count?: Prisma.CampaignCountOrderByAggregateInput
@@ -381,7 +380,6 @@ export type CampaignScalarWhereWithAggregatesInput = {
   creatorId?: Prisma.StringWithAggregatesFilter<"Campaign"> | string
   appName?: Prisma.StringWithAggregatesFilter<"Campaign"> | string
   googlePlayTestLink?: Prisma.StringWithAggregatesFilter<"Campaign"> | string
-  testInstructions?: Prisma.StringNullableListFilter<"Campaign">
   appIconUrl?: Prisma.StringNullableWithAggregatesFilter<"Campaign"> | string | null
   testingPeriod?: Prisma.IntWithAggregatesFilter<"Campaign"> | number
 }
@@ -397,12 +395,13 @@ export type CampaignCreateInput = {
   updatedAt?: Date | string
   appName: string
   googlePlayTestLink: string
-  testInstructions?: Prisma.CampaignCreatetestInstructionsInput | string[]
   appIconUrl?: string | null
   testingPeriod: number
   creator: Prisma.UserCreateNestedOneWithoutCreatedCampaignsInput
   campaignParticipants?: Prisma.CampaignParticipantCreateNestedManyWithoutCampaignInput
+  campaignTasks?: Prisma.CampaignTaskCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityCreateNestedManyWithoutCampaignInput
+  feedbacks?: Prisma.CampaignFeedbackCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateInput = {
@@ -417,11 +416,12 @@ export type CampaignUncheckedCreateInput = {
   creatorId: string
   appName: string
   googlePlayTestLink: string
-  testInstructions?: Prisma.CampaignCreatetestInstructionsInput | string[]
   appIconUrl?: string | null
   testingPeriod: number
   campaignParticipants?: Prisma.CampaignParticipantUncheckedCreateNestedManyWithoutCampaignInput
+  campaignTasks?: Prisma.CampaignTaskUncheckedCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityUncheckedCreateNestedManyWithoutCampaignInput
+  feedbacks?: Prisma.CampaignFeedbackUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUpdateInput = {
@@ -435,12 +435,13 @@ export type CampaignUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   appName?: Prisma.StringFieldUpdateOperationsInput | string
   googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
-  testInstructions?: Prisma.CampaignUpdatetestInstructionsInput | string[]
   appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedCampaignsNestedInput
   campaignParticipants?: Prisma.CampaignParticipantUpdateManyWithoutCampaignNestedInput
+  campaignTasks?: Prisma.CampaignTaskUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUpdateManyWithoutCampaignNestedInput
+  feedbacks?: Prisma.CampaignFeedbackUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateInput = {
@@ -455,11 +456,12 @@ export type CampaignUncheckedUpdateInput = {
   creatorId?: Prisma.StringFieldUpdateOperationsInput | string
   appName?: Prisma.StringFieldUpdateOperationsInput | string
   googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
-  testInstructions?: Prisma.CampaignUpdatetestInstructionsInput | string[]
   appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   campaignParticipants?: Prisma.CampaignParticipantUncheckedUpdateManyWithoutCampaignNestedInput
+  campaignTasks?: Prisma.CampaignTaskUncheckedUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUncheckedUpdateManyWithoutCampaignNestedInput
+  feedbacks?: Prisma.CampaignFeedbackUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateManyInput = {
@@ -474,7 +476,6 @@ export type CampaignCreateManyInput = {
   creatorId: string
   appName: string
   googlePlayTestLink: string
-  testInstructions?: Prisma.CampaignCreatetestInstructionsInput | string[]
   appIconUrl?: string | null
   testingPeriod: number
 }
@@ -490,7 +491,6 @@ export type CampaignUpdateManyMutationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   appName?: Prisma.StringFieldUpdateOperationsInput | string
   googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
-  testInstructions?: Prisma.CampaignUpdatetestInstructionsInput | string[]
   appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
 }
@@ -507,7 +507,6 @@ export type CampaignUncheckedUpdateManyInput = {
   creatorId?: Prisma.StringFieldUpdateOperationsInput | string
   appName?: Prisma.StringFieldUpdateOperationsInput | string
   googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
-  testInstructions?: Prisma.CampaignUpdatetestInstructionsInput | string[]
   appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
 }
@@ -522,14 +521,6 @@ export type CampaignOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type StringNullableListFilter<$PrismaModel = never> = {
-  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
-  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
-  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
-}
-
 export type CampaignCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -542,7 +533,6 @@ export type CampaignCountOrderByAggregateInput = {
   creatorId?: Prisma.SortOrder
   appName?: Prisma.SortOrder
   googlePlayTestLink?: Prisma.SortOrder
-  testInstructions?: Prisma.SortOrder
   appIconUrl?: Prisma.SortOrder
   testingPeriod?: Prisma.SortOrder
 }
@@ -645,17 +635,22 @@ export type CampaignUncheckedUpdateManyWithoutCreatorNestedInput = {
   deleteMany?: Prisma.CampaignScalarWhereInput | Prisma.CampaignScalarWhereInput[]
 }
 
-export type CampaignCreatetestInstructionsInput = {
-  set: string[]
-}
-
 export type EnumCampaignStatusFieldUpdateOperationsInput = {
   set?: $Enums.CampaignStatus
 }
 
-export type CampaignUpdatetestInstructionsInput = {
-  set?: string[]
-  push?: string | string[]
+export type CampaignCreateNestedOneWithoutCampaignTasksInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutCampaignTasksInput, Prisma.CampaignUncheckedCreateWithoutCampaignTasksInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutCampaignTasksInput
+  connect?: Prisma.CampaignWhereUniqueInput
+}
+
+export type CampaignUpdateOneRequiredWithoutCampaignTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutCampaignTasksInput, Prisma.CampaignUncheckedCreateWithoutCampaignTasksInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutCampaignTasksInput
+  upsert?: Prisma.CampaignUpsertWithoutCampaignTasksInput
+  connect?: Prisma.CampaignWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignUpdateToOneWithWhereWithoutCampaignTasksInput, Prisma.CampaignUpdateWithoutCampaignTasksInput>, Prisma.CampaignUncheckedUpdateWithoutCampaignTasksInput>
 }
 
 export type CampaignCreateNestedOneWithoutCampaignParticipantsInput = {
@@ -670,6 +665,20 @@ export type CampaignUpdateOneRequiredWithoutCampaignParticipantsNestedInput = {
   upsert?: Prisma.CampaignUpsertWithoutCampaignParticipantsInput
   connect?: Prisma.CampaignWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignUpdateToOneWithWhereWithoutCampaignParticipantsInput, Prisma.CampaignUpdateWithoutCampaignParticipantsInput>, Prisma.CampaignUncheckedUpdateWithoutCampaignParticipantsInput>
+}
+
+export type CampaignCreateNestedOneWithoutFeedbacksInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutFeedbacksInput, Prisma.CampaignUncheckedCreateWithoutFeedbacksInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutFeedbacksInput
+  connect?: Prisma.CampaignWhereUniqueInput
+}
+
+export type CampaignUpdateOneRequiredWithoutFeedbacksNestedInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutFeedbacksInput, Prisma.CampaignUncheckedCreateWithoutFeedbacksInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutFeedbacksInput
+  upsert?: Prisma.CampaignUpsertWithoutFeedbacksInput
+  connect?: Prisma.CampaignWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignUpdateToOneWithWhereWithoutFeedbacksInput, Prisma.CampaignUpdateWithoutFeedbacksInput>, Prisma.CampaignUncheckedUpdateWithoutFeedbacksInput>
 }
 
 export type CampaignCreateNestedOneWithoutUserActivitiesInput = {
@@ -699,11 +708,12 @@ export type CampaignCreateWithoutCreatorInput = {
   updatedAt?: Date | string
   appName: string
   googlePlayTestLink: string
-  testInstructions?: Prisma.CampaignCreatetestInstructionsInput | string[]
   appIconUrl?: string | null
   testingPeriod: number
   campaignParticipants?: Prisma.CampaignParticipantCreateNestedManyWithoutCampaignInput
+  campaignTasks?: Prisma.CampaignTaskCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityCreateNestedManyWithoutCampaignInput
+  feedbacks?: Prisma.CampaignFeedbackCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutCreatorInput = {
@@ -717,11 +727,12 @@ export type CampaignUncheckedCreateWithoutCreatorInput = {
   updatedAt?: Date | string
   appName: string
   googlePlayTestLink: string
-  testInstructions?: Prisma.CampaignCreatetestInstructionsInput | string[]
   appIconUrl?: string | null
   testingPeriod: number
   campaignParticipants?: Prisma.CampaignParticipantUncheckedCreateNestedManyWithoutCampaignInput
+  campaignTasks?: Prisma.CampaignTaskUncheckedCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityUncheckedCreateNestedManyWithoutCampaignInput
+  feedbacks?: Prisma.CampaignFeedbackUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutCreatorInput = {
@@ -765,9 +776,100 @@ export type CampaignScalarWhereInput = {
   creatorId?: Prisma.StringFilter<"Campaign"> | string
   appName?: Prisma.StringFilter<"Campaign"> | string
   googlePlayTestLink?: Prisma.StringFilter<"Campaign"> | string
-  testInstructions?: Prisma.StringNullableListFilter<"Campaign">
   appIconUrl?: Prisma.StringNullableFilter<"Campaign"> | string | null
   testingPeriod?: Prisma.IntFilter<"Campaign"> | number
+}
+
+export type CampaignCreateWithoutCampaignTasksInput = {
+  id?: string
+  description: string
+  testersNeeded: number
+  status?: $Enums.CampaignStatus
+  creditsDeposited: number
+  creditsRemaining: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appName: string
+  googlePlayTestLink: string
+  appIconUrl?: string | null
+  testingPeriod: number
+  creator: Prisma.UserCreateNestedOneWithoutCreatedCampaignsInput
+  campaignParticipants?: Prisma.CampaignParticipantCreateNestedManyWithoutCampaignInput
+  userActivities?: Prisma.UserActivityCreateNestedManyWithoutCampaignInput
+  feedbacks?: Prisma.CampaignFeedbackCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignUncheckedCreateWithoutCampaignTasksInput = {
+  id?: string
+  description: string
+  testersNeeded: number
+  status?: $Enums.CampaignStatus
+  creditsDeposited: number
+  creditsRemaining: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  creatorId: string
+  appName: string
+  googlePlayTestLink: string
+  appIconUrl?: string | null
+  testingPeriod: number
+  campaignParticipants?: Prisma.CampaignParticipantUncheckedCreateNestedManyWithoutCampaignInput
+  userActivities?: Prisma.UserActivityUncheckedCreateNestedManyWithoutCampaignInput
+  feedbacks?: Prisma.CampaignFeedbackUncheckedCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignCreateOrConnectWithoutCampaignTasksInput = {
+  where: Prisma.CampaignWhereUniqueInput
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutCampaignTasksInput, Prisma.CampaignUncheckedCreateWithoutCampaignTasksInput>
+}
+
+export type CampaignUpsertWithoutCampaignTasksInput = {
+  update: Prisma.XOR<Prisma.CampaignUpdateWithoutCampaignTasksInput, Prisma.CampaignUncheckedUpdateWithoutCampaignTasksInput>
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutCampaignTasksInput, Prisma.CampaignUncheckedCreateWithoutCampaignTasksInput>
+  where?: Prisma.CampaignWhereInput
+}
+
+export type CampaignUpdateToOneWithWhereWithoutCampaignTasksInput = {
+  where?: Prisma.CampaignWhereInput
+  data: Prisma.XOR<Prisma.CampaignUpdateWithoutCampaignTasksInput, Prisma.CampaignUncheckedUpdateWithoutCampaignTasksInput>
+}
+
+export type CampaignUpdateWithoutCampaignTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  testersNeeded?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumCampaignStatusFieldUpdateOperationsInput | $Enums.CampaignStatus
+  creditsDeposited?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appName?: Prisma.StringFieldUpdateOperationsInput | string
+  googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
+  appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
+  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedCampaignsNestedInput
+  campaignParticipants?: Prisma.CampaignParticipantUpdateManyWithoutCampaignNestedInput
+  userActivities?: Prisma.UserActivityUpdateManyWithoutCampaignNestedInput
+  feedbacks?: Prisma.CampaignFeedbackUpdateManyWithoutCampaignNestedInput
+}
+
+export type CampaignUncheckedUpdateWithoutCampaignTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  testersNeeded?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumCampaignStatusFieldUpdateOperationsInput | $Enums.CampaignStatus
+  creditsDeposited?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creatorId?: Prisma.StringFieldUpdateOperationsInput | string
+  appName?: Prisma.StringFieldUpdateOperationsInput | string
+  googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
+  appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
+  campaignParticipants?: Prisma.CampaignParticipantUncheckedUpdateManyWithoutCampaignNestedInput
+  userActivities?: Prisma.UserActivityUncheckedUpdateManyWithoutCampaignNestedInput
+  feedbacks?: Prisma.CampaignFeedbackUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutCampaignParticipantsInput = {
@@ -781,11 +883,12 @@ export type CampaignCreateWithoutCampaignParticipantsInput = {
   updatedAt?: Date | string
   appName: string
   googlePlayTestLink: string
-  testInstructions?: Prisma.CampaignCreatetestInstructionsInput | string[]
   appIconUrl?: string | null
   testingPeriod: number
   creator: Prisma.UserCreateNestedOneWithoutCreatedCampaignsInput
+  campaignTasks?: Prisma.CampaignTaskCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityCreateNestedManyWithoutCampaignInput
+  feedbacks?: Prisma.CampaignFeedbackCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutCampaignParticipantsInput = {
@@ -800,10 +903,11 @@ export type CampaignUncheckedCreateWithoutCampaignParticipantsInput = {
   creatorId: string
   appName: string
   googlePlayTestLink: string
-  testInstructions?: Prisma.CampaignCreatetestInstructionsInput | string[]
   appIconUrl?: string | null
   testingPeriod: number
+  campaignTasks?: Prisma.CampaignTaskUncheckedCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityUncheckedCreateNestedManyWithoutCampaignInput
+  feedbacks?: Prisma.CampaignFeedbackUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutCampaignParticipantsInput = {
@@ -833,11 +937,12 @@ export type CampaignUpdateWithoutCampaignParticipantsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   appName?: Prisma.StringFieldUpdateOperationsInput | string
   googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
-  testInstructions?: Prisma.CampaignUpdatetestInstructionsInput | string[]
   appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedCampaignsNestedInput
+  campaignTasks?: Prisma.CampaignTaskUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUpdateManyWithoutCampaignNestedInput
+  feedbacks?: Prisma.CampaignFeedbackUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutCampaignParticipantsInput = {
@@ -852,9 +957,102 @@ export type CampaignUncheckedUpdateWithoutCampaignParticipantsInput = {
   creatorId?: Prisma.StringFieldUpdateOperationsInput | string
   appName?: Prisma.StringFieldUpdateOperationsInput | string
   googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
-  testInstructions?: Prisma.CampaignUpdatetestInstructionsInput | string[]
   appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
+  campaignTasks?: Prisma.CampaignTaskUncheckedUpdateManyWithoutCampaignNestedInput
+  userActivities?: Prisma.UserActivityUncheckedUpdateManyWithoutCampaignNestedInput
+  feedbacks?: Prisma.CampaignFeedbackUncheckedUpdateManyWithoutCampaignNestedInput
+}
+
+export type CampaignCreateWithoutFeedbacksInput = {
+  id?: string
+  description: string
+  testersNeeded: number
+  status?: $Enums.CampaignStatus
+  creditsDeposited: number
+  creditsRemaining: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appName: string
+  googlePlayTestLink: string
+  appIconUrl?: string | null
+  testingPeriod: number
+  creator: Prisma.UserCreateNestedOneWithoutCreatedCampaignsInput
+  campaignParticipants?: Prisma.CampaignParticipantCreateNestedManyWithoutCampaignInput
+  campaignTasks?: Prisma.CampaignTaskCreateNestedManyWithoutCampaignInput
+  userActivities?: Prisma.UserActivityCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignUncheckedCreateWithoutFeedbacksInput = {
+  id?: string
+  description: string
+  testersNeeded: number
+  status?: $Enums.CampaignStatus
+  creditsDeposited: number
+  creditsRemaining: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  creatorId: string
+  appName: string
+  googlePlayTestLink: string
+  appIconUrl?: string | null
+  testingPeriod: number
+  campaignParticipants?: Prisma.CampaignParticipantUncheckedCreateNestedManyWithoutCampaignInput
+  campaignTasks?: Prisma.CampaignTaskUncheckedCreateNestedManyWithoutCampaignInput
+  userActivities?: Prisma.UserActivityUncheckedCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignCreateOrConnectWithoutFeedbacksInput = {
+  where: Prisma.CampaignWhereUniqueInput
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutFeedbacksInput, Prisma.CampaignUncheckedCreateWithoutFeedbacksInput>
+}
+
+export type CampaignUpsertWithoutFeedbacksInput = {
+  update: Prisma.XOR<Prisma.CampaignUpdateWithoutFeedbacksInput, Prisma.CampaignUncheckedUpdateWithoutFeedbacksInput>
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutFeedbacksInput, Prisma.CampaignUncheckedCreateWithoutFeedbacksInput>
+  where?: Prisma.CampaignWhereInput
+}
+
+export type CampaignUpdateToOneWithWhereWithoutFeedbacksInput = {
+  where?: Prisma.CampaignWhereInput
+  data: Prisma.XOR<Prisma.CampaignUpdateWithoutFeedbacksInput, Prisma.CampaignUncheckedUpdateWithoutFeedbacksInput>
+}
+
+export type CampaignUpdateWithoutFeedbacksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  testersNeeded?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumCampaignStatusFieldUpdateOperationsInput | $Enums.CampaignStatus
+  creditsDeposited?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appName?: Prisma.StringFieldUpdateOperationsInput | string
+  googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
+  appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
+  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedCampaignsNestedInput
+  campaignParticipants?: Prisma.CampaignParticipantUpdateManyWithoutCampaignNestedInput
+  campaignTasks?: Prisma.CampaignTaskUpdateManyWithoutCampaignNestedInput
+  userActivities?: Prisma.UserActivityUpdateManyWithoutCampaignNestedInput
+}
+
+export type CampaignUncheckedUpdateWithoutFeedbacksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  testersNeeded?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumCampaignStatusFieldUpdateOperationsInput | $Enums.CampaignStatus
+  creditsDeposited?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creatorId?: Prisma.StringFieldUpdateOperationsInput | string
+  appName?: Prisma.StringFieldUpdateOperationsInput | string
+  googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
+  appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
+  campaignParticipants?: Prisma.CampaignParticipantUncheckedUpdateManyWithoutCampaignNestedInput
+  campaignTasks?: Prisma.CampaignTaskUncheckedUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
@@ -869,11 +1067,12 @@ export type CampaignCreateWithoutUserActivitiesInput = {
   updatedAt?: Date | string
   appName: string
   googlePlayTestLink: string
-  testInstructions?: Prisma.CampaignCreatetestInstructionsInput | string[]
   appIconUrl?: string | null
   testingPeriod: number
   creator: Prisma.UserCreateNestedOneWithoutCreatedCampaignsInput
   campaignParticipants?: Prisma.CampaignParticipantCreateNestedManyWithoutCampaignInput
+  campaignTasks?: Prisma.CampaignTaskCreateNestedManyWithoutCampaignInput
+  feedbacks?: Prisma.CampaignFeedbackCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutUserActivitiesInput = {
@@ -888,10 +1087,11 @@ export type CampaignUncheckedCreateWithoutUserActivitiesInput = {
   creatorId: string
   appName: string
   googlePlayTestLink: string
-  testInstructions?: Prisma.CampaignCreatetestInstructionsInput | string[]
   appIconUrl?: string | null
   testingPeriod: number
   campaignParticipants?: Prisma.CampaignParticipantUncheckedCreateNestedManyWithoutCampaignInput
+  campaignTasks?: Prisma.CampaignTaskUncheckedCreateNestedManyWithoutCampaignInput
+  feedbacks?: Prisma.CampaignFeedbackUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutUserActivitiesInput = {
@@ -921,11 +1121,12 @@ export type CampaignUpdateWithoutUserActivitiesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   appName?: Prisma.StringFieldUpdateOperationsInput | string
   googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
-  testInstructions?: Prisma.CampaignUpdatetestInstructionsInput | string[]
   appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedCampaignsNestedInput
   campaignParticipants?: Prisma.CampaignParticipantUpdateManyWithoutCampaignNestedInput
+  campaignTasks?: Prisma.CampaignTaskUpdateManyWithoutCampaignNestedInput
+  feedbacks?: Prisma.CampaignFeedbackUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutUserActivitiesInput = {
@@ -940,10 +1141,11 @@ export type CampaignUncheckedUpdateWithoutUserActivitiesInput = {
   creatorId?: Prisma.StringFieldUpdateOperationsInput | string
   appName?: Prisma.StringFieldUpdateOperationsInput | string
   googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
-  testInstructions?: Prisma.CampaignUpdatetestInstructionsInput | string[]
   appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   campaignParticipants?: Prisma.CampaignParticipantUncheckedUpdateManyWithoutCampaignNestedInput
+  campaignTasks?: Prisma.CampaignTaskUncheckedUpdateManyWithoutCampaignNestedInput
+  feedbacks?: Prisma.CampaignFeedbackUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateManyCreatorInput = {
@@ -957,7 +1159,6 @@ export type CampaignCreateManyCreatorInput = {
   updatedAt?: Date | string
   appName: string
   googlePlayTestLink: string
-  testInstructions?: Prisma.CampaignCreatetestInstructionsInput | string[]
   appIconUrl?: string | null
   testingPeriod: number
 }
@@ -973,11 +1174,12 @@ export type CampaignUpdateWithoutCreatorInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   appName?: Prisma.StringFieldUpdateOperationsInput | string
   googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
-  testInstructions?: Prisma.CampaignUpdatetestInstructionsInput | string[]
   appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   campaignParticipants?: Prisma.CampaignParticipantUpdateManyWithoutCampaignNestedInput
+  campaignTasks?: Prisma.CampaignTaskUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUpdateManyWithoutCampaignNestedInput
+  feedbacks?: Prisma.CampaignFeedbackUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutCreatorInput = {
@@ -991,11 +1193,12 @@ export type CampaignUncheckedUpdateWithoutCreatorInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   appName?: Prisma.StringFieldUpdateOperationsInput | string
   googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
-  testInstructions?: Prisma.CampaignUpdatetestInstructionsInput | string[]
   appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   campaignParticipants?: Prisma.CampaignParticipantUncheckedUpdateManyWithoutCampaignNestedInput
+  campaignTasks?: Prisma.CampaignTaskUncheckedUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUncheckedUpdateManyWithoutCampaignNestedInput
+  feedbacks?: Prisma.CampaignFeedbackUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateManyWithoutCreatorInput = {
@@ -1009,7 +1212,6 @@ export type CampaignUncheckedUpdateManyWithoutCreatorInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   appName?: Prisma.StringFieldUpdateOperationsInput | string
   googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
-  testInstructions?: Prisma.CampaignUpdatetestInstructionsInput | string[]
   appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
 }
@@ -1021,12 +1223,16 @@ export type CampaignUncheckedUpdateManyWithoutCreatorInput = {
 
 export type CampaignCountOutputType = {
   campaignParticipants: number
+  campaignTasks: number
   userActivities: number
+  feedbacks: number
 }
 
 export type CampaignCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   campaignParticipants?: boolean | CampaignCountOutputTypeCountCampaignParticipantsArgs
+  campaignTasks?: boolean | CampaignCountOutputTypeCountCampaignTasksArgs
   userActivities?: boolean | CampaignCountOutputTypeCountUserActivitiesArgs
+  feedbacks?: boolean | CampaignCountOutputTypeCountFeedbacksArgs
 }
 
 /**
@@ -1049,8 +1255,22 @@ export type CampaignCountOutputTypeCountCampaignParticipantsArgs<ExtArgs extends
 /**
  * CampaignCountOutputType without action
  */
+export type CampaignCountOutputTypeCountCampaignTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CampaignTaskWhereInput
+}
+
+/**
+ * CampaignCountOutputType without action
+ */
 export type CampaignCountOutputTypeCountUserActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.UserActivityWhereInput
+}
+
+/**
+ * CampaignCountOutputType without action
+ */
+export type CampaignCountOutputTypeCountFeedbacksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CampaignFeedbackWhereInput
 }
 
 
@@ -1066,12 +1286,13 @@ export type CampaignSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   creatorId?: boolean
   appName?: boolean
   googlePlayTestLink?: boolean
-  testInstructions?: boolean
   appIconUrl?: boolean
   testingPeriod?: boolean
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   campaignParticipants?: boolean | Prisma.Campaign$campaignParticipantsArgs<ExtArgs>
+  campaignTasks?: boolean | Prisma.Campaign$campaignTasksArgs<ExtArgs>
   userActivities?: boolean | Prisma.Campaign$userActivitiesArgs<ExtArgs>
+  feedbacks?: boolean | Prisma.Campaign$feedbacksArgs<ExtArgs>
   _count?: boolean | Prisma.CampaignCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["campaign"]>
 
@@ -1087,7 +1308,6 @@ export type CampaignSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   creatorId?: boolean
   appName?: boolean
   googlePlayTestLink?: boolean
-  testInstructions?: boolean
   appIconUrl?: boolean
   testingPeriod?: boolean
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1105,7 +1325,6 @@ export type CampaignSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   creatorId?: boolean
   appName?: boolean
   googlePlayTestLink?: boolean
-  testInstructions?: boolean
   appIconUrl?: boolean
   testingPeriod?: boolean
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1123,16 +1342,17 @@ export type CampaignSelectScalar = {
   creatorId?: boolean
   appName?: boolean
   googlePlayTestLink?: boolean
-  testInstructions?: boolean
   appIconUrl?: boolean
   testingPeriod?: boolean
 }
 
-export type CampaignOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "description" | "testersNeeded" | "status" | "creditsDeposited" | "creditsRemaining" | "createdAt" | "updatedAt" | "creatorId" | "appName" | "googlePlayTestLink" | "testInstructions" | "appIconUrl" | "testingPeriod", ExtArgs["result"]["campaign"]>
+export type CampaignOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "description" | "testersNeeded" | "status" | "creditsDeposited" | "creditsRemaining" | "createdAt" | "updatedAt" | "creatorId" | "appName" | "googlePlayTestLink" | "appIconUrl" | "testingPeriod", ExtArgs["result"]["campaign"]>
 export type CampaignInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   campaignParticipants?: boolean | Prisma.Campaign$campaignParticipantsArgs<ExtArgs>
+  campaignTasks?: boolean | Prisma.Campaign$campaignTasksArgs<ExtArgs>
   userActivities?: boolean | Prisma.Campaign$userActivitiesArgs<ExtArgs>
+  feedbacks?: boolean | Prisma.Campaign$feedbacksArgs<ExtArgs>
   _count?: boolean | Prisma.CampaignCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CampaignIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1147,7 +1367,9 @@ export type $CampaignPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     creator: Prisma.$UserPayload<ExtArgs>
     campaignParticipants: Prisma.$CampaignParticipantPayload<ExtArgs>[]
+    campaignTasks: Prisma.$CampaignTaskPayload<ExtArgs>[]
     userActivities: Prisma.$UserActivityPayload<ExtArgs>[]
+    feedbacks: Prisma.$CampaignFeedbackPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1161,7 +1383,6 @@ export type $CampaignPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     creatorId: string
     appName: string
     googlePlayTestLink: string
-    testInstructions: string[]
     appIconUrl: string | null
     testingPeriod: number
   }, ExtArgs["result"]["campaign"]>
@@ -1560,7 +1781,9 @@ export interface Prisma__CampaignClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   creator<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   campaignParticipants<T extends Prisma.Campaign$campaignParticipantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$campaignParticipantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CampaignParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  campaignTasks<T extends Prisma.Campaign$campaignTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$campaignTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CampaignTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userActivities<T extends Prisma.Campaign$userActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$userActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feedbacks<T extends Prisma.Campaign$feedbacksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$feedbacksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CampaignFeedbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1601,7 +1824,6 @@ export interface CampaignFieldRefs {
   readonly creatorId: Prisma.FieldRef<"Campaign", 'String'>
   readonly appName: Prisma.FieldRef<"Campaign", 'String'>
   readonly googlePlayTestLink: Prisma.FieldRef<"Campaign", 'String'>
-  readonly testInstructions: Prisma.FieldRef<"Campaign", 'String[]'>
   readonly appIconUrl: Prisma.FieldRef<"Campaign", 'String'>
   readonly testingPeriod: Prisma.FieldRef<"Campaign", 'Int'>
 }
@@ -2029,6 +2251,30 @@ export type Campaign$campaignParticipantsArgs<ExtArgs extends runtime.Types.Exte
 }
 
 /**
+ * Campaign.campaignTasks
+ */
+export type Campaign$campaignTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CampaignTask
+   */
+  select?: Prisma.CampaignTaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CampaignTask
+   */
+  omit?: Prisma.CampaignTaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignTaskInclude<ExtArgs> | null
+  where?: Prisma.CampaignTaskWhereInput
+  orderBy?: Prisma.CampaignTaskOrderByWithRelationInput | Prisma.CampaignTaskOrderByWithRelationInput[]
+  cursor?: Prisma.CampaignTaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CampaignTaskScalarFieldEnum | Prisma.CampaignTaskScalarFieldEnum[]
+}
+
+/**
  * Campaign.userActivities
  */
 export type Campaign$userActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2050,6 +2296,30 @@ export type Campaign$userActivitiesArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.UserActivityScalarFieldEnum | Prisma.UserActivityScalarFieldEnum[]
+}
+
+/**
+ * Campaign.feedbacks
+ */
+export type Campaign$feedbacksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CampaignFeedback
+   */
+  select?: Prisma.CampaignFeedbackSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CampaignFeedback
+   */
+  omit?: Prisma.CampaignFeedbackOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignFeedbackInclude<ExtArgs> | null
+  where?: Prisma.CampaignFeedbackWhereInput
+  orderBy?: Prisma.CampaignFeedbackOrderByWithRelationInput | Prisma.CampaignFeedbackOrderByWithRelationInput[]
+  cursor?: Prisma.CampaignFeedbackWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CampaignFeedbackScalarFieldEnum | Prisma.CampaignFeedbackScalarFieldEnum[]
 }
 
 /**

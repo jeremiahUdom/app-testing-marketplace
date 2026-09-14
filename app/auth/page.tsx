@@ -4,8 +4,13 @@ import GoogleSignupButton from '@/components/ui/GoogleSignupButton'
 import { prisma } from '@/lib/prisma'
 import { redirect } from 'next/navigation'
 
-const page = async () => {
+const page = async ({
+  searchParams,
+}: {
+  searchParams: Promise<{ callbackUrl?: string }>
+}) => {
   const session = await auth()
+  const { callbackUrl } = await searchParams
 
   if (session?.user?.id) {
     const user = await prisma.user.findUnique({
@@ -14,12 +19,16 @@ const page = async () => {
       },
     })
 
-    redirect(user?.username ? "/dashboard" : "/onboarding")
+    if (!user?.username) {
+      redirect("/onboarding")
+    }
+
+    redirect(callbackUrl || "/dashboard")
   }
 
   const handleAuth = async () => {
     "use server"
-    await signIn("google", { redirectTo: "/onboarding" })
+    await signIn("google", { redirectTo: callbackUrl || "/onboarding" })
   }
   
   return (

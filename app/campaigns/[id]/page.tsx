@@ -1,8 +1,7 @@
 import { getCampaignDetails } from '@/features/campaigns/actions/get'
-import JoinCampaignForm from '@/features/campaigns/components/join-campaign-button'
+import JoinCampaignButton from '@/features/campaigns/components/join-campaign-button'
 import AppDescription from '@/features/campaigns/components/campaign-details/app-description'
 import AppIcon from '@/features/campaigns/components/campaign-details/app-icon'
-import HowToTest from '@/features/campaigns/components/campaign-details/how-to-test'
 import { formatTimeAgo } from '@/features/campaigns/lib/helpers/formatTimeAgo'
 import { ArrowLeft, Clock } from 'lucide-react'
 import Link from 'next/link'
@@ -59,13 +58,9 @@ const page = async ({
             <AppDescription 
               description={data.description}
             />
-
-            <HowToTest 
-              testInstructions={data.testInstructions}
-            />
           </div>
 
-          <JoinCampaignForm 
+          <JoinCampaignButton 
             campaignId={id}
             hasJoined={data.hasJoined}
             className='lg:hidden'

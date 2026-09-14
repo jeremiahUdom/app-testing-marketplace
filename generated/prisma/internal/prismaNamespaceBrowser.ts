@@ -57,8 +57,10 @@ export const ModelName = {
   VerificationToken: 'VerificationToken',
   Authenticator: 'Authenticator',
   Campaign: 'Campaign',
+  CampaignTask: 'CampaignTask',
+  CampaignParticipantTask: 'CampaignParticipantTask',
   CampaignParticipant: 'CampaignParticipant',
-  Feedback: 'Feedback',
+  CampaignFeedback: 'CampaignFeedback',
   CreditTransaction: 'CreditTransaction',
   UserActivity: 'UserActivity'
 } as const
@@ -159,12 +161,36 @@ export const CampaignScalarFieldEnum = {
   creatorId: 'creatorId',
   appName: 'appName',
   googlePlayTestLink: 'googlePlayTestLink',
-  testInstructions: 'testInstructions',
   appIconUrl: 'appIconUrl',
   testingPeriod: 'testingPeriod'
 } as const
 
 export type CampaignScalarFieldEnum = (typeof CampaignScalarFieldEnum)[keyof typeof CampaignScalarFieldEnum]
+
+
+export const CampaignTaskScalarFieldEnum = {
+  id: 'id',
+  order: 'order',
+  campaignId: 'campaignId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  task: 'task'
+} as const
+
+export type CampaignTaskScalarFieldEnum = (typeof CampaignTaskScalarFieldEnum)[keyof typeof CampaignTaskScalarFieldEnum]
+
+
+export const CampaignParticipantTaskScalarFieldEnum = {
+  id: 'id',
+  participantId: 'participantId',
+  taskId: 'taskId',
+  status: 'status',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CampaignParticipantTaskScalarFieldEnum = (typeof CampaignParticipantTaskScalarFieldEnum)[keyof typeof CampaignParticipantTaskScalarFieldEnum]
 
 
 export const CampaignParticipantScalarFieldEnum = {
@@ -178,20 +204,23 @@ export const CampaignParticipantScalarFieldEnum = {
   approvedAt: 'approvedAt',
   completedAt: 'completedAt',
   rejectedAt: 'rejectedAt',
+  rejectionReason: 'rejectionReason',
   testDeadline: 'testDeadline'
 } as const
 
 export type CampaignParticipantScalarFieldEnum = (typeof CampaignParticipantScalarFieldEnum)[keyof typeof CampaignParticipantScalarFieldEnum]
 
 
-export const FeedbackScalarFieldEnum = {
+export const CampaignFeedbackScalarFieldEnum = {
   id: 'id',
-  comment: 'comment',
+  feedback: 'feedback',
   createdAt: 'createdAt',
-  campaignParticipantId: 'campaignParticipantId'
+  updatedAt: 'updatedAt',
+  userId: 'userId',
+  campaignId: 'campaignId'
 } as const
 
-export type FeedbackScalarFieldEnum = (typeof FeedbackScalarFieldEnum)[keyof typeof FeedbackScalarFieldEnum]
+export type CampaignFeedbackScalarFieldEnum = (typeof CampaignFeedbackScalarFieldEnum)[keyof typeof CampaignFeedbackScalarFieldEnum]
 
 
 export const CreditTransactionScalarFieldEnum = {
@@ -212,9 +241,9 @@ export const UserActivityScalarFieldEnum = {
   type: 'type',
   createdAt: 'createdAt',
   campaignId: 'campaignId',
-  actorId: 'actorId',
+  metadata: 'metadata',
   creditTransactionId: 'creditTransactionId',
-  metadata: 'metadata'
+  actorId: 'actorId'
 } as const
 
 export type UserActivityScalarFieldEnum = (typeof UserActivityScalarFieldEnum)[keyof typeof UserActivityScalarFieldEnum]

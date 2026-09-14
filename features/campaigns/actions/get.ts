@@ -2,10 +2,7 @@ import { auth } from "@/auth"
 import { redirect } from "next/navigation"
 import { prisma } from "@/lib/prisma"
 import { FILTER_STATUS_MAP } from "../lib/constants/constants"
-import { AvailableCampaign, CampaignDetails, CreatedCampaign, CreditTransaction, Filter, GetAvailableCampaignsResponse, GetCampaignsDetailsResponse, GetCreatedCampaignResponse, GetCreditTransactionResponse, GetJoinedCampaignResponse, GetRecentActivitiesResponse, JoinedCampaign, RecentActivity } from "../types/campaign"
-
-// TODO: Create a custom error class for each error.
-// TODO: pro tip: group related errors
+import { AvailableCampaign, CampaignDetails, CreatedCampaign, CreditTransaction, Filter, GetAvailableCampaignsResponse, GetCampaignsDetailsResponse, GetCreatedCampaignResponse, GetCreditTransactionResponse, GetJoinedCampaignResponse, GetJoinedCampaignsDetailsResponse, GetRecentActivitiesResponse, JoinedCampaign, JoinedCampaignDetails, RecentActivity } from "../types/campaign"
 
 export const getCreatedCampaigns = async (filter:Filter, userId: string):Promise<GetCreatedCampaignResponse> => {
   const statuses = FILTER_STATUS_MAP[filter]
@@ -128,6 +125,7 @@ export const getCampaignDetails = async (id: string): Promise<GetCampaignsDetail
   const userId = session?.user?.id
 
   try {
+    // return the first campaign that matches this id
     const campaign = await prisma.campaign.findFirst({
       where: {
         id,
@@ -137,16 +135,24 @@ export const getCampaignDetails = async (id: string): Promise<GetCampaignsDetail
         appName: true,
         appIconUrl: true,
         description: true,
-        testInstructions: true,
         testersNeeded: true,
         status: true,
         createdAt: true,
 
+        // returns the count of all the users who have joined this campaign and haven't withdrawn or have their participation expired
         _count: {
           select: {
-            campaignParticipants: true,
+            campaignParticipants: {
+              where: {
+                status: {
+                  notIn: ["WITHDRAWN", "EXPIRED"],
+                },
+              },
+            },
           }
         },
+
+        // if a user is logged in, check if the user has already joined the campaign.
         campaignParticipants: userId ? {
           where: {
             userId,
@@ -173,7 +179,6 @@ export const getCampaignDetails = async (id: string): Promise<GetCampaignsDetail
       appName: campaign.appName,
       appIconUrl: campaign.appIconUrl,
       description: campaign.description,
-      testInstructions: campaign.testInstructions,
       testersNeeded: campaign.testersNeeded,
       testersJoined: campaign._count.campaignParticipants,
       status: campaign.status,
@@ -399,6 +404,125 @@ export const getCreditsTransactions = async (): Promise<GetCreditTransactionResp
       message: "Failed to fetch credits transactions",
       error: "FETCH_CAMPAIGNS_FAILED",
       data: [],
+    }
+  }
+}
+
+export const getJoinedCampaignDetails = async (campaignId: string, userId: string): Promise<GetJoinedCampaignsDetailsResponse> => {
+  try{
+    const campaign = await prisma.campaign.findFirst({
+      where: {
+        id: campaignId,
+      },
+      select: {
+        appName: true,
+        appIconUrl: true,
+        description: true,
+        googlePlayTestLink: true,
+        status: true,
+        creator:{
+          select: {
+            id: true,
+            username: true,
+          }
+        },
+        campaignParticipants:{
+          where:{
+            userId,
+          },
+          select:{
+            id: true,
+            creditsAwarded: true,
+            status: true,
+            joinedAt: true,
+            testDeadline: true,
+            completedAt: true,
+            approvedAt: true,
+            rejectedAt: true,
+            rejectionReason: true,
+
+            participantTasks: {
+              select: {
+                id: true,
+                status: true,
+                completedAt: true,
+
+                task: {
+                  select: {
+                    id: true,
+                    task: true,
+                    order: true,
+                  },
+                },
+              },
+
+              orderBy: {
+                task: {
+                  order: "asc",
+                },
+              },
+            },
+
+            feedbacks: {
+              select: {
+                id: true,
+                feedback: true,
+                createdAt: true,
+              },
+              orderBy: {
+                createdAt: "asc",
+              }
+            }
+          },
+        },
+        
+      }
+    })
+
+    const participant = campaign?.campaignParticipants[0]
+
+    const data: JoinedCampaignDetails | null = campaign && participant ? {
+      appName: campaign.appName,
+      appIconUrl: campaign.appIconUrl,
+      description: campaign.description,
+      googlePlayTestLink: campaign.googlePlayTestLink,
+      status: campaign.status,
+      creator: campaign.creator,
+      participant: {
+        id: participant.id,
+        creditsAwarded: participant.creditsAwarded,
+        status: participant.status,
+        joinedAt: participant.joinedAt,
+        testDeadline: participant.testDeadline,
+        completedAt: participant.completedAt,
+        approvedAt: participant.approvedAt,
+        rejectedAt: participant.rejectedAt,
+        rejectionReason: participant.rejectionReason,
+      },
+      tasks: participant.participantTasks.map((pt) => ({
+        id: pt.id,
+        task: pt.task.task,
+        order: pt.task.order,
+        status: pt.status,
+        completedAt: pt.completedAt,
+      })),
+      myFeedbacks: participant.feedbacks,
+    } : null
+
+    return {
+      success: true,
+      message: "Campaign details fetched successfully",
+      error: null,
+      data,
+    }
+  } catch(error){
+    console.error("Failed to fetch joined campaign details:", error)
+
+    return {
+      success: false,
+      message: "Failed to fetch campaign details",
+      error: "FETCH_JOINED_CAMPAIGN_DETAILS_FAILED",
+      data: null,
     }
   }
 }

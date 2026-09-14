@@ -88,47 +88,86 @@ model Campaign {
   creatorId            String
   appName              String
   googlePlayTestLink   String
-  testInstructions     String[]              @default([])
   appIconUrl           String?
   testingPeriod        Int
   creator              User                  @relation(fields: [creatorId], references: [id], onDelete: Cascade)
   campaignParticipants CampaignParticipant[]
+  campaignTasks        CampaignTask[]
   userActivities       UserActivity[]
+  feedbacks            CampaignFeedback[]
 
   @@index([creatorId])
   @@index([status])
 }
 
+model CampaignTask {
+  id               String                    @id @default(cuid())
+  order            Int
+  campaignId       String
+  createdAt        DateTime                  @default(now())
+  updatedAt        DateTime                  @updatedAt
+  task             String
+  participantTasks CampaignParticipantTask[]
+  campaign         Campaign                  @relation(fields: [campaignId], references: [id])
+
+  @@index([campaignId])
+}
+
+model CampaignParticipantTask {
+  id            String                @id @default(cuid())
+  participantId String
+  taskId        String
+  status        ParticipantTaskStatus @default(PENDING)
+  completedAt   DateTime?
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  participant   CampaignParticipant   @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  task          CampaignTask          @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@unique([participantId, taskId])
+  @@index([participantId])
+  @@index([taskId])
+}
+
 model CampaignParticipant {
-  id             String            @id @default(cuid())
-  creditsAwarded Int               @default(0)
-  status         ParticipantStatus @default(JOINED)
-  joinedAt       DateTime          @default(now())
-  updatedAt      DateTime          @updatedAt
-  campaignId     String
-  userId         String
-  approvedAt     DateTime?
-  completedAt    DateTime?
-  rejectedAt     DateTime?
-  testDeadline   DateTime
-  campaign       Campaign          @relation(fields: [campaignId], references: [id], onDelete: Cascade)
-  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
-  feedbacks      Feedback[]
-  userActivities UserActivity[]
+  id               String                    @id @default(cuid())
+  creditsAwarded   Int                       @default(0)
+  status           ParticipantStatus         @default(JOINED)
+  joinedAt         DateTime                  @default(now())
+  updatedAt        DateTime                  @updatedAt
+  campaignId       String
+  userId           String
+  approvedAt       DateTime?
+  completedAt      DateTime?
+  rejectedAt       DateTime?
+  rejectionReason  String?
+  testDeadline     DateTime
+  campaign         Campaign                  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  user             User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  participantTasks CampaignParticipantTask[]
+  feedbacks        CampaignFeedback[]
+  userActivities   UserActivity[]
 
   @@unique([campaignId, userId])
   @@index([campaignId])
   @@index([userId])
 }
 
-model Feedback {
-  id                    String              @id @default(cuid())
-  comment               String
-  createdAt             DateTime            @default(now())
-  campaignParticipantId String
-  campaignParticipant   CampaignParticipant @relation(fields: [campaignParticipantId], references: [id], onDelete: Cascade)
+model CampaignFeedback {
+  id       String @id @default(cuid())
+  feedback String
 
-  @@index([campaignParticipantId])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String
+  user   CampaignParticipant @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  campaignId String
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([campaignId])
 }
 
 model CreditTransaction {
@@ -145,21 +184,18 @@ model CreditTransaction {
 }
 
 model UserActivity {
-  id        String       @id @default(cuid())
-  userId    String
-  type      ActivityType
-  createdAt DateTime     @default(now())
-
+  id                  String               @id @default(cuid())
+  userId              String
+  type                ActivityType
+  createdAt           DateTime             @default(now())
   campaignId          String?
-  actorId             String?
+  metadata            Json?
   creditTransactionId String?
-
-  metadata Json?
-
-  campaign          Campaign?            @relation(fields: [campaignId], references: [id], onDelete: Cascade)
-  actor             CampaignParticipant? @relation(fields: [actorId], references: [id], onDelete: Cascade)
-  user              User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
-  creditTransaction CreditTransaction?   @relation(fields: [creditTransactionId], references: [id])
+  actorId             String?
+  actor               CampaignParticipant? @relation(fields: [actorId], references: [id], onDelete: Cascade)
+  campaign            Campaign?            @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  creditTransaction   CreditTransaction?   @relation(fields: [creditTransactionId], references: [id])
+  user                User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
   @@index([campaignId])
@@ -170,18 +206,22 @@ model UserActivity {
 enum CampaignStatus {
   OPEN
   FULL
-  COMPLETED
+  CLOSED
   CANCELLED
-  EXPIRED
 }
 
 enum ParticipantStatus {
   JOINED
-  COMPLETED
+  SUBMITTED
   APPROVED
   REJECTED
   EXPIRED
   WITHDRAWN
+}
+
+enum ParticipantTaskStatus {
+  PENDING
+  COMPLETED
 }
 
 enum TransactionType {

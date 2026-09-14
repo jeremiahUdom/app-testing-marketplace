@@ -42,3 +42,39 @@ export const formatTimeAgo = (date: Date | string): string => {
 
   return `${diffInYears} year${diffInYears === 1 ? "" : "s"} ago`
 }
+
+export const formatDatePosted = (date: Date | string) => {
+  const feedbackDate = new Date(date)
+  const now = new Date()
+
+  const diffMs = now.getTime() - feedbackDate.getTime()
+  const diffHours = diffMs / (1000 * 60 * 60)
+
+  // Today
+  if (feedbackDate.toDateString() === now.toDateString()) {
+    if (diffHours < 1) {
+      const minutes = Math.floor(diffMs / (1000 * 60))
+
+      if (minutes < 1) return "Just now"
+      return `${minutes} ${minutes === 1 ? "minute" : "minutes"} ago`
+    }
+
+    const hours = Math.floor(diffHours)
+    return `${hours} ${hours === 1 ? "hour" : "hours"} ago`
+  }
+
+  // Same year
+  if (feedbackDate.getFullYear() === now.getFullYear()) {
+    return feedbackDate.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+    })
+  }
+
+  // Previous years
+  return feedbackDate.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  })
+}

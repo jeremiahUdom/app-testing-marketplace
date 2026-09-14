@@ -28,11 +28,11 @@ const CampaignInfo = ({
             className='size-6 lg:size-8 rounded-full'
         />
         : <span className='size-6 lg:size-8 bg-primary flex items-center justify-center rounded-full'>
-          <p className='text-foreground'>{appName[0]}</p>
+          <p className="font-medium truncate max-w-45 lg:max-w-75">{appName[0]}</p>
         </span>
       }
       <span>
-        <p className='font-medium'>{appName}</p>
+        <p className="font-medium truncate max-w-25 lg:max-w-75">{appName}</p>
         {progress && (
           status === "JOINED" &&
           <p className='text-xs text-muted-foreground'>Day {progress.currentDay} of {progress.totalDays}</p>

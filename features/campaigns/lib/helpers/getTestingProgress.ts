@@ -1,7 +1,14 @@
 export const getTestingProgress = (
-  joinedAt: Date,
-  testDeadline: Date
+  joinedAt: Date | undefined,
+  testDeadline: Date | undefined,
 ) => {
+  if (!joinedAt || !testDeadline) {
+    return {
+      currentDay: 0,
+      totalDays: 0,
+    }
+  }
+  
   const now = new Date()
 
   const totalDays = Math.ceil(

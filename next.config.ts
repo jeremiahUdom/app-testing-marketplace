@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   allowedDevOrigins: [
-    'turner-masters-roles-vii.trycloudflare.com',
+    'waves-emperor-validation-until.trycloudflare.com',
   ],
   images: {
     remotePatterns: [

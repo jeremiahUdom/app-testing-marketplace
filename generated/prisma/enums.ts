@@ -12,9 +12,8 @@
 export const CampaignStatus = {
   OPEN: 'OPEN',
   FULL: 'FULL',
-  COMPLETED: 'COMPLETED',
-  CANCELLED: 'CANCELLED',
-  EXPIRED: 'EXPIRED'
+  CLOSED: 'CLOSED',
+  CANCELLED: 'CANCELLED'
 } as const
 
 export type CampaignStatus = (typeof CampaignStatus)[keyof typeof CampaignStatus]
@@ -22,7 +21,7 @@ export type CampaignStatus = (typeof CampaignStatus)[keyof typeof CampaignStatus
 
 export const ParticipantStatus = {
   JOINED: 'JOINED',
-  COMPLETED: 'COMPLETED',
+  SUBMITTED: 'SUBMITTED',
   APPROVED: 'APPROVED',
   REJECTED: 'REJECTED',
   EXPIRED: 'EXPIRED',
@@ -30,6 +29,14 @@ export const ParticipantStatus = {
 } as const
 
 export type ParticipantStatus = (typeof ParticipantStatus)[keyof typeof ParticipantStatus]
+
+
+export const ParticipantTaskStatus = {
+  PENDING: 'PENDING',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type ParticipantTaskStatus = (typeof ParticipantTaskStatus)[keyof typeof ParticipantTaskStatus]
 
 
 export const TransactionType = {

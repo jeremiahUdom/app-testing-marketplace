@@ -403,8 +403,10 @@ export const ModelName = {
   VerificationToken: 'VerificationToken',
   Authenticator: 'Authenticator',
   Campaign: 'Campaign',
+  CampaignTask: 'CampaignTask',
+  CampaignParticipantTask: 'CampaignParticipantTask',
   CampaignParticipant: 'CampaignParticipant',
-  Feedback: 'Feedback',
+  CampaignFeedback: 'CampaignFeedback',
   CreditTransaction: 'CreditTransaction',
   UserActivity: 'UserActivity'
 } as const
@@ -422,7 +424,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "account" | "session" | "verificationToken" | "authenticator" | "campaign" | "campaignParticipant" | "feedback" | "creditTransaction" | "userActivity"
+    modelProps: "user" | "account" | "session" | "verificationToken" | "authenticator" | "campaign" | "campaignTask" | "campaignParticipantTask" | "campaignParticipant" | "campaignFeedback" | "creditTransaction" | "userActivity"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -870,6 +872,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CampaignTask: {
+      payload: Prisma.$CampaignTaskPayload<ExtArgs>
+      fields: Prisma.CampaignTaskFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CampaignTaskFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignTaskPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CampaignTaskFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignTaskPayload>
+        }
+        findFirst: {
+          args: Prisma.CampaignTaskFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignTaskPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CampaignTaskFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignTaskPayload>
+        }
+        findMany: {
+          args: Prisma.CampaignTaskFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignTaskPayload>[]
+        }
+        create: {
+          args: Prisma.CampaignTaskCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignTaskPayload>
+        }
+        createMany: {
+          args: Prisma.CampaignTaskCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CampaignTaskCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignTaskPayload>[]
+        }
+        delete: {
+          args: Prisma.CampaignTaskDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignTaskPayload>
+        }
+        update: {
+          args: Prisma.CampaignTaskUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignTaskPayload>
+        }
+        deleteMany: {
+          args: Prisma.CampaignTaskDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CampaignTaskUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CampaignTaskUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignTaskPayload>[]
+        }
+        upsert: {
+          args: Prisma.CampaignTaskUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignTaskPayload>
+        }
+        aggregate: {
+          args: Prisma.CampaignTaskAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCampaignTask>
+        }
+        groupBy: {
+          args: Prisma.CampaignTaskGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CampaignTaskGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CampaignTaskCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CampaignTaskCountAggregateOutputType> | number
+        }
+      }
+    }
+    CampaignParticipantTask: {
+      payload: Prisma.$CampaignParticipantTaskPayload<ExtArgs>
+      fields: Prisma.CampaignParticipantTaskFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CampaignParticipantTaskFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignParticipantTaskPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CampaignParticipantTaskFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignParticipantTaskPayload>
+        }
+        findFirst: {
+          args: Prisma.CampaignParticipantTaskFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignParticipantTaskPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CampaignParticipantTaskFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignParticipantTaskPayload>
+        }
+        findMany: {
+          args: Prisma.CampaignParticipantTaskFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignParticipantTaskPayload>[]
+        }
+        create: {
+          args: Prisma.CampaignParticipantTaskCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignParticipantTaskPayload>
+        }
+        createMany: {
+          args: Prisma.CampaignParticipantTaskCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CampaignParticipantTaskCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignParticipantTaskPayload>[]
+        }
+        delete: {
+          args: Prisma.CampaignParticipantTaskDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignParticipantTaskPayload>
+        }
+        update: {
+          args: Prisma.CampaignParticipantTaskUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignParticipantTaskPayload>
+        }
+        deleteMany: {
+          args: Prisma.CampaignParticipantTaskDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CampaignParticipantTaskUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CampaignParticipantTaskUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignParticipantTaskPayload>[]
+        }
+        upsert: {
+          args: Prisma.CampaignParticipantTaskUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignParticipantTaskPayload>
+        }
+        aggregate: {
+          args: Prisma.CampaignParticipantTaskAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCampaignParticipantTask>
+        }
+        groupBy: {
+          args: Prisma.CampaignParticipantTaskGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CampaignParticipantTaskGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CampaignParticipantTaskCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CampaignParticipantTaskCountAggregateOutputType> | number
+        }
+      }
+    }
     CampaignParticipant: {
       payload: Prisma.$CampaignParticipantPayload<ExtArgs>
       fields: Prisma.CampaignParticipantFieldRefs
@@ -944,77 +1094,77 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    Feedback: {
-      payload: Prisma.$FeedbackPayload<ExtArgs>
-      fields: Prisma.FeedbackFieldRefs
+    CampaignFeedback: {
+      payload: Prisma.$CampaignFeedbackPayload<ExtArgs>
+      fields: Prisma.CampaignFeedbackFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.FeedbackFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeedbackPayload> | null
+          args: Prisma.CampaignFeedbackFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignFeedbackPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.FeedbackFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeedbackPayload>
+          args: Prisma.CampaignFeedbackFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignFeedbackPayload>
         }
         findFirst: {
-          args: Prisma.FeedbackFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeedbackPayload> | null
+          args: Prisma.CampaignFeedbackFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignFeedbackPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.FeedbackFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeedbackPayload>
+          args: Prisma.CampaignFeedbackFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignFeedbackPayload>
         }
         findMany: {
-          args: Prisma.FeedbackFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeedbackPayload>[]
+          args: Prisma.CampaignFeedbackFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignFeedbackPayload>[]
         }
         create: {
-          args: Prisma.FeedbackCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeedbackPayload>
+          args: Prisma.CampaignFeedbackCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignFeedbackPayload>
         }
         createMany: {
-          args: Prisma.FeedbackCreateManyArgs<ExtArgs>
+          args: Prisma.CampaignFeedbackCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.FeedbackCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeedbackPayload>[]
+          args: Prisma.CampaignFeedbackCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignFeedbackPayload>[]
         }
         delete: {
-          args: Prisma.FeedbackDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeedbackPayload>
+          args: Prisma.CampaignFeedbackDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignFeedbackPayload>
         }
         update: {
-          args: Prisma.FeedbackUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeedbackPayload>
+          args: Prisma.CampaignFeedbackUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignFeedbackPayload>
         }
         deleteMany: {
-          args: Prisma.FeedbackDeleteManyArgs<ExtArgs>
+          args: Prisma.CampaignFeedbackDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.FeedbackUpdateManyArgs<ExtArgs>
+          args: Prisma.CampaignFeedbackUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.FeedbackUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeedbackPayload>[]
+          args: Prisma.CampaignFeedbackUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignFeedbackPayload>[]
         }
         upsert: {
-          args: Prisma.FeedbackUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeedbackPayload>
+          args: Prisma.CampaignFeedbackUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignFeedbackPayload>
         }
         aggregate: {
-          args: Prisma.FeedbackAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateFeedback>
+          args: Prisma.CampaignFeedbackAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCampaignFeedback>
         }
         groupBy: {
-          args: Prisma.FeedbackGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.FeedbackGroupByOutputType>[]
+          args: Prisma.CampaignFeedbackGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CampaignFeedbackGroupByOutputType>[]
         }
         count: {
-          args: Prisma.FeedbackCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.FeedbackCountAggregateOutputType> | number
+          args: Prisma.CampaignFeedbackCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CampaignFeedbackCountAggregateOutputType> | number
         }
       }
     }
@@ -1285,12 +1435,36 @@ export const CampaignScalarFieldEnum = {
   creatorId: 'creatorId',
   appName: 'appName',
   googlePlayTestLink: 'googlePlayTestLink',
-  testInstructions: 'testInstructions',
   appIconUrl: 'appIconUrl',
   testingPeriod: 'testingPeriod'
 } as const
 
 export type CampaignScalarFieldEnum = (typeof CampaignScalarFieldEnum)[keyof typeof CampaignScalarFieldEnum]
+
+
+export const CampaignTaskScalarFieldEnum = {
+  id: 'id',
+  order: 'order',
+  campaignId: 'campaignId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  task: 'task'
+} as const
+
+export type CampaignTaskScalarFieldEnum = (typeof CampaignTaskScalarFieldEnum)[keyof typeof CampaignTaskScalarFieldEnum]
+
+
+export const CampaignParticipantTaskScalarFieldEnum = {
+  id: 'id',
+  participantId: 'participantId',
+  taskId: 'taskId',
+  status: 'status',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CampaignParticipantTaskScalarFieldEnum = (typeof CampaignParticipantTaskScalarFieldEnum)[keyof typeof CampaignParticipantTaskScalarFieldEnum]
 
 
 export const CampaignParticipantScalarFieldEnum = {
@@ -1304,20 +1478,23 @@ export const CampaignParticipantScalarFieldEnum = {
   approvedAt: 'approvedAt',
   completedAt: 'completedAt',
   rejectedAt: 'rejectedAt',
+  rejectionReason: 'rejectionReason',
   testDeadline: 'testDeadline'
 } as const
 
 export type CampaignParticipantScalarFieldEnum = (typeof CampaignParticipantScalarFieldEnum)[keyof typeof CampaignParticipantScalarFieldEnum]
 
 
-export const FeedbackScalarFieldEnum = {
+export const CampaignFeedbackScalarFieldEnum = {
   id: 'id',
-  comment: 'comment',
+  feedback: 'feedback',
   createdAt: 'createdAt',
-  campaignParticipantId: 'campaignParticipantId'
+  updatedAt: 'updatedAt',
+  userId: 'userId',
+  campaignId: 'campaignId'
 } as const
 
-export type FeedbackScalarFieldEnum = (typeof FeedbackScalarFieldEnum)[keyof typeof FeedbackScalarFieldEnum]
+export type CampaignFeedbackScalarFieldEnum = (typeof CampaignFeedbackScalarFieldEnum)[keyof typeof CampaignFeedbackScalarFieldEnum]
 
 
 export const CreditTransactionScalarFieldEnum = {
@@ -1338,9 +1515,9 @@ export const UserActivityScalarFieldEnum = {
   type: 'type',
   createdAt: 'createdAt',
   campaignId: 'campaignId',
-  actorId: 'actorId',
+  metadata: 'metadata',
   creditTransactionId: 'creditTransactionId',
-  metadata: 'metadata'
+  actorId: 'actorId'
 } as const
 
 export type UserActivityScalarFieldEnum = (typeof UserActivityScalarFieldEnum)[keyof typeof UserActivityScalarFieldEnum]
@@ -1453,6 +1630,20 @@ export type EnumCampaignStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$P
  * Reference to a field of type 'CampaignStatus[]'
  */
 export type ListEnumCampaignStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CampaignStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ParticipantTaskStatus'
+ */
+export type EnumParticipantTaskStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ParticipantTaskStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ParticipantTaskStatus[]'
+ */
+export type ListEnumParticipantTaskStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ParticipantTaskStatus[]'>
     
 
 
@@ -1682,8 +1873,10 @@ export type GlobalOmitConfig = {
   verificationToken?: Prisma.VerificationTokenOmit
   authenticator?: Prisma.AuthenticatorOmit
   campaign?: Prisma.CampaignOmit
+  campaignTask?: Prisma.CampaignTaskOmit
+  campaignParticipantTask?: Prisma.CampaignParticipantTaskOmit
   campaignParticipant?: Prisma.CampaignParticipantOmit
-  feedback?: Prisma.FeedbackOmit
+  campaignFeedback?: Prisma.CampaignFeedbackOmit
   creditTransaction?: Prisma.CreditTransactionOmit
   userActivity?: Prisma.UserActivityOmit
 }
