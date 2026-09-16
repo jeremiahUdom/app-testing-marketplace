@@ -6,6 +6,10 @@ import { Separator } from '@/components/ui/separator'
 import FeedbackForm from './feedback-form'
 import { Feedback } from '../../types/campaign'
 
+// TODO: let users be able to reply a feedback
+// TODO: let users be able to delete a feedback
+// TODO: let users be able to edit a feedback
+
 const Feedbacks = ({
   userProfilePictureUrl,
   myFeedbacks,

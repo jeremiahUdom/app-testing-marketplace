@@ -36,7 +36,7 @@ const CreatedCampaignTable = ({campaigns = []}: Props) => {
           <TableHead className='hidden lg:table-cell'>Needed</TableHead>
           <TableHead className='hidden lg:table-cell'>Joined</TableHead>
           <TableHead className='hidden lg:table-cell'>Reserved</TableHead>
-          <TableHead className="text-right w-[1%]">Actions</TableHead>
+          <TableHead className="text-right w-[1%]"></TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

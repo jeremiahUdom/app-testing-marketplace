@@ -1,20 +1,10 @@
-import { CampaignParticipant, User } from "@/generated/prisma/client"
+import { Campaign, CampaignParticipant, User } from "@/generated/prisma/client"
 import { ActivityType, CampaignStatus, ParticipantStatus, ParticipantTaskStatus, TransactionType } from "@/generated/prisma/enums"
 import { ServerActionResponse } from "@/types/types"
+import { ReactNode } from "react"
 
-export type Filter = "all" | "active" | "completed" | "cancelled"
 
-export interface Campaign {
-  id: string
-  appName: string
-  appIconUrl: string | null
-  description: string
-  googlePlayTestLink: string
-  testersNeeded: number
-  status: CampaignStatus
-  creditsDeposited: number
-  creditsRemaining: number
-}
+export type Filter = "all" | "active" | "closed" | "cancelled"
 
 export type CreateCampaignState = {
   success: boolean
@@ -121,12 +111,12 @@ export type GetCreatedCampaignResponse = {
   data: CreatedCampaign[]
 }
 
-export interface AvailableCampaign extends Omit<Campaign, "googlePlayTestLink" | "testInstructions" | "creditsRemaining" | "status"> {
+export interface AvailableCampaign extends Omit<Campaign, "googlePlayTestLink" | "testInstructions" | "creditsRemaining" | "status" | "updatedAt" | "creatorId" | "testingPeriod"> {
   testersJoined: number
   createdAt: Date
 }
 
-export interface CampaignDetails extends Omit<Campaign, "googlePlayTestLink" | "creditsDeposited" | "creditsRemaining"> {
+export interface CampaignDetails extends Omit<Campaign, "googlePlayTestLink" | "creditsDeposited" | "creditsRemaining" | "updatedAt" | "creatorId" | "testingPeriod"> {
   testersJoined: number
   hasJoined: boolean,
   createdAt: Date
@@ -135,7 +125,7 @@ export interface CampaignDetails extends Omit<Campaign, "googlePlayTestLink" | "
 export interface JoinedCampaignDetails 
   extends Omit<
     Campaign, 
-    "id" | "creditsDeposited" | "creditsRemaining" | "testersNeeded" | "testersJoined"
+    "id" | "creditsDeposited" | "creditsRemaining" | "testersNeeded" | "testersJoined" | "createdAt" | "updatedAt" | "creatorId" | "testingPeriod"
   > {
   creator: Pick<User, "id" | "username">
 
@@ -144,6 +134,27 @@ export interface JoinedCampaignDetails
   tasks: JoinedCampaignTask[]
 
   myFeedbacks: Feedback[]
+}
+
+export type CreatedCampaignTabItem = {
+  value: string
+  label: string
+  count?: number
+  icon?: ReactNode
+}
+
+export interface CreatedCampaignDetails extends Omit<Campaign, "updatedAt">  {
+  testersJoined: number,
+  tasks: Omit<CampaignTask, "createdAt" | "updatedAt">[],
+  participants: {
+    userId: string,
+    status: ParticipantStatus,
+    joinedAt: Date, 
+    testDeadline: Date,
+    image: string | null,
+    username: string | null,
+    email: string,
+  }[]
 }
 
 export interface GetAvailableCampaignsResponse extends ServerActionResponse {
@@ -172,6 +183,10 @@ export interface GetJoinedCampaignsDetailsResponse extends ServerActionResponse 
 
 export interface PostFeedbackResponse extends ServerActionResponse {
   feedback: Feedback | null
+}
+
+export interface GetCreatedCampaignsDetailsResponse extends ServerActionResponse {
+  data: CreatedCampaignDetails | null
 }
 
 export type CompleteCampaignTestingResponse = ServerActionResponse

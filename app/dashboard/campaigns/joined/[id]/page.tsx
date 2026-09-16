@@ -19,7 +19,7 @@ const page = async ({
   const session = await auth()
   
   if (!session?.user?.id) {
-    redirect("/auth")
+    redirect(`/auth?callbackUrl=/dashboard/campaigns/joined/${id}`)
   }
   
   const fullCampaignDetails = await getJoinedCampaignDetails(id, session.user.id)

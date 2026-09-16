@@ -6,7 +6,7 @@ import { createCampaignSchema } from "@/lib/validation/campaign"
 import { treeifyError } from "zod"
 import { prisma } from "@/lib/prisma"
 import { REWARD_PER_TESTER } from "../lib/constants/constants"
-import { CompleteCampaignTestingResponse, CreateCampaignState, JoinCampaignResponse } from "../types/campaign"
+import { CreateCampaignState, JoinCampaignResponse } from "../types/campaign"
 import { ActivityType, ParticipantStatus, Prisma } from "@/generated/prisma/client"
 import { revalidatePath } from "next/cache"
 
@@ -458,8 +458,6 @@ export const joinCampaign = async(_prevState: JoinCampaignResponse, formData: Fo
 
   redirect("/dashboard/campaigns?tab=joined&status=all")
 }
-
-
 
 export const leaveCampaign = async (campaignId: string) => {
   try {

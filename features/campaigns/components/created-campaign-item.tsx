@@ -1,18 +1,29 @@
+"use client"
+
 import { TableCell, TableRow } from '@/components/ui/table'
 import React from 'react'
 import CampaignInfo from './campaign-info'
 import { Badge } from '@/components/ui/badge'
-import Actions from './actions'
 import { STATUS_CONFIG } from '../lib/constants/constants'
 import { CreatedCampaign } from '../types/campaign'
+import { ChevronRight } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 
 const CreatedCampaignItem = ({
   item,
 }:{
   item: CreatedCampaign,
 }) => {
+  const router = useRouter()
+
+  const onClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>) => {
+    e.preventDefault()
+    router.push(`/dashboard/campaigns/created/${item.id}`)
+  }
+
   return (
-    <TableRow>
+    <TableRow onClick={onClick}>
       <TableCell className="font-medium">
         <CampaignInfo appIconUrl={item.appIconUrl} appName={item.appName} />
       </TableCell>
@@ -25,7 +36,9 @@ const CreatedCampaignItem = ({
       <TableCell className='hidden lg:table-cell'>{item.joined}</TableCell>
       <TableCell className='hidden lg:table-cell'>{item.reserved} cr</TableCell>
       <TableCell className='text-right'>
-        <Actions />
+        <Link href={`/dashboard/campaigns/created/${item.id}`} className="hover:text-primary transition-all">
+          <ChevronRight className="size-6" />
+        </Link>
       </TableCell>
     </TableRow>
   )

@@ -32,7 +32,7 @@ const JoinedCampaignItem = ({
         />
       </TableCell>
       <TableCell className='text-right'>
-        <Link href="/" className="hover:text-primary transition-all">
+        <Link href={`/dashboard/campaigns/joined/${item.id}`} className="hover:text-primary transition-all">
           <ChevronRight className="size-6" />
         </Link>
       </TableCell>

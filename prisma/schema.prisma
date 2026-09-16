@@ -77,20 +77,22 @@ model Authenticator {
 }
 
 model Campaign {
-  id                   String                @id @default(cuid())
-  description          String
-  testersNeeded        Int
-  status               CampaignStatus        @default(OPEN)
-  creditsDeposited     Int
-  creditsRemaining     Int
-  createdAt            DateTime              @default(now())
-  updatedAt            DateTime              @updatedAt
-  creatorId            String
-  appName              String
-  googlePlayTestLink   String
-  appIconUrl           String?
-  testingPeriod        Int
-  creator              User                  @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  id                 String         @id @default(cuid())
+  description        String
+  testersNeeded      Int
+  status             CampaignStatus @default(OPEN)
+  creditsDeposited   Int
+  creditsRemaining   Int
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  creatorId          String
+  appName            String
+  googlePlayTestLink String
+  appIconUrl         String?
+  testingPeriod      Int
+
+  creator User @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+
   campaignParticipants CampaignParticipant[]
   campaignTasks        CampaignTask[]
   userActivities       UserActivity[]
@@ -101,12 +103,14 @@ model Campaign {
 }
 
 model CampaignTask {
-  id               String                    @id @default(cuid())
-  order            Int
-  campaignId       String
-  createdAt        DateTime                  @default(now())
-  updatedAt        DateTime                  @updatedAt
-  task             String
+  id         String @id @default(cuid())
+  order      Int
+  campaignId String
+  task       String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
   participantTasks CampaignParticipantTask[]
   campaign         Campaign                  @relation(fields: [campaignId], references: [id])
 
@@ -130,16 +134,18 @@ model CampaignParticipantTask {
 }
 
 model CampaignParticipant {
-  id               String                    @id @default(cuid())
-  creditsAwarded   Int                       @default(0)
-  status           ParticipantStatus         @default(JOINED)
-  joinedAt         DateTime                  @default(now())
-  updatedAt        DateTime                  @updatedAt
-  campaignId       String
-  userId           String
-  approvedAt       DateTime?
-  completedAt      DateTime?
-  rejectedAt       DateTime?
+  id             String            @id @default(cuid())
+  creditsAwarded Int               @default(0)
+  status         ParticipantStatus @default(JOINED)
+  joinedAt       DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  campaignId     String
+  userId         String
+
+  approvedAt  DateTime?
+  completedAt DateTime?
+  rejectedAt  DateTime?
+
   rejectionReason  String?
   testDeadline     DateTime
   campaign         Campaign                  @relation(fields: [campaignId], references: [id], onDelete: Cascade)

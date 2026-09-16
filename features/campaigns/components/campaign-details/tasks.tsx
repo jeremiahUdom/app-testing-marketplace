@@ -4,6 +4,7 @@ import TasksList from './tasks-list'
 import { JoinedCampaignTask } from '../../types/campaign'
 import { toggleTaskStatus } from '../../actions/task'
 
+// TODO: display errors
 const Tasks = ({
   tasks,
   campaignId,

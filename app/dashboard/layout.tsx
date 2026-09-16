@@ -48,7 +48,7 @@ const DashboardLayout = async ({
         userImage={user.image}
         userEmail={user.email}
       />
-      <main className="flex flex-1 min-h-screen flex-col">
+      <main className="flex flex-1 min-h-screen min-w-0 flex-col">
         <header className="flex h-16 w-full items-center px-4">
           <SidebarTrigger />
           <div className="flex-1 flex justify-end">
