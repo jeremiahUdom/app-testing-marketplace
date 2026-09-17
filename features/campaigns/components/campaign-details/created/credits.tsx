@@ -8,7 +8,7 @@ const Credits = ({
   creditsRemaining: number,
 }) => {
   return (
-    <div>
+    <div className='bg-card p-4 rounded-md border border-border'>
       <h2 className="font-semibold text-foreground text-base mb-2">Credits</h2>
 
       <div className='flex flex-col gap-2'>

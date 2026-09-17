@@ -1,20 +1,27 @@
 import { TabsTrigger } from "@/components/ui/tabs"
 import { CreatedCampaignTabItem } from "../../../types/campaign"
 
-export function CreatedCampaignTab({
+export const CreatedCampaignTab = ({
   tab,
 }: {
   tab: CreatedCampaignTabItem
-}) {
+}) => {
   return (
     <TabsTrigger
       value={tab.value}
-      className="shrink-0 gap-2 px-3 text-sm font-medium sm:px-4"
+      className="shrink-0"
     >
       <span>{tab.label}</span>
 
       {tab.count !== undefined && (
-        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-card px-1.5 text-xs font-medium">
+        <span
+          className="
+            flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-medium
+            bg-card text-muted-foreground
+            data-[state=active]:bg-violet-400/15
+            data-[state=active]:text-violet-300
+          "
+        >
           {tab.count}
         </span>
       )}

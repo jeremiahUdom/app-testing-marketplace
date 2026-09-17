@@ -8,7 +8,7 @@ const Tasks = ({
   tasks: Omit<CampaignTask, "updatedAt" | "createdAt">[],
 }) => {
   return (
-    <div>
+    <div className='bg-card p-4 rounded-md border border-border'>
       <h2 className="font-semibold text-foreground text-base mb-2">Tasks</h2>
 
       <div>

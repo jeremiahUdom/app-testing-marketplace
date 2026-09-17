@@ -12,7 +12,6 @@ import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import React from 'react'
-import { Badge } from '@/components/ui/badge'
 import { createdCampaignTabs } from '@/features/campaigns/lib/constants/constants'
 import { CreatedCampaignTab } from '@/features/campaigns/components/campaign-details/created/created-campaign-tab-item'
 import CampaignOverview from '@/features/campaigns/components/campaign-details/created/campaign-overview'
@@ -47,8 +46,8 @@ const page = async ({
   const data = res.data
 
   return (
-    <div className="w-full min-w-0 flex flex-1 flex-col gap-6 px-6 pb-6">
-      <div>
+    <div className="w-full min-w-0 h-full flex flex-1 flex-col min-h-0 overflow-hidden gap-6 p-6">
+      <div className="shrink-0">
         <Link 
           href="https://ago-specials-fall-trying.trycloudflare.com/dashboard/campaigns?tab=created&filter=all"
           className='text-muted-foreground text-sm hover:text-foreground transition-colors flex items-center gap-2'
@@ -58,41 +57,51 @@ const page = async ({
         </Link>
       </div>
       
-      <CreatedCampaignHeader 
-        appName={data.appName}
-        appIconUrl={data.appIconUrl}
-        googlePlayTestLink={data.googlePlayTestLink}
-        testersNeeded={data.testersNeeded}
-        testersJoined={data.testersJoined}
-        testDuration={data.testingPeriod}
-      />
+      <div className="shrink-0">
+        <CreatedCampaignHeader 
+          appName={data.appName}
+          appIconUrl={data.appIconUrl}
+          googlePlayTestLink={data.googlePlayTestLink}
+          testersNeeded={data.testersNeeded}
+          testersJoined={data.testersJoined}
+          testDuration={data.testingPeriod}
+        />
+      </div>
 
-      <Tabs className="min-w-0 w-full">
-        <TabsList className="w-full max-w-full justify-start gap-2 overflow-x-auto rounded-xl lg:overflow-hidden mb-4 lg:mb-8">
+      <Tabs className="min-w-0 w-full flex flex-1 flex-col min-h-0 overflow-hidden">
+        <TabsList 
+          variant="line" 
+          className="shrink-0 mb-8 w-full justify-start overflow-x-auto overflow-y-hidden scrollbar-none [&::-webkit-scrollbar]:hidden md:w-fit"
+        >
           {createdCampaignTabs.map((tab) => (
             <CreatedCampaignTab key={tab.value} tab={tab} />
           ))}
         </TabsList>
 
-        <TabsContent value="overview">
-          <CampaignOverview 
-            appDescription={data.description}
-            tasks={data.tasks}
-            creditsRemaining={data.creditsRemaining}
-            creditsDeposited={data.creditsDeposited}
-          />
-        </TabsContent>
-        <TabsContent value="testers">
-          <TestersTable 
-            testers={data.participants}
-          />
-        </TabsContent>
-        <TabsContent value="submissions">
-          <p>sov</p>
-        </TabsContent>
-        <TabsContent value="feedbacks">
-          <p>fov</p>
-        </TabsContent>
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <TabsContent value="overview">
+            <CampaignOverview 
+              appDescription={data.description}
+              tasks={data.tasks}
+              creditsRemaining={data.creditsRemaining}
+              creditsDeposited={data.creditsDeposited}
+            />
+          </TabsContent>
+
+          <TabsContent value="testers">
+            <TestersTable 
+              testers={data.participants}
+            />
+          </TabsContent>
+
+          <TabsContent value="submissions">
+            <p>sov</p>
+          </TabsContent>
+
+          <TabsContent value="feedbacks">
+            <p>fov</p>
+          </TabsContent>
+        </div>
       </Tabs>
     </div>
   )
