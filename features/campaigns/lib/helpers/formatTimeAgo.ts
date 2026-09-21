@@ -78,3 +78,15 @@ export const formatDatePosted = (date: Date | string) => {
     year: "numeric",
   })
 }
+
+export const formatCampaignDate = (date: Date | string) => {
+  const parsedDate = new Date(date);
+  const now = new Date();
+
+  const options: Intl.DateTimeFormatOptions =
+    parsedDate.getFullYear() === now.getFullYear()
+      ? { month: "short", day: "numeric" }
+      : { month: "short", day: "numeric", year: "numeric" };
+
+  return parsedDate.toLocaleDateString("en-US", options);
+}

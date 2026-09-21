@@ -1,3 +1,4 @@
+import { REWARD_PER_TESTER } from '@/features/campaigns/lib/constants/constants'
 import React from 'react'
 
 const Credits = ({
@@ -29,6 +30,11 @@ const Credits = ({
         <div className='flex justify-between items-center'>
           <p className='text-sm text-muted-foreground'>Remaining</p>
           <p>{creditsRemaining} cr</p>
+        </div>
+
+        <div className='flex justify-between items-center'>
+          <p className='text-sm text-muted-foreground'>Reward/tester</p>
+          <p>{REWARD_PER_TESTER} cr</p>
         </div>
       </div>
     </div>

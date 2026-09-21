@@ -3,8 +3,10 @@ import { CreatedCampaignTabItem } from "../../../types/campaign"
 
 export const CreatedCampaignTab = ({
   tab,
+  count,
 }: {
-  tab: CreatedCampaignTabItem
+  tab: CreatedCampaignTabItem,
+  count: number,
 }) => {
   return (
     <TabsTrigger
@@ -13,7 +15,7 @@ export const CreatedCampaignTab = ({
     >
       <span>{tab.label}</span>
 
-      {tab.count !== undefined && (
+      {count !== undefined && (
         <span
           className="
             flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-medium
@@ -22,7 +24,7 @@ export const CreatedCampaignTab = ({
             data-[state=active]:text-violet-300
           "
         >
-          {tab.count}
+          {count}
         </span>
       )}
     </TabsTrigger>

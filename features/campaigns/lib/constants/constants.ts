@@ -1,4 +1,4 @@
-import { CampaignStatus } from "@/generated/prisma/enums";
+import { CampaignStatus, ParticipantStatus } from "@/generated/prisma/enums";
 import { CreatedCampaignTabItem, Filter } from "../../types/campaign";
 
 export const REWARD_PER_TESTER = 5
@@ -50,16 +50,35 @@ export const createdCampaignTabs: CreatedCampaignTabItem[] = [
   {
     value: "testers",
     label: "Testers",
-    count: 3,
   },
   {
     value: "submissions",
     label: "Submissions",
-    count: 3,
   },
   {
     value: "feedbacks",
     label: "Feedbacks",
-    count: 3,
   },
+  {
+    value: "settings",
+    label: "Settings",
+  }
 ]
+
+export const participantStatusLabels: Record<ParticipantStatus, string> = {
+  JOINED: "Still Testing",
+  SUBMITTED: "Awaiting Review",
+  APPROVED: "Approved",
+  EXPIRED: "Expired",
+  WITHDRAWN: "Withdrawn",
+  REJECTED: "",
+} as const
+
+export const participantStatusStyles: Record<ParticipantStatus, string> = {
+  JOINED: "bg-primary/10 text-primary",
+  SUBMITTED: "bg-warning/10 text-warning",
+  APPROVED: "bg-success/10 text-success",
+  EXPIRED: "bg-warning/10 text-warning",
+  WITHDRAWN: "bg-muted text-muted-foreground",
+  REJECTED: "",
+} as const

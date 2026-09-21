@@ -2,20 +2,17 @@ import React from 'react'
 import {
   Table,
   TableBody,
-  TableCaption,
-  TableCell,
-  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
 import { ParticipantStatus } from '@/generated/prisma/enums'
-import { formatDatePosted } from '@/features/campaigns/lib/helpers/formatTimeAgo'
+import Tester from './tester'
 
 const TestersTable = ({
   testers,
 }: {
-  testers:{
+  testers: {
     status: ParticipantStatus,
     joinedAt: Date, 
     testDeadline: Date,
@@ -28,16 +25,22 @@ const TestersTable = ({
   return (
     <Table>
       <TableHeader>
-        <TableRow>
-          <TableHead>Tester</TableHead>
+        <TableRow className="shrink-0 mb-2 w-full justify-start overflow-x-auto overflow-y-hidden scrollbar-none [&::-webkit-scrollbar]:hidden md:w-fit">
+          <TableHead className='pr-10'>Tester</TableHead>
           <TableHead>Joined</TableHead>
           <TableHead>Deadline</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead className="text-right"></TableHead>
         </TableRow>
       </TableHeader>
-
       <TableBody>
+        {
+          testers.map((item) => (
+            <Tester 
+              key={item.userId}
+              tester={item}
+            />
+          ))
+        }
       </TableBody>
     </Table>
   )

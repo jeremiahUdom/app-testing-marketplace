@@ -101,7 +101,7 @@ export function AppSidebar({
                 }
 
                 <span className="grid flex-1 text-left leading-tight min-w-0">
-                  <p className="text-sm text-foreground">Hello, {userName}</p>
+                  <p className="text-sm text-foreground">@{userName}</p>
                   <p className="text-xs text-muted-foreground">{userEmail}</p>
                 </span>
                 <ChevronsUpDown className="ml-auto size-4 shrink-0 opacity-50" />

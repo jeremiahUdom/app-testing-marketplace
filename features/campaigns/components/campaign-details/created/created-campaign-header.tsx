@@ -32,13 +32,13 @@ const CreatedCampaignHeader = ({
             {appName}
           </h1>
           
-          <div className='flex flex-col gap-2 lg:flex-row lg:gap-6 lg:item-center'>
-            <div className='flex gap-2 items-center text-muted-foreground'>
+          <div className='flex flex-col gap-2 lg:flex-row lg:gap-4 lg:item-center'>
+            <div className='flex gap-1 items-center text-muted-foreground'>
               <Users className='size-3' />
               <p className='text-xs'>{testersJoined}/{testersNeeded} testers joined</p>
             </div>
 
-            <div className='flex gap-2 items-center text-muted-foreground'>
+            <div className='flex gap-1 items-center text-muted-foreground'>
               <Clock className='size-3' />
               <p className='text-xs'>{testDuration} Days</p>
             </div>

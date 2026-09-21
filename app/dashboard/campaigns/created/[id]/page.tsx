@@ -45,8 +45,12 @@ const page = async ({
 
   const data = res.data
 
+  const tabCounts = {
+    testers: data.testersJoined,
+  }
+
   return (
-    <div className="w-full min-w-0 h-full flex flex-1 flex-col min-h-0 overflow-hidden gap-6 p-6">
+    <div className="w-full min-w-0 h-full flex flex-1 flex-col min-h-0 overflow-hidden gap-6 px-6 pt-6">
       <div className="shrink-0">
         <Link 
           href="https://ago-specials-fall-trying.trycloudflare.com/dashboard/campaigns?tab=created&filter=all"
@@ -71,14 +75,18 @@ const page = async ({
       <Tabs className="min-w-0 w-full flex flex-1 flex-col min-h-0 overflow-hidden">
         <TabsList 
           variant="line" 
-          className="shrink-0 mb-8 w-full justify-start overflow-x-auto overflow-y-hidden scrollbar-none [&::-webkit-scrollbar]:hidden md:w-fit"
+          className="shrink-0 mb-2 w-full justify-start overflow-x-auto overflow-y-hidden scrollbar-none [&::-webkit-scrollbar]:hidden md:w-fit"
         >
           {createdCampaignTabs.map((tab) => (
-            <CreatedCampaignTab key={tab.value} tab={tab} />
+            <CreatedCampaignTab 
+              key={tab.value} 
+              tab={tab} 
+              count={tabCounts[tab.value as keyof typeof tabCounts]} 
+            />
           ))}
         </TabsList>
 
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="flex min-h-0 flex-1 overflow-y-auto scrollbar-none [&::-webkit-scrollbar]:hidden">
           <TabsContent value="overview">
             <CampaignOverview 
               appDescription={data.description}
@@ -88,7 +96,7 @@ const page = async ({
             />
           </TabsContent>
 
-          <TabsContent value="testers">
+          <TabsContent value="testers" className="flex-1 min-h-0 bg-card rounded-lg p-4 lg:p-6 mb-4">
             <TestersTable 
               testers={data.participants}
             />
