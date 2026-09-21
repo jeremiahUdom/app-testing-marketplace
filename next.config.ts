@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   allowedDevOrigins: [
-    'dated-sessions-letters-review.trycloudflare.com',
+    'sleeps-designation-finals-completing.trycloudflare.com',
   ],
   images: {
     remotePatterns: [
