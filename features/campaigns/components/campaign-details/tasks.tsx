@@ -2,7 +2,7 @@
 import React, { startTransition, useOptimistic, useState } from 'react'
 import TasksList from './tasks-list'
 import { JoinedCampaignTask } from '../../types/campaign'
-import { toggleTaskStatus } from '../../actions/task'
+import { toggleTaskStatus } from '../../actions/toggleTaskStatus'
 
 // TODO: display errors
 const Tasks = ({

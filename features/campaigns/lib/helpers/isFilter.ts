@@ -1,10 +1,8 @@
-import { Filter } from "../../types/campaign"
+import { CampaignFilter } from "../../types/campaign"
 
-export const isFilter = (value: string | undefined): value is Filter => {
+export const isFilter = (value: string | undefined): value is CampaignFilter => {
   return (
-    value === "all" ||
     value === "active" ||
-    value === "completed" ||
-    value === "cancelled"
+    value === "history"
   )
 }

@@ -1,15 +1,15 @@
 "use server"
 
 import { auth } from "@/auth"
-import { CompleteCampaignTestingResponse } from "../types/campaign"
 import { redirect } from "next/navigation"
 import { prisma } from "@/lib/prisma"
 import { CampaignStatus, ParticipantStatus } from "@/generated/prisma/enums"
 import { revalidatePath } from "next/cache"
+import { ServerActionResponse } from "@/types/types"
 
-export const completeCampaignTesting = async (
+export const markParticipationAsComplete = async (
   campaignId: string,
-): Promise<CompleteCampaignTestingResponse> => {
+): Promise<ServerActionResponse> => {
   const session = await auth()
 
   if (!session?.user?.id) {
@@ -55,7 +55,6 @@ export const completeCampaignTesting = async (
     }
 
     if (
-      participant.campaign.status === CampaignStatus.CANCELLED ||
       participant.campaign.status === CampaignStatus.CLOSED
     ) {
       return {
@@ -125,7 +124,6 @@ export const completeCampaignTesting = async (
         status: {
           in: [
             ParticipantStatus.JOINED,
-            ParticipantStatus.REJECTED,
           ],
         },
       },

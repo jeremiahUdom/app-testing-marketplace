@@ -1,9 +1,8 @@
-"use server"
+import { prisma } from "@/lib/prisma"
+import { GetCreatedCampaignsDetailsResponse } from "../types/return"
+import { CreatedCampaignDetails } from "../types/campaign"
 
-import { prisma } from "@/lib/prisma";
-import { CreatedCampaignDetails, GetCreatedCampaignsDetailsResponse } from "../types/campaign";
-
-export const getCreatedCampaign = async (
+export const getCreatedCampaignDetails = async (
   campaignId: string,
   userId: string
 ): Promise<GetCreatedCampaignsDetailsResponse> => {
@@ -45,9 +44,11 @@ export const getCreatedCampaign = async (
 
         campaignParticipants: {
           select: {
+            id: true,
             status: true,
             joinedAt: true, 
             testDeadline: true,
+            completedAt: true,
 
             user: {
               select: {
@@ -79,6 +80,7 @@ export const getCreatedCampaign = async (
       testersJoined: campaign._count.campaignParticipants,
       tasks: campaign.campaignTasks,
       participants: participants ? participants?.map((item) => ({
+        id: item.id,
         status: item.status,
         joinedAt: item.joinedAt, 
         testDeadline: item.testDeadline,
@@ -86,6 +88,7 @@ export const getCreatedCampaign = async (
         username: item.user.username,
         email: item.user.email,
         userId: item.user.id,
+        completedAt: item.completedAt,
       })) : []
     }
 

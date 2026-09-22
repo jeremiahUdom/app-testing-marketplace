@@ -7,7 +7,7 @@ const page = async () => {
   const session = await auth()
 
   if (!session?.user?.id) {
-    redirect("/auth")
+    redirect(`/auth?callbackUrl=/campaigns/create`)
   }
 
   const userId = session.user.id
@@ -25,7 +25,7 @@ const page = async () => {
   })
 
   if (!user) {
-    redirect("/auth")
+    redirect(`/auth?callbackUrl=/campaigns/create`)
   }
 
   if (!user.username) {

@@ -97,6 +97,7 @@ model Campaign {
   campaignTasks        CampaignTask[]
   userActivities       UserActivity[]
   feedbacks            CampaignFeedback[]
+  creditTransactions   CreditTransaction[]
 
   @@index([creatorId])
   @@index([status])
@@ -183,8 +184,12 @@ model CreditTransaction {
   type        TransactionType
   createdAt   DateTime        @default(now())
   userId      String
-  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
-  activities  UserActivity[]
+  campaignId  String?
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  campaign Campaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+
+  activities UserActivity[]
 
   @@index([userId])
 }
@@ -211,16 +216,13 @@ model UserActivity {
 
 enum CampaignStatus {
   OPEN
-  FULL
   CLOSED
-  CANCELLED
 }
 
 enum ParticipantStatus {
   JOINED
   SUBMITTED
   APPROVED
-  REJECTED
   EXPIRED
   WITHDRAWN
 }
@@ -238,18 +240,19 @@ enum TransactionType {
 
 enum ActivityType {
   CAMPAIGN_CREATED
-  CAMPAIGN_JOINED
-  CAMPAIGN_COMPLETED
-  CAMPAIGN_CANCELLED
+  CAMPAIGN_CLOSED
+
   TESTER_JOINED
-  TEST_COMPLETED
+
+  PARTICIPATION_SUBMITTED
   PARTICIPATION_APPROVED
-  PARTICIPATION_REJECTED
   PARTICIPATION_WITHDRAWN
   PARTICIPATION_EXPIRED
+
   CREDITS_EARNED
   CREDITS_REFUNDED
   CREDITS_DEPOSITED
+
   FEEDBACK_SUBMITTED
   FEEDBACK_RECEIVED
 }

@@ -297,6 +297,7 @@ export type CampaignWhereInput = {
   campaignTasks?: Prisma.CampaignTaskListRelationFilter
   userActivities?: Prisma.UserActivityListRelationFilter
   feedbacks?: Prisma.CampaignFeedbackListRelationFilter
+  creditTransactions?: Prisma.CreditTransactionListRelationFilter
 }
 
 export type CampaignOrderByWithRelationInput = {
@@ -318,6 +319,7 @@ export type CampaignOrderByWithRelationInput = {
   campaignTasks?: Prisma.CampaignTaskOrderByRelationAggregateInput
   userActivities?: Prisma.UserActivityOrderByRelationAggregateInput
   feedbacks?: Prisma.CampaignFeedbackOrderByRelationAggregateInput
+  creditTransactions?: Prisma.CreditTransactionOrderByRelationAggregateInput
 }
 
 export type CampaignWhereUniqueInput = Prisma.AtLeast<{
@@ -342,6 +344,7 @@ export type CampaignWhereUniqueInput = Prisma.AtLeast<{
   campaignTasks?: Prisma.CampaignTaskListRelationFilter
   userActivities?: Prisma.UserActivityListRelationFilter
   feedbacks?: Prisma.CampaignFeedbackListRelationFilter
+  creditTransactions?: Prisma.CreditTransactionListRelationFilter
 }, "id">
 
 export type CampaignOrderByWithAggregationInput = {
@@ -402,6 +405,7 @@ export type CampaignCreateInput = {
   campaignTasks?: Prisma.CampaignTaskCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityCreateNestedManyWithoutCampaignInput
   feedbacks?: Prisma.CampaignFeedbackCreateNestedManyWithoutCampaignInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateInput = {
@@ -422,6 +426,7 @@ export type CampaignUncheckedCreateInput = {
   campaignTasks?: Prisma.CampaignTaskUncheckedCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityUncheckedCreateNestedManyWithoutCampaignInput
   feedbacks?: Prisma.CampaignFeedbackUncheckedCreateNestedManyWithoutCampaignInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUpdateInput = {
@@ -442,6 +447,7 @@ export type CampaignUpdateInput = {
   campaignTasks?: Prisma.CampaignTaskUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUpdateManyWithoutCampaignNestedInput
   feedbacks?: Prisma.CampaignFeedbackUpdateManyWithoutCampaignNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateInput = {
@@ -462,6 +468,7 @@ export type CampaignUncheckedUpdateInput = {
   campaignTasks?: Prisma.CampaignTaskUncheckedUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUncheckedUpdateManyWithoutCampaignNestedInput
   feedbacks?: Prisma.CampaignFeedbackUncheckedUpdateManyWithoutCampaignNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateManyInput = {
@@ -681,6 +688,22 @@ export type CampaignUpdateOneRequiredWithoutFeedbacksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignUpdateToOneWithWhereWithoutFeedbacksInput, Prisma.CampaignUpdateWithoutFeedbacksInput>, Prisma.CampaignUncheckedUpdateWithoutFeedbacksInput>
 }
 
+export type CampaignCreateNestedOneWithoutCreditTransactionsInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutCreditTransactionsInput, Prisma.CampaignUncheckedCreateWithoutCreditTransactionsInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutCreditTransactionsInput
+  connect?: Prisma.CampaignWhereUniqueInput
+}
+
+export type CampaignUpdateOneWithoutCreditTransactionsNestedInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutCreditTransactionsInput, Prisma.CampaignUncheckedCreateWithoutCreditTransactionsInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutCreditTransactionsInput
+  upsert?: Prisma.CampaignUpsertWithoutCreditTransactionsInput
+  disconnect?: Prisma.CampaignWhereInput | boolean
+  delete?: Prisma.CampaignWhereInput | boolean
+  connect?: Prisma.CampaignWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignUpdateToOneWithWhereWithoutCreditTransactionsInput, Prisma.CampaignUpdateWithoutCreditTransactionsInput>, Prisma.CampaignUncheckedUpdateWithoutCreditTransactionsInput>
+}
+
 export type CampaignCreateNestedOneWithoutUserActivitiesInput = {
   create?: Prisma.XOR<Prisma.CampaignCreateWithoutUserActivitiesInput, Prisma.CampaignUncheckedCreateWithoutUserActivitiesInput>
   connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutUserActivitiesInput
@@ -714,6 +737,7 @@ export type CampaignCreateWithoutCreatorInput = {
   campaignTasks?: Prisma.CampaignTaskCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityCreateNestedManyWithoutCampaignInput
   feedbacks?: Prisma.CampaignFeedbackCreateNestedManyWithoutCampaignInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutCreatorInput = {
@@ -733,6 +757,7 @@ export type CampaignUncheckedCreateWithoutCreatorInput = {
   campaignTasks?: Prisma.CampaignTaskUncheckedCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityUncheckedCreateNestedManyWithoutCampaignInput
   feedbacks?: Prisma.CampaignFeedbackUncheckedCreateNestedManyWithoutCampaignInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutCreatorInput = {
@@ -797,6 +822,7 @@ export type CampaignCreateWithoutCampaignTasksInput = {
   campaignParticipants?: Prisma.CampaignParticipantCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityCreateNestedManyWithoutCampaignInput
   feedbacks?: Prisma.CampaignFeedbackCreateNestedManyWithoutCampaignInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutCampaignTasksInput = {
@@ -816,6 +842,7 @@ export type CampaignUncheckedCreateWithoutCampaignTasksInput = {
   campaignParticipants?: Prisma.CampaignParticipantUncheckedCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityUncheckedCreateNestedManyWithoutCampaignInput
   feedbacks?: Prisma.CampaignFeedbackUncheckedCreateNestedManyWithoutCampaignInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutCampaignTasksInput = {
@@ -851,6 +878,7 @@ export type CampaignUpdateWithoutCampaignTasksInput = {
   campaignParticipants?: Prisma.CampaignParticipantUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUpdateManyWithoutCampaignNestedInput
   feedbacks?: Prisma.CampaignFeedbackUpdateManyWithoutCampaignNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutCampaignTasksInput = {
@@ -870,6 +898,7 @@ export type CampaignUncheckedUpdateWithoutCampaignTasksInput = {
   campaignParticipants?: Prisma.CampaignParticipantUncheckedUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUncheckedUpdateManyWithoutCampaignNestedInput
   feedbacks?: Prisma.CampaignFeedbackUncheckedUpdateManyWithoutCampaignNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutCampaignParticipantsInput = {
@@ -889,6 +918,7 @@ export type CampaignCreateWithoutCampaignParticipantsInput = {
   campaignTasks?: Prisma.CampaignTaskCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityCreateNestedManyWithoutCampaignInput
   feedbacks?: Prisma.CampaignFeedbackCreateNestedManyWithoutCampaignInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutCampaignParticipantsInput = {
@@ -908,6 +938,7 @@ export type CampaignUncheckedCreateWithoutCampaignParticipantsInput = {
   campaignTasks?: Prisma.CampaignTaskUncheckedCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityUncheckedCreateNestedManyWithoutCampaignInput
   feedbacks?: Prisma.CampaignFeedbackUncheckedCreateNestedManyWithoutCampaignInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutCampaignParticipantsInput = {
@@ -943,6 +974,7 @@ export type CampaignUpdateWithoutCampaignParticipantsInput = {
   campaignTasks?: Prisma.CampaignTaskUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUpdateManyWithoutCampaignNestedInput
   feedbacks?: Prisma.CampaignFeedbackUpdateManyWithoutCampaignNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutCampaignParticipantsInput = {
@@ -962,6 +994,7 @@ export type CampaignUncheckedUpdateWithoutCampaignParticipantsInput = {
   campaignTasks?: Prisma.CampaignTaskUncheckedUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUncheckedUpdateManyWithoutCampaignNestedInput
   feedbacks?: Prisma.CampaignFeedbackUncheckedUpdateManyWithoutCampaignNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutFeedbacksInput = {
@@ -981,6 +1014,7 @@ export type CampaignCreateWithoutFeedbacksInput = {
   campaignParticipants?: Prisma.CampaignParticipantCreateNestedManyWithoutCampaignInput
   campaignTasks?: Prisma.CampaignTaskCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityCreateNestedManyWithoutCampaignInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutFeedbacksInput = {
@@ -1000,6 +1034,7 @@ export type CampaignUncheckedCreateWithoutFeedbacksInput = {
   campaignParticipants?: Prisma.CampaignParticipantUncheckedCreateNestedManyWithoutCampaignInput
   campaignTasks?: Prisma.CampaignTaskUncheckedCreateNestedManyWithoutCampaignInput
   userActivities?: Prisma.UserActivityUncheckedCreateNestedManyWithoutCampaignInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutFeedbacksInput = {
@@ -1035,6 +1070,7 @@ export type CampaignUpdateWithoutFeedbacksInput = {
   campaignParticipants?: Prisma.CampaignParticipantUpdateManyWithoutCampaignNestedInput
   campaignTasks?: Prisma.CampaignTaskUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUpdateManyWithoutCampaignNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutFeedbacksInput = {
@@ -1054,6 +1090,103 @@ export type CampaignUncheckedUpdateWithoutFeedbacksInput = {
   campaignParticipants?: Prisma.CampaignParticipantUncheckedUpdateManyWithoutCampaignNestedInput
   campaignTasks?: Prisma.CampaignTaskUncheckedUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUncheckedUpdateManyWithoutCampaignNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutCampaignNestedInput
+}
+
+export type CampaignCreateWithoutCreditTransactionsInput = {
+  id?: string
+  description: string
+  testersNeeded: number
+  status?: $Enums.CampaignStatus
+  creditsDeposited: number
+  creditsRemaining: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appName: string
+  googlePlayTestLink: string
+  appIconUrl?: string | null
+  testingPeriod: number
+  creator: Prisma.UserCreateNestedOneWithoutCreatedCampaignsInput
+  campaignParticipants?: Prisma.CampaignParticipantCreateNestedManyWithoutCampaignInput
+  campaignTasks?: Prisma.CampaignTaskCreateNestedManyWithoutCampaignInput
+  userActivities?: Prisma.UserActivityCreateNestedManyWithoutCampaignInput
+  feedbacks?: Prisma.CampaignFeedbackCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignUncheckedCreateWithoutCreditTransactionsInput = {
+  id?: string
+  description: string
+  testersNeeded: number
+  status?: $Enums.CampaignStatus
+  creditsDeposited: number
+  creditsRemaining: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  creatorId: string
+  appName: string
+  googlePlayTestLink: string
+  appIconUrl?: string | null
+  testingPeriod: number
+  campaignParticipants?: Prisma.CampaignParticipantUncheckedCreateNestedManyWithoutCampaignInput
+  campaignTasks?: Prisma.CampaignTaskUncheckedCreateNestedManyWithoutCampaignInput
+  userActivities?: Prisma.UserActivityUncheckedCreateNestedManyWithoutCampaignInput
+  feedbacks?: Prisma.CampaignFeedbackUncheckedCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignCreateOrConnectWithoutCreditTransactionsInput = {
+  where: Prisma.CampaignWhereUniqueInput
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutCreditTransactionsInput, Prisma.CampaignUncheckedCreateWithoutCreditTransactionsInput>
+}
+
+export type CampaignUpsertWithoutCreditTransactionsInput = {
+  update: Prisma.XOR<Prisma.CampaignUpdateWithoutCreditTransactionsInput, Prisma.CampaignUncheckedUpdateWithoutCreditTransactionsInput>
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutCreditTransactionsInput, Prisma.CampaignUncheckedCreateWithoutCreditTransactionsInput>
+  where?: Prisma.CampaignWhereInput
+}
+
+export type CampaignUpdateToOneWithWhereWithoutCreditTransactionsInput = {
+  where?: Prisma.CampaignWhereInput
+  data: Prisma.XOR<Prisma.CampaignUpdateWithoutCreditTransactionsInput, Prisma.CampaignUncheckedUpdateWithoutCreditTransactionsInput>
+}
+
+export type CampaignUpdateWithoutCreditTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  testersNeeded?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumCampaignStatusFieldUpdateOperationsInput | $Enums.CampaignStatus
+  creditsDeposited?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appName?: Prisma.StringFieldUpdateOperationsInput | string
+  googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
+  appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
+  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedCampaignsNestedInput
+  campaignParticipants?: Prisma.CampaignParticipantUpdateManyWithoutCampaignNestedInput
+  campaignTasks?: Prisma.CampaignTaskUpdateManyWithoutCampaignNestedInput
+  userActivities?: Prisma.UserActivityUpdateManyWithoutCampaignNestedInput
+  feedbacks?: Prisma.CampaignFeedbackUpdateManyWithoutCampaignNestedInput
+}
+
+export type CampaignUncheckedUpdateWithoutCreditTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  testersNeeded?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumCampaignStatusFieldUpdateOperationsInput | $Enums.CampaignStatus
+  creditsDeposited?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creatorId?: Prisma.StringFieldUpdateOperationsInput | string
+  appName?: Prisma.StringFieldUpdateOperationsInput | string
+  googlePlayTestLink?: Prisma.StringFieldUpdateOperationsInput | string
+  appIconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  testingPeriod?: Prisma.IntFieldUpdateOperationsInput | number
+  campaignParticipants?: Prisma.CampaignParticipantUncheckedUpdateManyWithoutCampaignNestedInput
+  campaignTasks?: Prisma.CampaignTaskUncheckedUpdateManyWithoutCampaignNestedInput
+  userActivities?: Prisma.UserActivityUncheckedUpdateManyWithoutCampaignNestedInput
+  feedbacks?: Prisma.CampaignFeedbackUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutUserActivitiesInput = {
@@ -1073,6 +1206,7 @@ export type CampaignCreateWithoutUserActivitiesInput = {
   campaignParticipants?: Prisma.CampaignParticipantCreateNestedManyWithoutCampaignInput
   campaignTasks?: Prisma.CampaignTaskCreateNestedManyWithoutCampaignInput
   feedbacks?: Prisma.CampaignFeedbackCreateNestedManyWithoutCampaignInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutUserActivitiesInput = {
@@ -1092,6 +1226,7 @@ export type CampaignUncheckedCreateWithoutUserActivitiesInput = {
   campaignParticipants?: Prisma.CampaignParticipantUncheckedCreateNestedManyWithoutCampaignInput
   campaignTasks?: Prisma.CampaignTaskUncheckedCreateNestedManyWithoutCampaignInput
   feedbacks?: Prisma.CampaignFeedbackUncheckedCreateNestedManyWithoutCampaignInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutUserActivitiesInput = {
@@ -1127,6 +1262,7 @@ export type CampaignUpdateWithoutUserActivitiesInput = {
   campaignParticipants?: Prisma.CampaignParticipantUpdateManyWithoutCampaignNestedInput
   campaignTasks?: Prisma.CampaignTaskUpdateManyWithoutCampaignNestedInput
   feedbacks?: Prisma.CampaignFeedbackUpdateManyWithoutCampaignNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutUserActivitiesInput = {
@@ -1146,6 +1282,7 @@ export type CampaignUncheckedUpdateWithoutUserActivitiesInput = {
   campaignParticipants?: Prisma.CampaignParticipantUncheckedUpdateManyWithoutCampaignNestedInput
   campaignTasks?: Prisma.CampaignTaskUncheckedUpdateManyWithoutCampaignNestedInput
   feedbacks?: Prisma.CampaignFeedbackUncheckedUpdateManyWithoutCampaignNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateManyCreatorInput = {
@@ -1180,6 +1317,7 @@ export type CampaignUpdateWithoutCreatorInput = {
   campaignTasks?: Prisma.CampaignTaskUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUpdateManyWithoutCampaignNestedInput
   feedbacks?: Prisma.CampaignFeedbackUpdateManyWithoutCampaignNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutCreatorInput = {
@@ -1199,6 +1337,7 @@ export type CampaignUncheckedUpdateWithoutCreatorInput = {
   campaignTasks?: Prisma.CampaignTaskUncheckedUpdateManyWithoutCampaignNestedInput
   userActivities?: Prisma.UserActivityUncheckedUpdateManyWithoutCampaignNestedInput
   feedbacks?: Prisma.CampaignFeedbackUncheckedUpdateManyWithoutCampaignNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateManyWithoutCreatorInput = {
@@ -1226,6 +1365,7 @@ export type CampaignCountOutputType = {
   campaignTasks: number
   userActivities: number
   feedbacks: number
+  creditTransactions: number
 }
 
 export type CampaignCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1233,6 +1373,7 @@ export type CampaignCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   campaignTasks?: boolean | CampaignCountOutputTypeCountCampaignTasksArgs
   userActivities?: boolean | CampaignCountOutputTypeCountUserActivitiesArgs
   feedbacks?: boolean | CampaignCountOutputTypeCountFeedbacksArgs
+  creditTransactions?: boolean | CampaignCountOutputTypeCountCreditTransactionsArgs
 }
 
 /**
@@ -1273,6 +1414,13 @@ export type CampaignCountOutputTypeCountFeedbacksArgs<ExtArgs extends runtime.Ty
   where?: Prisma.CampaignFeedbackWhereInput
 }
 
+/**
+ * CampaignCountOutputType without action
+ */
+export type CampaignCountOutputTypeCountCreditTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditTransactionWhereInput
+}
+
 
 export type CampaignSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1293,6 +1441,7 @@ export type CampaignSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   campaignTasks?: boolean | Prisma.Campaign$campaignTasksArgs<ExtArgs>
   userActivities?: boolean | Prisma.Campaign$userActivitiesArgs<ExtArgs>
   feedbacks?: boolean | Prisma.Campaign$feedbacksArgs<ExtArgs>
+  creditTransactions?: boolean | Prisma.Campaign$creditTransactionsArgs<ExtArgs>
   _count?: boolean | Prisma.CampaignCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["campaign"]>
 
@@ -1353,6 +1502,7 @@ export type CampaignInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   campaignTasks?: boolean | Prisma.Campaign$campaignTasksArgs<ExtArgs>
   userActivities?: boolean | Prisma.Campaign$userActivitiesArgs<ExtArgs>
   feedbacks?: boolean | Prisma.Campaign$feedbacksArgs<ExtArgs>
+  creditTransactions?: boolean | Prisma.Campaign$creditTransactionsArgs<ExtArgs>
   _count?: boolean | Prisma.CampaignCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CampaignIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1370,6 +1520,7 @@ export type $CampaignPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     campaignTasks: Prisma.$CampaignTaskPayload<ExtArgs>[]
     userActivities: Prisma.$UserActivityPayload<ExtArgs>[]
     feedbacks: Prisma.$CampaignFeedbackPayload<ExtArgs>[]
+    creditTransactions: Prisma.$CreditTransactionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1784,6 +1935,7 @@ export interface Prisma__CampaignClient<T, Null = never, ExtArgs extends runtime
   campaignTasks<T extends Prisma.Campaign$campaignTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$campaignTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CampaignTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userActivities<T extends Prisma.Campaign$userActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$userActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   feedbacks<T extends Prisma.Campaign$feedbacksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$feedbacksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CampaignFeedbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditTransactions<T extends Prisma.Campaign$creditTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$creditTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2320,6 +2472,30 @@ export type Campaign$feedbacksArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.CampaignFeedbackScalarFieldEnum | Prisma.CampaignFeedbackScalarFieldEnum[]
+}
+
+/**
+ * Campaign.creditTransactions
+ */
+export type Campaign$creditTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditTransaction
+   */
+  select?: Prisma.CreditTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditTransaction
+   */
+  omit?: Prisma.CreditTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditTransactionInclude<ExtArgs> | null
+  where?: Prisma.CreditTransactionWhereInput
+  orderBy?: Prisma.CreditTransactionOrderByWithRelationInput | Prisma.CreditTransactionOrderByWithRelationInput[]
+  cursor?: Prisma.CreditTransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditTransactionScalarFieldEnum | Prisma.CreditTransactionScalarFieldEnum[]
 }
 
 /**

@@ -1446,9 +1446,9 @@ export const CampaignTaskScalarFieldEnum = {
   id: 'id',
   order: 'order',
   campaignId: 'campaignId',
+  task: 'task',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  task: 'task'
+  updatedAt: 'updatedAt'
 } as const
 
 export type CampaignTaskScalarFieldEnum = (typeof CampaignTaskScalarFieldEnum)[keyof typeof CampaignTaskScalarFieldEnum]
@@ -1503,7 +1503,8 @@ export const CreditTransactionScalarFieldEnum = {
   description: 'description',
   type: 'type',
   createdAt: 'createdAt',
-  userId: 'userId'
+  userId: 'userId',
+  campaignId: 'campaignId'
 } as const
 
 export type CreditTransactionScalarFieldEnum = (typeof CreditTransactionScalarFieldEnum)[keyof typeof CreditTransactionScalarFieldEnum]

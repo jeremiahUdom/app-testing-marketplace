@@ -38,27 +38,27 @@ export type CampaignTaskMinAggregateOutputType = {
   id: string | null
   order: number | null
   campaignId: string | null
+  task: string | null
   createdAt: Date | null
   updatedAt: Date | null
-  task: string | null
 }
 
 export type CampaignTaskMaxAggregateOutputType = {
   id: string | null
   order: number | null
   campaignId: string | null
+  task: string | null
   createdAt: Date | null
   updatedAt: Date | null
-  task: string | null
 }
 
 export type CampaignTaskCountAggregateOutputType = {
   id: number
   order: number
   campaignId: number
+  task: number
   createdAt: number
   updatedAt: number
-  task: number
   _all: number
 }
 
@@ -75,27 +75,27 @@ export type CampaignTaskMinAggregateInputType = {
   id?: true
   order?: true
   campaignId?: true
+  task?: true
   createdAt?: true
   updatedAt?: true
-  task?: true
 }
 
 export type CampaignTaskMaxAggregateInputType = {
   id?: true
   order?: true
   campaignId?: true
+  task?: true
   createdAt?: true
   updatedAt?: true
-  task?: true
 }
 
 export type CampaignTaskCountAggregateInputType = {
   id?: true
   order?: true
   campaignId?: true
+  task?: true
   createdAt?: true
   updatedAt?: true
-  task?: true
   _all?: true
 }
 
@@ -189,9 +189,9 @@ export type CampaignTaskGroupByOutputType = {
   id: string
   order: number
   campaignId: string
+  task: string
   createdAt: Date
   updatedAt: Date
-  task: string
   _count: CampaignTaskCountAggregateOutputType | null
   _avg: CampaignTaskAvgAggregateOutputType | null
   _sum: CampaignTaskSumAggregateOutputType | null
@@ -221,9 +221,9 @@ export type CampaignTaskWhereInput = {
   id?: Prisma.StringFilter<"CampaignTask"> | string
   order?: Prisma.IntFilter<"CampaignTask"> | number
   campaignId?: Prisma.StringFilter<"CampaignTask"> | string
+  task?: Prisma.StringFilter<"CampaignTask"> | string
   createdAt?: Prisma.DateTimeFilter<"CampaignTask"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CampaignTask"> | Date | string
-  task?: Prisma.StringFilter<"CampaignTask"> | string
   participantTasks?: Prisma.CampaignParticipantTaskListRelationFilter
   campaign?: Prisma.XOR<Prisma.CampaignScalarRelationFilter, Prisma.CampaignWhereInput>
 }
@@ -232,9 +232,9 @@ export type CampaignTaskOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   order?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
+  task?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  task?: Prisma.SortOrder
   participantTasks?: Prisma.CampaignParticipantTaskOrderByRelationAggregateInput
   campaign?: Prisma.CampaignOrderByWithRelationInput
 }
@@ -246,9 +246,9 @@ export type CampaignTaskWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.CampaignTaskWhereInput | Prisma.CampaignTaskWhereInput[]
   order?: Prisma.IntFilter<"CampaignTask"> | number
   campaignId?: Prisma.StringFilter<"CampaignTask"> | string
+  task?: Prisma.StringFilter<"CampaignTask"> | string
   createdAt?: Prisma.DateTimeFilter<"CampaignTask"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CampaignTask"> | Date | string
-  task?: Prisma.StringFilter<"CampaignTask"> | string
   participantTasks?: Prisma.CampaignParticipantTaskListRelationFilter
   campaign?: Prisma.XOR<Prisma.CampaignScalarRelationFilter, Prisma.CampaignWhereInput>
 }, "id">
@@ -257,9 +257,9 @@ export type CampaignTaskOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   order?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
+  task?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  task?: Prisma.SortOrder
   _count?: Prisma.CampaignTaskCountOrderByAggregateInput
   _avg?: Prisma.CampaignTaskAvgOrderByAggregateInput
   _max?: Prisma.CampaignTaskMaxOrderByAggregateInput
@@ -274,17 +274,17 @@ export type CampaignTaskScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"CampaignTask"> | string
   order?: Prisma.IntWithAggregatesFilter<"CampaignTask"> | number
   campaignId?: Prisma.StringWithAggregatesFilter<"CampaignTask"> | string
+  task?: Prisma.StringWithAggregatesFilter<"CampaignTask"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CampaignTask"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"CampaignTask"> | Date | string
-  task?: Prisma.StringWithAggregatesFilter<"CampaignTask"> | string
 }
 
 export type CampaignTaskCreateInput = {
   id?: string
   order: number
+  task: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  task: string
   participantTasks?: Prisma.CampaignParticipantTaskCreateNestedManyWithoutTaskInput
   campaign: Prisma.CampaignCreateNestedOneWithoutCampaignTasksInput
 }
@@ -293,18 +293,18 @@ export type CampaignTaskUncheckedCreateInput = {
   id?: string
   order: number
   campaignId: string
+  task: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  task: string
   participantTasks?: Prisma.CampaignParticipantTaskUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type CampaignTaskUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  task?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  task?: Prisma.StringFieldUpdateOperationsInput | string
   participantTasks?: Prisma.CampaignParticipantTaskUpdateManyWithoutTaskNestedInput
   campaign?: Prisma.CampaignUpdateOneRequiredWithoutCampaignTasksNestedInput
 }
@@ -313,9 +313,9 @@ export type CampaignTaskUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+  task?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  task?: Prisma.StringFieldUpdateOperationsInput | string
   participantTasks?: Prisma.CampaignParticipantTaskUncheckedUpdateManyWithoutTaskNestedInput
 }
 
@@ -323,26 +323,26 @@ export type CampaignTaskCreateManyInput = {
   id?: string
   order: number
   campaignId: string
+  task: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  task: string
 }
 
 export type CampaignTaskUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  task?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  task?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CampaignTaskUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+  task?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  task?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CampaignTaskListRelationFilter = {
@@ -359,9 +359,9 @@ export type CampaignTaskCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   order?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
+  task?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  task?: Prisma.SortOrder
 }
 
 export type CampaignTaskAvgOrderByAggregateInput = {
@@ -372,18 +372,18 @@ export type CampaignTaskMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   order?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
+  task?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  task?: Prisma.SortOrder
 }
 
 export type CampaignTaskMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   order?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
+  task?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  task?: Prisma.SortOrder
 }
 
 export type CampaignTaskSumOrderByAggregateInput = {
@@ -454,18 +454,18 @@ export type CampaignTaskUpdateOneRequiredWithoutParticipantTasksNestedInput = {
 export type CampaignTaskCreateWithoutCampaignInput = {
   id?: string
   order: number
+  task: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  task: string
   participantTasks?: Prisma.CampaignParticipantTaskCreateNestedManyWithoutTaskInput
 }
 
 export type CampaignTaskUncheckedCreateWithoutCampaignInput = {
   id?: string
   order: number
+  task: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  task: string
   participantTasks?: Prisma.CampaignParticipantTaskUncheckedCreateNestedManyWithoutTaskInput
 }
 
@@ -502,17 +502,17 @@ export type CampaignTaskScalarWhereInput = {
   id?: Prisma.StringFilter<"CampaignTask"> | string
   order?: Prisma.IntFilter<"CampaignTask"> | number
   campaignId?: Prisma.StringFilter<"CampaignTask"> | string
+  task?: Prisma.StringFilter<"CampaignTask"> | string
   createdAt?: Prisma.DateTimeFilter<"CampaignTask"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CampaignTask"> | Date | string
-  task?: Prisma.StringFilter<"CampaignTask"> | string
 }
 
 export type CampaignTaskCreateWithoutParticipantTasksInput = {
   id?: string
   order: number
+  task: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  task: string
   campaign: Prisma.CampaignCreateNestedOneWithoutCampaignTasksInput
 }
 
@@ -520,9 +520,9 @@ export type CampaignTaskUncheckedCreateWithoutParticipantTasksInput = {
   id?: string
   order: number
   campaignId: string
+  task: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  task: string
 }
 
 export type CampaignTaskCreateOrConnectWithoutParticipantTasksInput = {
@@ -544,9 +544,9 @@ export type CampaignTaskUpdateToOneWithWhereWithoutParticipantTasksInput = {
 export type CampaignTaskUpdateWithoutParticipantTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  task?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  task?: Prisma.StringFieldUpdateOperationsInput | string
   campaign?: Prisma.CampaignUpdateOneRequiredWithoutCampaignTasksNestedInput
 }
 
@@ -554,43 +554,43 @@ export type CampaignTaskUncheckedUpdateWithoutParticipantTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+  task?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  task?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CampaignTaskCreateManyCampaignInput = {
   id?: string
   order: number
+  task: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  task: string
 }
 
 export type CampaignTaskUpdateWithoutCampaignInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  task?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  task?: Prisma.StringFieldUpdateOperationsInput | string
   participantTasks?: Prisma.CampaignParticipantTaskUpdateManyWithoutTaskNestedInput
 }
 
 export type CampaignTaskUncheckedUpdateWithoutCampaignInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  task?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  task?: Prisma.StringFieldUpdateOperationsInput | string
   participantTasks?: Prisma.CampaignParticipantTaskUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type CampaignTaskUncheckedUpdateManyWithoutCampaignInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  task?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  task?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -628,9 +628,9 @@ export type CampaignTaskSelect<ExtArgs extends runtime.Types.Extensions.Internal
   id?: boolean
   order?: boolean
   campaignId?: boolean
+  task?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  task?: boolean
   participantTasks?: boolean | Prisma.CampaignTask$participantTasksArgs<ExtArgs>
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.CampaignTaskCountOutputTypeDefaultArgs<ExtArgs>
@@ -640,9 +640,9 @@ export type CampaignTaskSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   id?: boolean
   order?: boolean
   campaignId?: boolean
+  task?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  task?: boolean
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["campaignTask"]>
 
@@ -650,9 +650,9 @@ export type CampaignTaskSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   id?: boolean
   order?: boolean
   campaignId?: boolean
+  task?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  task?: boolean
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["campaignTask"]>
 
@@ -660,12 +660,12 @@ export type CampaignTaskSelectScalar = {
   id?: boolean
   order?: boolean
   campaignId?: boolean
+  task?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  task?: boolean
 }
 
-export type CampaignTaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "order" | "campaignId" | "createdAt" | "updatedAt" | "task", ExtArgs["result"]["campaignTask"]>
+export type CampaignTaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "order" | "campaignId" | "task" | "createdAt" | "updatedAt", ExtArgs["result"]["campaignTask"]>
 export type CampaignTaskInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   participantTasks?: boolean | Prisma.CampaignTask$participantTasksArgs<ExtArgs>
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
@@ -688,9 +688,9 @@ export type $CampaignTaskPayload<ExtArgs extends runtime.Types.Extensions.Intern
     id: string
     order: number
     campaignId: string
+    task: string
     createdAt: Date
     updatedAt: Date
-    task: string
   }, ExtArgs["result"]["campaignTask"]>
   composites: {}
 }
@@ -1119,9 +1119,9 @@ export interface CampaignTaskFieldRefs {
   readonly id: Prisma.FieldRef<"CampaignTask", 'String'>
   readonly order: Prisma.FieldRef<"CampaignTask", 'Int'>
   readonly campaignId: Prisma.FieldRef<"CampaignTask", 'String'>
+  readonly task: Prisma.FieldRef<"CampaignTask", 'String'>
   readonly createdAt: Prisma.FieldRef<"CampaignTask", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"CampaignTask", 'DateTime'>
-  readonly task: Prisma.FieldRef<"CampaignTask", 'String'>
 }
     
 

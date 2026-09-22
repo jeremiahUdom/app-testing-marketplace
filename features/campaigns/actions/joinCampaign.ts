@@ -1,149 +1,12 @@
-"use server"
+import { ServerActionResponse } from "@/types/types";
+import { JoinCampaignResponse } from "../types/campaign";
+import { auth } from "@/auth";
+import { redirect } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import { ParticipantStatus } from "@/generated/prisma/enums";
+import { Prisma } from "@/generated/prisma/client";
 
-import { auth } from "@/auth"
-import { redirect } from "next/navigation"
-import { createCampaignSchema } from "@/lib/validation/campaign"
-import { treeifyError } from "zod"
-import { prisma } from "@/lib/prisma"
-import { REWARD_PER_TESTER } from "../lib/constants/constants"
-import { CreateCampaignState, JoinCampaignResponse } from "../types/campaign"
-import { ActivityType, ParticipantStatus, Prisma } from "@/generated/prisma/client"
-import { revalidatePath } from "next/cache"
-
-export const createCampaign = async(_prevState: CreateCampaignState, formData: FormData): Promise<CreateCampaignState> => {
-  const session = await auth()
-    
-  if (!session?.user?.id) redirect("/auth")
-
-  const userId = session.user.id
-
-  const validatedFields = createCampaignSchema.safeParse({
-    appName: formData.get("appName"),
-    googlePlayTestLink: formData.get("googlePlayTestLink"),
-    description: formData.get("description"),
-    instructions: formData.getAll("instructions").filter((instruction) => instruction.toString().trim() !== ""),
-    testersNeeded: formData.get("testersNeeded"),
-    appIconUrl: formData.get("appIconUrl")?.toString().trim() || undefined,
-    testingPeriod: formData.get("testingPeriod"),
-  })
-
-  if (!validatedFields.success) {
-    const tree = treeifyError(validatedFields.error)
-
-    return {
-      success: false,
-      message: "Please review the form and fix the highlighted fields.",
-      errors: {
-        appName: tree.properties?.appName?.errors,
-        googlePlayTestLink: tree.properties?.googlePlayTestLink?.errors,
-        description: tree.properties?.description?.errors,
-        instructions: tree.properties?.instructions?.errors,
-        testersNeeded: tree.properties?.testersNeeded?.errors,
-        appIconUrl: tree.properties?.appIconUrl?.errors,
-        testingPeriod: tree.properties?.testingPeriod?.errors
-      },
-    }
-  }
-
-  const totalReward = validatedFields.data.testersNeeded * REWARD_PER_TESTER
-
-  try {
-    await prisma.$transaction(async (tx) => {
-      // 1. Deduct/escrow credits
-      const result = await tx.user.updateMany({
-        where: {
-          id: userId,
-          credits: {
-            gte: totalReward,
-          },
-        },
-        data: {
-          credits: {
-            decrement: totalReward,
-          },
-        },
-      })
-
-      if (result.count === 0) {
-        // INSUFFICIENT CREDITS ERROR
-        throw new Error("INSUFFICIENT_CREDITS")
-      }
-
-      // 2. Create campaign
-      const campaign = await tx.campaign.create({
-        data: {
-          appName: validatedFields.data.appName,
-          googlePlayTestLink: validatedFields.data.googlePlayTestLink,
-          description: validatedFields.data.description,
-          testersNeeded: validatedFields.data.testersNeeded,
-          creditsDeposited: totalReward,
-          creditsRemaining: totalReward,
-          creatorId: userId,
-          appIconUrl: validatedFields.data.appIconUrl,
-          testingPeriod: validatedFields.data.testingPeriod,
-        }
-      })
-
-      //3. Record tasks
-      await tx.campaignTask.createMany({
-        data: validatedFields.data.instructions.map((instruction, index) => ({
-          campaignId: campaign.id,
-          task: instruction,
-          order: index + 1,
-        })),
-      })  
-
-      // 3. Record credit transaction
-      const creditTransaction = await tx.creditTransaction.create({
-        data: {
-          amount: -totalReward,
-          description: `Created campaign: ${validatedFields.data.appName}`,
-          type: "CREDIT_DEBIT",
-          userId: userId,
-        }
-      })
-
-      // 4. Record activities
-      await tx.userActivity.createMany({
-        data: [
-          {
-            userId,
-            type: "CAMPAIGN_CREATED",
-            campaignId: campaign.id,
-          },
-          {
-            userId,
-            type: "CREDITS_DEPOSITED",
-            campaignId: campaign.id,
-            creditTransactionId: creditTransaction.id,
-            metadata: {
-              amount: totalReward,
-            },
-          },
-        ],
-      })
-    })
-  } catch (error) {
-    console.error("error creating campaign", error)
-
-    if (error instanceof Error && error.message === "INSUFFICIENT_CREDITS") {
-      return {
-        success: false,
-        message: "You don't have enough credits to create this campaign.",
-        errors: {},
-      }
-    }
-
-    return {
-      success: false,
-      message: "We couldn't create your campaign. Please try again",
-      errors: {},
-    }
-  }
-  redirect("/dashboard/campaigns?tab=created&status=all")
-}
-
-export const joinCampaign = async(_prevState: JoinCampaignResponse, formData: FormData): Promise<JoinCampaignResponse> => {
+export const joinCampaign = async(_prevState: JoinCampaignResponse, formData: FormData): Promise<ServerActionResponse> => {
   const session = await auth()
   const campaignId = formData.get("campaignId")
 
@@ -332,7 +195,7 @@ export const joinCampaign = async(_prevState: JoinCampaignResponse, formData: Fo
         data: [
           {
             userId,
-            type: "CAMPAIGN_JOINED",
+            type: "TESTER_JOINED",
             campaignId,
             actorId: participant.id,
             metadata: {
@@ -350,23 +213,6 @@ export const joinCampaign = async(_prevState: JoinCampaignResponse, formData: Fo
           },
         ],
       })
-
-      /* 
-        6. If this join fills the last available slot, 
-        mark the campaign as FULL.
-      */
-      const testersJoined = campaign._count.campaignParticipants + 1
-
-      if (testersJoined >= campaign.testersNeeded) {
-        await tx.campaign.update({
-          where: {
-            id: campaignId,
-          },
-          data: {
-            status: "FULL",
-          },
-        })
-      }
     },{
       /* 
         Prevent two people from simultaneously taking 
@@ -457,87 +303,4 @@ export const joinCampaign = async(_prevState: JoinCampaignResponse, formData: Fo
   }
 
   redirect("/dashboard/campaigns?tab=joined&status=all")
-}
-
-export const leaveCampaign = async (campaignId: string) => {
-  try {
-    const session = await auth()
-
-    if (!session?.user?.id) {
-      redirect(`/auth?callbackUrl=/dashboard/campaign/joined/${campaignId}`)
-    }
-
-    const userId = session.user.id
-
-    if (!campaignId?.trim()) {
-      return {
-        success: false,
-        error: "INVALID_CAMPAIGN_ID",
-        message: "Invalid campaign ID.",
-      }
-    }
-
-    const participant = await prisma.campaignParticipant.findUnique({
-      where: {
-        campaignId_userId: {
-          campaignId,
-          userId: session.user.id,
-        },
-      },
-    })
-
-    if (!participant) {
-      return {
-        success: false,
-        error: "NOT_PARTICIPANT",
-        message: "You are not a participant in this campaign.",
-      }
-    }
-
-    if (
-      participant.status !== ParticipantStatus.JOINED &&
-      participant.status !== ParticipantStatus.REJECTED
-    ) {
-      return {
-        success: false,
-        error: "CANNOT_LEAVE",
-        message: "You cannot leave the campaign in your current status.",
-      }
-    }
-
-    await prisma.$transaction(async (tx) => {
-      await tx.campaignParticipant.update({
-        where: {
-          id: participant.id,
-        },
-        data: {
-          status: ParticipantStatus.WITHDRAWN,
-        },
-      })
-
-      await tx.userActivity.create({
-        data: {
-          userId,
-          type: ActivityType.PARTICIPATION_WITHDRAWN,
-          campaignId,
-          actorId: participant.id,
-        }
-      })
-    })
-
-    revalidatePath(`/dashboard/campaigns/joined/${campaignId}`)
-
-    return {
-      success: true,
-      message: "You have left the campaign.",
-    }
-  } catch (error) {
-    console.error("leaveCampaign error:", error)
-
-    return {
-      success: false,
-      error: "LEAVE_CAMPAIGN_FAILED",
-      message: "Failed to leave the campaign. Please try again.",
-    }
-  }
 }

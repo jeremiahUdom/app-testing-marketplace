@@ -1,7 +1,7 @@
 "use server"
 
 import { auth } from "@/auth";
-import { PostFeedbackResponse } from "../types/campaign";
+import { PostFeedbackResponse } from "../types/return";
 import { redirect } from "next/navigation";
 import { campaignFeedbackSchema } from "../lib/validation/schemas";
 import { prisma } from "@/lib/prisma";
@@ -68,7 +68,6 @@ export const postFeedback = async (
       ParticipantStatus.JOINED,
       ParticipantStatus.SUBMITTED,
       ParticipantStatus.APPROVED,
-      ParticipantStatus.REJECTED,
     ]
 
     if (!allowedStatuses.includes(participant.status)) {

@@ -1,5 +1,5 @@
 import { AlertDestructive } from '@/components/ui/alert-destructive'
-import { getJoinedCampaignDetails } from '@/features/campaigns/actions/get'
+import { getJoinedCampaignDetails } from '@/features/campaigns/actions'
 import { auth } from '@/auth'
 import { redirect } from 'next/navigation'
 import CampaignHeader from '@/features/campaigns/components/campaign-details/campaign-header'
@@ -43,9 +43,7 @@ const page = async ({
   const canSubmitFeedback = participant.status !== "WITHDRAWN"
 
   const now = new Date()
-  const isEligibleForCompletion =
-    participant.status === 'REJECTED' ||
-    (participant.status === 'JOINED' && now >= participant.testDeadline)
+  const isEligibleForCompletion = (participant.status === 'JOINED' && now >= participant.testDeadline)
 
   const remainingDays = Math.max(
     0,

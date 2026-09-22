@@ -2,7 +2,7 @@
 
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
-import { leaveCampaign } from '@/features/campaigns/actions/post'
+import { leaveCampaign } from '@/features/campaigns/actions/leaveCampaign'
 import { AlertTriangle, Loader2 } from 'lucide-react'
 import { useState } from 'react'
 

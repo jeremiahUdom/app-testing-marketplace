@@ -3,11 +3,14 @@ import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { CreatedCampaign } from '@/features/campaigns/types/campaign'
 import CreatedCampaignTable from '@/features/campaigns/components/created-campaign-table'
+import { Campaign } from '@/generated/prisma/client'
 
 const MyCampaignsCard = ({
   myCampaigns
 }:{
-  myCampaigns: CreatedCampaign[]
+  myCampaigns: (Omit<Campaign, "description" | "creditsRemaining" | "createdAt" | "updatedAt" | "creatorId" | "googlePlayTestLink" | "testingPeriod"> & {
+    testersJoined: number,
+  })[]
 }) => {
   return (
     <Card className="flex flex-col gap-4">

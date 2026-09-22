@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import React, { useState } from 'react'
 import Image from 'next/image'
 import { Feedback } from '../../types/campaign'
-import { postFeedback } from '../../actions/feedback'
+import { postFeedback } from '../../actions/postFeedback'
 import { Loader2 } from 'lucide-react'
 import { Textarea } from '@/components/ui/textarea'
 

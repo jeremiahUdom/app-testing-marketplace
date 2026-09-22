@@ -31,7 +31,7 @@ const page = async ({
   
   const filter = isFilter(rawFilter)
     ? rawFilter
-    : "all"
+    : "active"
 
   return (
     <div className='w-full min-h-0 flex flex-1 flex-col gap-6 px-6 pb-6'>

@@ -3,7 +3,7 @@
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { ParticipantStatus } from '@/generated/prisma/enums'
-import { completeCampaignTesting } from '@/features/campaigns/actions/participant'
+import { markParticipationAsComplete } from '../../actions'
 import { getTestingStatusContent } from '@/features/campaigns/lib/helpers/getTestingStatusContent'
 import { Loader2, Send } from 'lucide-react'
 import { useState } from 'react'
@@ -42,7 +42,7 @@ const TestingStatus = ({
     setIsPending(true)
 
     try {
-      const result = await completeCampaignTesting(campaignId)
+      const result = await markParticipationAsComplete(campaignId)
 
       if (!result.success) {
         setError(result.message)

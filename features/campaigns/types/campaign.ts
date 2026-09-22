@@ -4,7 +4,7 @@ import { ServerActionResponse } from "@/types/types"
 import { ReactNode } from "react"
 
 
-export type Filter = "all" | "active" | "closed" | "cancelled"
+export type CampaignFilter = "active" | "history"
 
 export type CreateCampaignState = {
   success: boolean
@@ -31,9 +31,9 @@ export type CreatedCampaign = {
   appName: string
   appIconUrl: string | null
   status: CampaignStatus
-  needed: number
-  joined: number
-  reserved: number
+  testersNeeded: number
+  testersJoined: number
+  creditsDeposited: number
 }
 
 export type CampaignTask = {
@@ -64,7 +64,7 @@ export type CreditTransaction = {
   createdAt: Date
 }
 
-export type RecentActivity = {
+export type UserActivity = {
   id: string
   type: ActivityType
   createdAt: Date
@@ -104,13 +104,6 @@ export interface Feedback {
   createdAt: Date
 }
 
-export type GetCreatedCampaignResponse = {
-  success: boolean
-  message: string
-  error?: string
-  data: CreatedCampaign[]
-}
-
 export interface AvailableCampaign extends Omit<Campaign, "googlePlayTestLink" | "testInstructions" | "creditsRemaining" | "status" | "updatedAt" | "creatorId" | "testingPeriod"> {
   testersJoined: number
   createdAt: Date
@@ -147,6 +140,7 @@ export interface CreatedCampaignDetails extends Omit<Campaign, "updatedAt">  {
   testersJoined: number,
   tasks: Omit<CampaignTask, "createdAt" | "updatedAt">[],
   participants: {
+    id: string,
     userId: string,
     status: ParticipantStatus,
     joinedAt: Date, 
@@ -154,43 +148,6 @@ export interface CreatedCampaignDetails extends Omit<Campaign, "updatedAt">  {
     image: string | null,
     username: string | null,
     email: string,
+    completedAt: Date | null,
   }[]
 }
-
-export interface GetAvailableCampaignsResponse extends ServerActionResponse {
-  data: AvailableCampaign[]
-}
-
-export interface GetCampaignsDetailsResponse extends ServerActionResponse {
-  data: CampaignDetails | null
-}
-
-export interface GetJoinedCampaignResponse extends ServerActionResponse {
-  data: JoinedCampaign[]
-}
-
-export interface GetRecentActivitiesResponse extends ServerActionResponse {
-  data: RecentActivity[]
-}
-
-export interface GetCreditTransactionResponse extends ServerActionResponse {
-  data: CreditTransaction[]
-}
-
-export interface GetJoinedCampaignsDetailsResponse extends ServerActionResponse {
-  data: JoinedCampaignDetails | null
-}
-
-export interface PostFeedbackResponse extends ServerActionResponse {
-  feedback: Feedback | null
-}
-
-export interface GetCreatedCampaignsDetailsResponse extends ServerActionResponse {
-  data: CreatedCampaignDetails | null
-}
-
-export type CompleteCampaignTestingResponse = ServerActionResponse
-
-export type LeaveCampaignResponse = ServerActionResponse
-
-export type ReviewCampaignCompletionResponse = ServerActionResponse

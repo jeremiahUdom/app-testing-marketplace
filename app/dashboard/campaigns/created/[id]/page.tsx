@@ -1,11 +1,10 @@
 import { auth } from '@/auth'
 import { AlertDestructive } from '@/components/ui/alert-destructive'
-import { getCreatedCampaign } from '@/features/campaigns/actions/campaign'
+import { getCreatedCampaignDetails } from '@/features/campaigns/actions'
 import {
   Tabs,
   TabsContent,
   TabsList,
-  TabsTrigger,
 } from "@/components/ui/tabs"
 import CreatedCampaignHeader from '@/features/campaigns/components/campaign-details/created/created-campaign-header'
 import { ArrowLeft } from 'lucide-react'
@@ -16,6 +15,7 @@ import { createdCampaignTabs } from '@/features/campaigns/lib/constants/constant
 import { CreatedCampaignTab } from '@/features/campaigns/components/campaign-details/created/created-campaign-tab-item'
 import CampaignOverview from '@/features/campaigns/components/campaign-details/created/campaign-overview'
 import TestersTable from '@/features/campaigns/components/campaign-details/created/testers-table'
+import Submissions from '@/features/campaigns/components/campaign-details/created/submissions'
 
 const page = async ({
   params,
@@ -30,7 +30,7 @@ const page = async ({
     redirect(`/auth?callbackUrl=/dashboard/campaigns/created/${id}`)
   }
 
-  const res = await getCreatedCampaign(id, session.user.id)
+  const res = await getCreatedCampaignDetails(id, session.user.id)
   
   if (!res.success || !res.data) {
     return (
@@ -45,8 +45,14 @@ const page = async ({
 
   const data = res.data
 
+  const completedTesters = data.participants.filter(
+    (item): item is typeof item & { completedAt: Date } =>
+      item.status === "SUBMITTED" && item.completedAt !== null
+  )
+
   const tabCounts = {
     testers: data.testersJoined,
+    submissions: completedTesters.length,
   }
 
   return (
@@ -102,8 +108,11 @@ const page = async ({
             />
           </TabsContent>
 
-          <TabsContent value="submissions">
-            <p>sov</p>
+          <TabsContent value="submissions" className="flex-1 min-h-0 bg-card rounded-lg p-4 lg:p-6 mb-4">
+            <Submissions 
+              testers={completedTesters}
+              campaignId={id}
+            />
           </TabsContent>
 
           <TabsContent value="feedbacks">

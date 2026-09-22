@@ -1,17 +1,17 @@
 import { auth } from "@/auth"
-import { getCreatedCampaigns, getJoinedCampaigns, getUserActivities } from "@/features/campaigns/actions/get"
 import ErrorStack from "@/components/ui/error-stack"
 import JoinedCampaignsCard from "@/features/dashboard/components/joined-campaigns-card"
 import MyCampaignsCard from "@/features/dashboard/components/my-campaigns-card"
 import QuickActionsCard from "@/features/dashboard/components/quick-actions-card"
 import RecentActivityCard from "@/features/dashboard/components/recent-activity-card"
 import { redirect } from "next/navigation"
+import { getMyCreatedCampaigns, getJoinedCampaigns, getUserActivities } from "@/features/campaigns/actions"
 
 const page = async () => {
   const session = await auth()
 
   if (!session?.user?.id) {
-    redirect("/auth")
+    redirect(`/auth?callbackUrl=/dashboard`)
   }
 
   const userId = session.user.id
@@ -21,7 +21,7 @@ const page = async () => {
     joinedCampaigns,
     recentActivities,
   ] = await Promise.all([
-    getCreatedCampaigns("active", userId),
+    getMyCreatedCampaigns("active", userId),
     getJoinedCampaigns("active", userId),
     getUserActivities(userId),
   ])

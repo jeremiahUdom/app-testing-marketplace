@@ -1,27 +1,19 @@
 import { CampaignStatus, ParticipantStatus } from "@/generated/prisma/enums";
-import { CreatedCampaignTabItem, Filter } from "../../types/campaign";
+import { CreatedCampaignTabItem, CampaignFilter } from "../../types/campaign";
+import { CampaignParticipant } from "@/generated/prisma/client";
 
 export const REWARD_PER_TESTER = 5
 export const INITIAL_TESTERS_NEEDED = 12
 
-export const FILTER_STATUS_MAP: Record<Filter, CampaignStatus[]> = {
-  all: [
-    CampaignStatus.OPEN,
-    CampaignStatus.FULL,
-    CampaignStatus.CLOSED,
-    CampaignStatus.CANCELLED,
-  ],
-  active: [
-    CampaignStatus.OPEN,
-    CampaignStatus.FULL,
-  ],
-  closed: [
-    CampaignStatus.CLOSED,
-  ],
-  cancelled: [
-    CampaignStatus.CANCELLED,
-  ],
-};
+export const CREATED_CAMPAIGN_FILTER_MAP: Record<CampaignFilter, CampaignStatus> = {
+  active: CampaignStatus.OPEN,
+  history: CampaignStatus.CLOSED,
+}
+
+export const JOINED_CAMPAIGN_FILTER_MAP: Record<CampaignFilter, ParticipantStatus[]> = {
+  active: [ParticipantStatus.JOINED, ParticipantStatus.SUBMITTED],
+  history: [ParticipantStatus.APPROVED, ParticipantStatus.EXPIRED, ParticipantStatus.WITHDRAWN]
+}
 
 export const STATUS_CONFIG = {
   OPEN: {
@@ -71,7 +63,6 @@ export const participantStatusLabels: Record<ParticipantStatus, string> = {
   APPROVED: "Approved",
   EXPIRED: "Expired",
   WITHDRAWN: "Withdrawn",
-  REJECTED: "",
 } as const
 
 export const participantStatusStyles: Record<ParticipantStatus, string> = {
@@ -80,5 +71,4 @@ export const participantStatusStyles: Record<ParticipantStatus, string> = {
   APPROVED: "bg-success/10 text-success",
   EXPIRED: "bg-warning/10 text-warning",
   WITHDRAWN: "bg-muted text-muted-foreground",
-  REJECTED: "",
 } as const

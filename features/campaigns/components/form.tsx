@@ -4,7 +4,7 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/c
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { useActionState } from 'react'
-import { createCampaign } from '../actions/post'
+import { createCampaign } from '../actions'
 import { InfoIcon, Loader2 } from 'lucide-react'
 import {
   Alert,

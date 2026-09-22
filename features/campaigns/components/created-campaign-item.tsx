@@ -32,9 +32,9 @@ const CreatedCampaignItem = ({
           {STATUS_CONFIG[item.status].label}
         </Badge>
       </TableCell>
-      <TableCell className='hidden lg:table-cell'>{item.needed}</TableCell>
-      <TableCell className='hidden lg:table-cell'>{item.joined}</TableCell>
-      <TableCell className='hidden lg:table-cell'>{item.reserved} cr</TableCell>
+      <TableCell className='hidden lg:table-cell'>{item.testersNeeded}</TableCell>
+      <TableCell className='hidden lg:table-cell'>{item.testersJoined}</TableCell>
+      <TableCell className='hidden lg:table-cell'>{item.creditsDeposited} cr</TableCell>
       <TableCell className='text-right'>
         <Link href={`/dashboard/campaigns/created/${item.id}`} className="hover:text-primary transition-all">
           <ChevronRight className="size-6" />

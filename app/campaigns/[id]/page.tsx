@@ -1,4 +1,3 @@
-import { getCampaignDetails } from '@/features/campaigns/actions/get'
 import JoinCampaignButton from '@/features/campaigns/components/join-campaign-button'
 import AppDescription from '@/features/campaigns/components/campaign-details/app-description'
 import AppIcon from '@/features/campaigns/components/campaign-details/app-icon'
@@ -7,6 +6,7 @@ import { ArrowLeft, Clock } from 'lucide-react'
 import Link from 'next/link'
 import CampaignJoinCard from '@/features/campaigns/components/campaign-details/campaign-join-card'
 import { AlertDestructive } from '@/components/ui/alert-destructive'
+import { getCampaignDetails } from '@/features/campaigns/actions'
 
 const page = async ({
   params,

@@ -1,5 +1,5 @@
 import { AlertDestructive } from '@/components/ui/alert-destructive'
-import { getAvailableCampaigns } from '@/features/campaigns/actions/get'
+import { getAvailableCampaigns } from '@/features/campaigns/actions'
 import CampaignsGrid from '@/features/campaigns/components/campaigns-grid'
 import React from 'react'
 
