@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   allowedDevOrigins: [
-    'deadline-moves-immunology-worker.trycloudflare.com',
+    'bulk-oven-zope-entire.trycloudflare.com',
   ],
   images: {
     remotePatterns: [
