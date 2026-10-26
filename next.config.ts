@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   allowedDevOrigins: [
-    'bulk-oven-zope-entire.trycloudflare.com',
+    "https://nat-screenshots-circumstances-mic.trycloudflare.com"
   ],
   images: {
     remotePatterns: [
