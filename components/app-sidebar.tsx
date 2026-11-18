@@ -26,7 +26,7 @@ import {
 import { SIDEBAR_GROUPS } from "@/features/dashboard/constant/SideBarLinks";
 import Link from "next/link";
 import Image from "next/image";
-import { signOut } from "@/auth"
+import { logout } from "@/features/auth/actions/logout";
 
 export function AppSidebar({
   userName,
@@ -40,7 +40,7 @@ export function AppSidebar({
 }) {
   const handleSignout = async () => {
     "use server"
-    await signOut()
+    await logout()
   }
 
   return (
@@ -48,7 +48,7 @@ export function AppSidebar({
       <SidebarHeader>
         <div className="flex items-center gap-2">
           <AppLogo />
-          <span className="text-xl font-bold">Testas</span>
+          <span className="text-xl font-bold">TestMyApp</span>
         </div>     
       </SidebarHeader>
 
@@ -112,12 +112,15 @@ export function AppSidebar({
                 align="end"
               >
                 <DropdownMenuGroup>
-                  <DropdownMenuItem 
+                  <DropdownMenuItem
                     className="text-destructive"
-                    variant={"destructive"}
+                    variant="destructive"
                   >
-                    <form action={handleSignout}>
-                      <button type="submit" className="flex w-full items-center">
+                    <form action={logout} className="w-full">
+                      <button
+                        type="submit"
+                        className="flex w-full items-center"
+                      >
                         <LogOut className="mr-2 size-4" />
                         <span>Logout</span>
                       </button>
