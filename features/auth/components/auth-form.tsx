@@ -77,13 +77,10 @@ const AuthForm = ({
 
         <div className="mt-8 space-y-6">
           {isSignup && state.status === "success" ? (
-            <EmailConfirmationMessage message={state.message} />
+            <EmailConfirmationMessage />
           ) : (
             <>
-              <GoogleSignupButton
-                type="button"
-                className="h-11 w-full border border-input bg-background text-foreground shadow-sm hover:bg-muted"
-              />
+              <GoogleSignupButton />
 
               <div className="flex items-center gap-3" aria-hidden="true">
                 <div className="h-px flex-1 bg-border" />
@@ -184,6 +181,18 @@ const AuthForm = ({
             </>
           )}
         </div>
+
+        {!isSignup && (
+          <p className="mt-6 text-center text-xs leading-5 text-muted-foreground">
+            Recently created an account? Make sure you&apos;ve confirmed your email.{" "}
+            <Link
+              href="/resend-confirmation"
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
+              Resend confirmation email
+            </Link>
+          </p>
+        )}
 
         <p className="mt-8 text-center text-sm text-muted-foreground">
           {screenContent.prompt}{" "}

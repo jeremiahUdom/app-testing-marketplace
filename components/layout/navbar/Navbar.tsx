@@ -37,7 +37,7 @@ const Navbar = () => {
           </Link>
 
           <div>
-            <Link href={"/auth"}>
+            <Link href={"/signup"}>
               <Button>
                 Get Started
               </Button>

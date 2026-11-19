@@ -1,0 +1,10 @@
+export type AuthErrorCode =
+  | "missing_parameters"
+  | "unsupported_type"
+  | "link_expired"
+  | "link_invalid_or_used"
+  | "verification_rate_limited"
+  | "verification_unavailable"
+  | "verification_failed"
+  | "oauth_failed"
+  | "unexpected_error"

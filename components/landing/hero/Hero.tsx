@@ -56,10 +56,6 @@ const Hero = async () => {
                 Browse Campaigns
               </Button>
             </Link>
-
-            <form action={handleAuth}>
-              <GoogleSignupButton type={"submit"} />
-            </form>
           </div>
         </div>
       </div>
