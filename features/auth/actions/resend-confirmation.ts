@@ -14,9 +14,6 @@ export type ResendConfirmationState = {
   };
 };
 
-const successMessage =
-  "If an account needs email confirmation, a new confirmation link will be sent shortly.";
-
 export const resendConfirmation = async (
   _prevState: ResendConfirmationState,
   formData: FormData
@@ -35,32 +32,23 @@ export const resendConfirmation = async (
     };
   }
 
-  try {
-    const cookieStore = await cookies();
-    const supabase = createClient(cookieStore);
+  const cookieStore = await cookies();
+  const supabase = createClient(cookieStore);
 
-    const { error } = await supabase.auth.resend({
-      type: "signup",
-      email: parsed.data.email.trim().toLowerCase(),
-      options: {
-        emailRedirectTo: `${process.env.NEXT_PUBLIC_BASE_URL}/auth/confirm`,
-      },
-    });
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email: parsed.data.email.trim().toLowerCase(),
+  });
 
-    if (error) {
-      console.error("Resend confirmation failed", {
-        code: error.code,
-        status: error.status,
-      });
-    }
-  } catch (error) {
-    console.error("Unexpected resend confirmation error", {
-      errorName: error instanceof Error ? error.name : "UnknownError",
+  if (error) {
+    console.error("Resend confirmation failed", {
+      code: error.code,
+      status: error.status,
     });
   }
 
   return {
     status: "success",
-    message: successMessage,
+    message: "If an account needs email confirmation, a new confirmation link will be sent shortly."
   };
 };

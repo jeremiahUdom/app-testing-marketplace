@@ -55,6 +55,11 @@ export const login = async (
   });
 
   if (error) {
+    console.error("Login failed:", {
+      code: error.code,
+      status: error.status,
+    });
+    
     return {
       status: "error",
       message: "Invalid email or password. Please try again.",

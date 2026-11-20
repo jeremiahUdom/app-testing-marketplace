@@ -4,7 +4,6 @@
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { updatePasswordSchema } from "../schemas/update-password-schema";
-import { redirect } from "next/navigation";
 
 export type UpdatePasswordState = {
   status: "idle" | "success" | "error";
@@ -42,37 +41,29 @@ export const updatePassword = async (
     };
   }
 
-  try {
-    const cookieStore = await cookies();
-    const supabase = createClient(cookieStore);
+  const cookieStore = await cookies();
+  const supabase = createClient(cookieStore);
 
-    // Confirm that the user has a valid authenticated session.
-    const { data: { user }, error: userError } =
-      await supabase.auth.getUser();
+  const { error } = await supabase.auth.updateUser({
+    password: parsed.data.password,
+  });
 
-    if (userError || !user) {
-      return {
-        status: "error",
-        message: "Your password reset session is invalid or has expired. Please request a new reset link.",
-      };
-    }
+  if (error) {
+    console.log(error)
 
-    const { error } = await supabase.auth.updateUser({
-      password: parsed.data.password,
+    console.error("Update password error:", {
+      code: error.code,
+      status: error.status,
     });
 
-    if (error) {
-      return {
-        status: "error",
-        message: "We couldn't update your password. Please try again.",
-      };
-    }
-    
-    redirect("/login?password_updated=true");
-  } catch {
     return {
       status: "error",
-      message: "Something went wrong. Please try again.",
+      message: "We couldn't update your password. Please try again.",
     };
   }
+  
+  return {
+    status: "success",
+    message: "Your password has been updated successfully. You can now sign in with your new password.",
+  };
 };

@@ -49,6 +49,7 @@ export async function updateSession(request: NextRequest) {
     "/reset-password",
     "/resend-confirmation",
     "/auth",
+    "/",
   ];
 
   const isPublicRoute = publicRoutes.some(

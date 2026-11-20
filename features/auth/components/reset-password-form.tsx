@@ -2,8 +2,8 @@ import React, { useActionState } from 'react'
 import PasswordField from "@/features/auth/components/password-field"
 import { updatePassword, UpdatePasswordState } from '../actions/update-password'
 import AppLogo from '@/components/ui/AppLogo'
-import { Link } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import Link from 'next/link'
   
 const initialState: UpdatePasswordState = {
   status: "idle",

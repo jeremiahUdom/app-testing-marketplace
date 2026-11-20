@@ -7,10 +7,9 @@ type SearchParams = Promise<{ code?: string | string[] }>
 
 const Page = async ({ searchParams }: { searchParams: SearchParams }) => {
   const { code } = await searchParams
-  const error =
-    typeof code === "string" && isKnownErrorCode(code)
-      ? errorContent[code]
-      : genericError
+  const error = typeof code === "string" && isKnownErrorCode(code)
+    ? errorContent[code]
+    : genericError
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-background px-4 py-4 sm:p-6 lg:p-8">

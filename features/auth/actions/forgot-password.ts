@@ -17,6 +17,7 @@ export const forgotPassword = async (
   _prevState: ForgotPasswordState,
   formData: FormData
 ): Promise<ForgotPasswordState> => {
+  // Validate the form data against the schema
   const parsed = forgotPasswordSchema.safeParse({
     email: formData.get("email"),
   });
@@ -31,33 +32,27 @@ export const forgotPassword = async (
     };
   }
 
-  try {
-    const cookieStore = await cookies();
-    const supabase = createClient(cookieStore);
+  const cookieStore = await cookies();
+  const supabase = createClient(cookieStore);
 
-    const { error } = await supabase.auth.resetPasswordForEmail(
-      parsed.data.email,
-      {
-        redirectTo: `${process.env.NEXT_PUBLIC_BASE_URL}/auth/confirm?next=/reset-password`,
-      }
-    );
+  // Send the password reset email
+  const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email);
 
-    if (error) {
-      return {
-        status: "error",
-        message: "We couldn't process your request. Please try again.",
-      };
-    }
-
-    return {
-      status: "success",
-      message:
-        "If an account exists with this email address, you'll receive a password reset link shortly.",
-    };
-  } catch {
+  if (error) {
+    console.error("Password reset request failed:", {
+      code: error.code,
+      status: error.status,
+    });
+    
     return {
       status: "error",
-      message: "Something went wrong. Please try again.",
+      message: "We couldn't process your request. Please try again.",
     };
   }
+
+  return {
+    status: "success",
+    message:
+      "If an account exists with this email address, you'll receive a password reset link shortly.",
+  };
 };
