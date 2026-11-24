@@ -13,6 +13,7 @@ import { createCampaign } from "@/features/campaigns/actions/create-campaign"
 import { useRouter } from "next/navigation"
 import AppIconPicker from "@/features/campaigns/components/app-icon-picker"
 import TestingInstructionsField from "@/features/campaigns/components/testing-instructions-field"
+import CampaignCreationFeedback from "@/features/campaigns/components/campaign-creation-feedback"
 
 const defaultValues: CreateCampaignInput = {
   appName: "",
@@ -136,6 +137,12 @@ const CreateCampaignPage = () => {
 
   return (
     <main className="w-full max-w-3xl mx-auto px-4 py-10 sm:px-6 sm:py-16">
+      {feedback && (
+        <CampaignCreationFeedback
+          feedbackType={feedback.type}
+          feedbackMessage={feedback.message}
+        />
+      )}
       <div className="mb-8">
         <p className="mb-3 text-xs font-medium uppercase tracking-wider text-primary">New campaign</p>
         <h1 className="text-2xl font-bold text-foreground">Create a campaign</h1>
@@ -252,30 +259,11 @@ const CreateCampaignPage = () => {
           </div>
 
           {feedback && (
-            <div
-              role={feedback.type === "error" ? "alert" : "status"}
-              className={`rounded-lg px-3 py-2 text-sm ${
-                feedback.type === "success"
-                  ? "bg-green-50 text-success"
-                  : feedback.type === "warning"
-                    ? "bg-yellow-50 text-yellow-800"
-                    : "bg-destructive/10 text-destructive"
-              }`}
-            >
-              {feedback.message}
-            </div>
+            <CampaignCreationFeedback
+              feedbackType={feedback.type}
+              feedbackMessage={feedback.message}
+            />
           )}
-
-        <Alert>
-          <InfoIcon />
-          <AlertTitle>Heads up!</AlertTitle>
-          <AlertDescription>
-            You can add components and dependencies to your app using the cli.
-          </AlertDescription>
-          <AlertAction>
-            <Button variant="outline">Enable</Button>
-          </AlertAction>
-        </Alert>
 
           <div className="flex justify-end border-t border-border pt-5">
             <Button 
