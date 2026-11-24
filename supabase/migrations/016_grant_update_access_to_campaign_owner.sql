@@ -1,0 +1,1 @@
+grant update on public.campaigns to authenticated;

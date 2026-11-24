@@ -1,0 +1,1 @@
+alter table campaigns enable row level security;

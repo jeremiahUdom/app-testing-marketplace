@@ -7,20 +7,6 @@ create table public.profiles (
     created_at timestamptz not null default now()
 );
 
--- 2. Campaigns
-create table public.campaigns (
-    id uuid primary key default gen_random_uuid (),
-    creator_id uuid not null references public.profiles (id) on delete cascade,
-    app_name text not null,
-    description text not null,
-    instructions text not null,
-    testing_link text,
-    contact_email text,
-    status text not null default 'open' check (status in ('open', 'closed')),
-    created_at timestamptz not null default now(),
-    updated_at timestamptz not null default now()
-);
-
 -- 3. Campaign participants
 create table public.campaign_participants (
     campaign_id uuid not null references public.campaigns (id) on delete cascade,

@@ -1,73 +1,36 @@
-"use client"
-import React, { useState } from 'react'
-import { FormField } from './form-field'
+import { Button } from '@/components/ui/button'
+import { ImageIcon, Upload, X } from 'lucide-react'
 import Image from 'next/image'
-import { ImageIcon } from 'lucide-react'
-import { UploadButton } from './uploadthing'
-import { ClientUploadedFileData } from 'uploadthing/types'
-import { FieldError } from '@/components/ui/field'
-import { Input } from '@/components/ui/input'
+import React from 'react'
 
-type AppIconPickerProps = {
-  error?: string
-}
-
-const AppIconPicker = ({error}: AppIconPickerProps) => {
-  const [appIconUrl, setAppIconUrl] = useState<string | null>(null)
-  const [uploadError, setUploadError] = useState<string | null>(null)
-
-  const handleClientUploadComplete = (
-    res: ClientUploadedFileData<{
-    uploadedBy: string | undefined;
-    appIconUrl: string;
-  }>[]) => {
-    // TODO: rename the app icons being uploaded
-    setAppIconUrl(res[0].ufsUrl)
-  }
-
-  const handleUploadError = (error: Error) => {
-    // TODO: handle the error properly
-    console.error(error)
-    setUploadError(error.message)
-  }
-
+const AppIconPicker = ({
+  iconPreview,
+  fileInputRef,
+  selectIcon,
+  removeIcon,
+}: {
+  iconPreview: string | null
+  fileInputRef: React.RefObject<HTMLInputElement | null>
+  selectIcon: (event: React.ChangeEvent<HTMLInputElement>) => void
+  removeIcon: () => void
+}) => {
   return (
-    <FormField label='App icon' htmlFor='appIconUrl' description='Square image, at least 512x512px. No icon yet? Testers will still see your app name.' error={error}>
-      <div className='flex gap-4'>
-        {appIconUrl ? (
-          <Image 
-            src={appIconUrl}
-            alt="App icon preview" 
-            width={80} 
-            height={80} 
-            className='rounded-lg' 
-          />
-        ) : (
-          <span className='flex w-14 h-14 border border-dashed border-border rounded-lg items-center justify-center bg-secondary text-muted-foreground'>
-            <ImageIcon />
-          </span>
-        )}
-
-        <UploadButton
-          endpoint="appIconUploader"
-          onClientUploadComplete={handleClientUploadComplete}
-          onUploadError={handleUploadError}
-          className='ut-button:text-sm'
-        />
-
-        <Input
-          type="text"
-          id="appIconUrl"
-          name='appIconUrl'
-          accept="image/*"
-          className="hidden"
-          value={appIconUrl ?? ""}
-        />
-      </div> 
-      {
-        uploadError && <FieldError className="text-xs text-destructive">{uploadError}</FieldError>
-      }
-    </FormField>
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+      <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-dashed border-border bg-muted/40">
+        {iconPreview ? <Image src={iconPreview} alt="Selected app icon preview" width={80} height={80} unoptimized className="size-full object-cover" /> : <ImageIcon className="size-6 text-muted-foreground" aria-hidden="true" />}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <input ref={fileInputRef} id="appIcon" type="file" accept="image/*" onChange={selectIcon} className="sr-only" />
+        <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
+          <Upload data-icon="inline-start" aria-hidden="true" />
+          {iconPreview ? "Replace image" : "Select image"}
+        </Button>
+        {iconPreview && <Button type="button" variant="ghost" onClick={removeIcon}>
+          <X data-icon="inline-start" aria-hidden="true" />
+          Remove
+        </Button>}
+      </div>
+    </div>
   )
 }
 
