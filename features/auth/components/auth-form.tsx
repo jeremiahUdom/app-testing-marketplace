@@ -36,11 +36,15 @@ const content = {
   },
 } as const
 
+type AuthFormProps = {
+  mode: "login" | "signup"
+  next?: string
+}
+
 const AuthForm = ({
   mode,
-}: {
-  mode: "login" | "signup"
-}) => {
+  next,
+}: AuthFormProps) => {
   const screenContent = content[mode]
   const isSignup = mode === "signup"
 
@@ -91,6 +95,13 @@ const AuthForm = ({
               </div>
 
               <form action={formAction} className="space-y-5">
+                {!isSignup && next && (
+                  <input
+                    type="hidden"
+                    name="next"
+                    value={next}
+                  />
+                )}
                 <div className="space-y-2">
                   <Label htmlFor="email">Email address</Label>
                   <Input

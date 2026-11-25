@@ -49,6 +49,7 @@ export async function updateSession(request: NextRequest) {
     "/reset-password",
     "/resend-confirmation",
     "/auth",
+    "/campaigns",
     "/",
   ];
 
@@ -58,13 +59,16 @@ export async function updateSession(request: NextRequest) {
       request.nextUrl.pathname.startsWith(`${route}/`)
   );
 
-  if (
-    !user && 
-    !isPublicRoute
-  ) {
-    // no user, potentially respond by redirecting the user to the login page
+  if (!user && !isPublicRoute) {
     const url = request.nextUrl.clone()
-    url.pathname = '/login'
+    url.pathname = "/login"
+    url.search = ""
+
+    url.searchParams.set(
+      "next",
+      `${request.nextUrl.pathname}${request.nextUrl.search}`
+    )
+
     return NextResponse.redirect(url)
   }
 

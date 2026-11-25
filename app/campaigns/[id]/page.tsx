@@ -3,33 +3,49 @@ import Link from "next/link"
 import {
   AppWindow,
   ArrowLeft,
-  ArrowUpRight,
   Check,
   ClipboardCheck,
-  ExternalLink,
   Play,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { notFound } from "next/navigation"
+import { getCampaignById } from "@/features/campaigns/actions/get-campaign-by-id"
+import JoinCampaignForm from "@/features/campaigns/components/join-campaign-form"
 
-const campaign = {
-  appName: "FocusLoop",
-  appIconUrl: "https://api.dicebear.com/9.x/shapes/svg?seed=focusloop",
-  description:
-    "FocusLoop is a calm, distraction-free focus timer designed to make deep work feel more achievable. Build a rhythm that suits your day with flexible sessions, gentle prompts, and a simple space to reflect on what helped you concentrate.",
-  testingLink: "https://play.google.com/store/apps/details?id=com.example.focusloop",
-  instructions: [
-    "Install the app from the Google Play testing link and complete the welcome flow.",
-    "Create a focus session and let the timer run for at least five minutes.",
-    "Pause, resume, and finish the session to confirm each control responds as expected.",
-    "Review the session summary and explore the daily reflection prompt.",
-  ],
+type CampaignDetailsPageProps = {
+  params: Promise<{ id: string }>
 }
 
-export default function CampaignDetailsPage() {
+const CampaignDetailsPage = async ({
+  params,
+}: CampaignDetailsPageProps) => {
+  const { id } = await params
+
+  const result = await getCampaignById(id)
+
+  if (!result.success) {
+    if (
+      result.message === "Invalid campaign ID." ||
+      result.message === "Campaign not found."
+    ) {
+      notFound()
+    }
+
+    return (
+      <main className="flex flex-1 items-center justify-center px-5 py-16">
+        <p className="text-sm text-destructive">
+          Unable to load this campaign. Please try again later.
+        </p>
+      </main>
+    )
+  }
+
+  const campaign = result.campaign
+
   return (
-    <main className="w-full max-w-6xl flex-1 py-8 sm:py-12 lg:py-16">
+    <main className="w-full max-w-7xl mx-auto my-0 flex-1 py-8 sm:py-12 lg:py-16">
       <Link
         href="/campaigns"
         className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -52,6 +68,7 @@ export default function CampaignDetailsPage() {
                     height={80}
                     className="size-full object-cover"
                     priority
+                    unoptimized
                   />
                 ) : (
                   <AppWindow className="size-8" aria-hidden="true" />
@@ -59,7 +76,7 @@ export default function CampaignDetailsPage() {
               </div>
               <div className="max-w-2xl">
                 <p className="mb-2 text-xs font-medium tracking-[0.18em] text-primary uppercase">
-                  Testing opportunity
+                  App
                 </p>
                 <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
                   {campaign.appName}
@@ -77,35 +94,31 @@ export default function CampaignDetailsPage() {
         </section>
 
         <aside className="lg:sticky lg:top-6">
-          <Card className="border-primary/20 bg-primary/[0.03] py-0 shadow-sm">
+          <Card className="border-primary/20 bg-primary/3 py-0 shadow-sm">
             <CardContent className="p-5 sm:p-6">
               <div className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                 <Play className="size-4 fill-current" aria-hidden="true" />
               </div>
               <h2 className="mt-5 text-lg font-semibold text-foreground">Ready to test?</h2>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Open the testing link, follow the steps, then join when you&apos;re ready.
+                Join this campaign to access the Google Play testing link and begin testing the app.
               </p>
               <div className="mt-6 grid gap-2">
-                <Button
-                  size="lg"
-                  className="w-full"
-                  render={
-                    <a
-                      href={campaign.testingLink}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    />
-                  }
-                  nativeButton={false}
-                >
-                  Open testing link
-                  <ExternalLink data-icon="inline-end" aria-hidden="true" />
-                </Button>
-                <Button type="button" variant="outline" size="lg" className="w-full">
-                  Join campaign
-                  <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
-                </Button>
+                {campaign.isOwner ? (
+                  <Link href={`/dashboard/created-campaigns/${campaign.id}`}>
+                    <Button size="lg" className="w-full">
+                      Manage campaign
+                    </Button>
+                  </Link>
+                ) : campaign.hasJoined ? (
+                  <Link href={`/dashboard/joined-campaigns/${campaign.id}`}>
+                    <Button size="lg" className="w-full">
+                      View campaign
+                    </Button>
+                  </Link>
+                ) : (
+                  <JoinCampaignForm campaignId={campaign.id} />
+                )}
               </div>
             </CardContent>
           </Card>
@@ -119,7 +132,7 @@ export default function CampaignDetailsPage() {
               <ClipboardCheck className="size-4" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-xs font-medium tracking-[0.18em] text-primary uppercase">Your test plan</p>
+              <p className="text-xs font-medium tracking-[0.18em] text-primary uppercase">Getting started</p>
               <h2 className="mt-1 text-xl font-semibold text-foreground">Testing instructions</h2>
             </div>
           </div>
@@ -151,3 +164,5 @@ export default function CampaignDetailsPage() {
     </main>
   )
 }
+
+export default CampaignDetailsPage

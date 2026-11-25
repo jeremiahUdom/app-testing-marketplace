@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { loginSchema } from "../schemas/login-schema";
+import { redirectSchema } from "../schemas/redirect-schema";
 
 export type LoginState = {
   status: "idle" | "success" | "error";
@@ -66,5 +67,13 @@ export const login = async (
     };
   }
 
-  redirect("/dashboard");
+  const parsedRedirect = redirectSchema.safeParse(
+    formData.get("next")
+  );
+
+  redirect(
+    parsedRedirect.success
+      ? parsedRedirect.data
+      : "/dashboard"
+  );
 };
