@@ -43,12 +43,24 @@ export const getPublicCampaigns = async (page = 1) => {
     }
   }
 
-  const campaigns = data.map((campaign) => ({
-    id: campaign.id,
-    appName: campaign.app_name,
-    appIconUrl: campaign.app_icon_url,
-    description: campaign.description,
-  }))
+  const campaigns = data.flatMap((campaign) => {
+    if (
+      campaign.id === null ||
+      campaign.app_name === null ||
+      campaign.description === null
+    ) {
+      return []
+    }
+
+    return [
+      {
+        id: campaign.id,
+        appName: campaign.app_name,
+        appIconUrl: campaign.app_icon_url,
+        description: campaign.description,
+      },
+    ]
+  })
 
   return {
     success: true,

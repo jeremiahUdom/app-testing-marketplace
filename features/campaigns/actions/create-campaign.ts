@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { createCampaignSchema } from "../schema/campaign-schema";
 import z from "zod"
+import { redirect } from "next/navigation";
 
 export const createCampaign = async (formData: FormData) => {
   const cookieStore = await cookies();
@@ -15,10 +16,7 @@ export const createCampaign = async (formData: FormData) => {
   } = await supabase.auth.getUser();
 
   if (error || !user) {
-    return {
-      success: false,
-      message: "You must be logged in to create a campaign.",
-    };
+    redirect("/login?next=/create-campaign")
   }
 
   const parsedData = createCampaignSchema.safeParse({
