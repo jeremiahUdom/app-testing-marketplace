@@ -1,30 +1,37 @@
-import { AlertDestructive } from '@/components/ui/alert-destructive'
-import { getAvailableCampaigns } from '@/features/campaigns/actions'
-import CampaignsGrid from '@/features/campaigns/components/campaigns-grid'
-import React from 'react'
+
+import { getPublicCampaigns } from "@/features/campaigns/actions/get-public-campaigns"
+import BrowseCampaignList from "@/features/campaigns/components/browse-campaign-list"
 
 const page = async () => {
-  const campaigns = await getAvailableCampaigns()
+  const result = await getPublicCampaigns(1)
 
   return (
-    <div className='flex flex-1 flex-col gap-8 w-full max-w-6xl mx-auto py-16 relative'>
-      {
-        !campaigns.success &&
-        <div className='absolute top-16 right-4 z-50 w-87.5'>
-          <AlertDestructive
-            title="Failed to load campaigns"
-            description={campaigns.message}
-          />
-        </div>
-      }
-      
-      <div>
-        <p className='text-xs text-primary uppercase mb-4'>- OPEN CAMPAIGNS</p>
-        <h1 className='text-foreground font-bold text-2xl'>Browse. Join. Earn credits.</h1>
-        <p className='text-muted-foreground text-sm'>Browse open closed-testing campaigns and earn credits</p>
-      </div>
-      <CampaignsGrid campaigns={campaigns.data} />
-    </div>
+    <main className="flex w-full flex-1 flex-col gap-8 py-10 max-w-7xl mx-auto my-0 sm:py-16">
+      <header className="max-w-2xl flex flex-col gap-2">
+        <p className="text-xs font-medium tracking-wider text-primary uppercase">
+          Find your next test
+        </p>
+        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+          Browse Campaigns
+        </h1>
+        <p className="text-sm leading-6 text-muted-foreground">
+          Discover apps looking for thoughtful testers and help developers improve their Google Play releases.
+        </p>
+      </header>
+
+      {!result.success ? (
+        <section>
+          <p className="text-sm text-destructive">
+            Unable to load campaigns. Please try again later.
+          </p>
+        </section>
+      ) : (
+        <BrowseCampaignList
+          initialCampaigns={result.campaigns}
+          totalPages={result.totalPages}
+        />
+      )}
+    </main>
   )
 }
 

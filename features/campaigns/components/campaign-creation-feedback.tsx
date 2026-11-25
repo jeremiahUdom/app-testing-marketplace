@@ -6,14 +6,15 @@ import {
 import { CheckCircle2, AlertTriangle, XCircle } from "lucide-react"
 
 type CampaignCreationFeedbackProps = {
-  feedbackType: "error" | "success" | "warning"
-  feedbackMessage: string
+  type: "error" | "success" | "warning"
+  message: string
 }
 
 const CampaignCreationFeedback = ({
-  feedbackType,
-  feedbackMessage,
+  type,
+  message,
 }: CampaignCreationFeedbackProps) => {
+
   const config = {
     success: {
       title: "Success",
@@ -32,18 +33,18 @@ const CampaignCreationFeedback = ({
     },
   }
 
-  const { title, icon: Icon, className } = config[feedbackType]
+  const { title, icon: Icon, className } = config[type]
 
   return (
     <div className="fixed right-4 top-16 z-50 w-[calc(100%-2rem)] max-w-sm">
       <Alert
-        variant={feedbackType === "error" ? "destructive" : "default"}
+        variant={type === "error" ? "destructive" : "default"}
         className={className}
-        role={feedbackType === "error" ? "alert" : "status"}
+        role={type === "error" ? "alert" : "status"}
       >
         <Icon />
         <AlertTitle>{title}</AlertTitle>
-        <AlertDescription>{feedbackMessage}</AlertDescription>
+        <AlertDescription>{message}</AlertDescription>
       </Alert>
     </div>
   )

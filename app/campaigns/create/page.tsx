@@ -139,8 +139,8 @@ const CreateCampaignPage = () => {
     <main className="w-full max-w-3xl mx-auto px-4 py-10 sm:px-6 sm:py-16">
       {feedback && (
         <CampaignCreationFeedback
-          feedbackType={feedback.type}
-          feedbackMessage={feedback.message}
+          type={feedback.type}
+          message={feedback.message}
         />
       )}
       <div className="mb-8">
@@ -257,13 +257,6 @@ const CreateCampaignPage = () => {
               {errors.contactEmail && <FieldError id="contact-email-error">{errors.contactEmail.message}</FieldError>}
             </Field>
           </div>
-
-          {feedback && (
-            <CampaignCreationFeedback
-              feedbackType={feedback.type}
-              feedbackMessage={feedback.message}
-            />
-          )}
 
           <div className="flex justify-end border-t border-border pt-5">
             <Button 

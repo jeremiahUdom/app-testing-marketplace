@@ -17,8 +17,14 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "deihkw0wxs.ufs.sh",
+        hostname: "wdobgnwpxukddvoritwb.supabase.co",
+        pathname: "/storage/v1/object/public/campaign-icons/**"
       },
+      {
+        protocol: "https",
+        hostname: "placehold.co",
+      },
+
     ]
   },
 };

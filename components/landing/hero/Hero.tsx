@@ -1,16 +1,9 @@
 import { Play } from 'lucide-react'
 import HeroEyebrowBadge from './HeroEyebrowBadge'
-import {Button} from '../../ui/button'
-import GoogleSignupButton from '../../ui/GoogleSignupButton'
-import { signIn } from '@/auth'
+import { Button } from '../../ui/button'
 import Link from 'next/link'
 
 const Hero = async () => {
-  const handleAuth = async () => {
-    "use server"
-    await signIn("google", {redirectTo: "/auth"})
-  }
-
   return (
     <section
       className="relative min-h-screen flex flex-col items-center overflow-hidden pt-32 px-6 text-center"
