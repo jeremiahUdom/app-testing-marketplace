@@ -1,8 +1,8 @@
 import Hero from "@/components/landing/hero/Hero";
 import HowItWorks from "@/components/landing/howitworks/HowItWorks";
-import Footer from "@/components/layout/footer/Footer";
+import Footer from "@/components/layout/Footer";
 import WhyTestas from "@/components/landing/whytestas/WhyTestas";
-import Navbar from "@/components/layout/navbar/Navbar";
+import Navbar from "@/components/layout/Navbar";
 
 export default function Home() {
   return (

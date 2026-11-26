@@ -8,6 +8,14 @@ import { oauthCallbackSchema } from "@/features/auth/schemas/oauth-callback-sche
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
+  const next = searchParams.get("next");
+  const safeNext =
+    next &&
+    next.startsWith("/") &&
+    !next.startsWith("//") &&
+    !next.includes("\\")
+      ? next
+      : "/dashboard";
 
   const parsed = oauthCallbackSchema.safeParse({
     code,
@@ -34,5 +42,5 @@ export async function GET(request: Request) {
     );
   }
 
-  return NextResponse.redirect(new URL("/dashboard", origin));
+  return NextResponse.redirect(new URL(safeNext, origin));
 }
