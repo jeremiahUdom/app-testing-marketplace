@@ -45,7 +45,7 @@ const CampaignDetailsPage = async ({
   const campaign = result.campaign
 
   return (
-    <main className="w-full max-w-7xl mx-auto my-0 flex-1 py-8 sm:py-12 lg:py-16">
+    <main className="w-full max-w-6xl mx-auto my-0 flex-1 py-8 sm:py-12 lg:py-16">
       <Link
         href="/campaigns"
         className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"

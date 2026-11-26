@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 const CampaignDetailsLoading = () => {
   return (
-    <main className="mx-auto my-0 flex w-full max-w-7xl flex-1 flex-col py-8 sm:py-12 lg:py-16">
+    <main className="mx-auto my-0 flex w-full max-w-6xl flex-1 flex-col py-8 sm:py-12 lg:py-16">
       {/* Back link */}
       <Skeleton className="h-5 w-36" />
 

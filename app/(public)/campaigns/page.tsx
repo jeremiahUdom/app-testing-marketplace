@@ -6,7 +6,7 @@ const page = async () => {
   const result = await getPublicCampaigns(1)
 
   return (
-    <main className="flex w-full flex-1 flex-col gap-8 py-10 max-w-7xl mx-auto my-0 sm:py-16">
+    <main className="flex w-full flex-1 flex-col gap-8 py-10 max-w-6xl mx-auto my-0 sm:py-16">
       <header className="max-w-2xl flex flex-col gap-2">
         <p className="text-xs font-medium tracking-wider text-primary uppercase">
           Find your next test

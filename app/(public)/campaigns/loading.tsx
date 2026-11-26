@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 const CampaignsLoading = () => {
   return (
-    <main className="mx-auto my-0 flex w-full max-w-7xl flex-1 flex-col gap-8 py-10 sm:py-16">
+    <main className="mx-auto my-0 flex w-full max-w-6xl flex-1 flex-col gap-8 py-10 sm:py-16">
       {/* Page heading */}
       <header className="flex max-w-2xl flex-col gap-3">
         <Skeleton className="h-3 w-32" />
