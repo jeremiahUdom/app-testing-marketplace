@@ -1,9 +1,12 @@
+
 "use client"
 
 import { useActionState, useEffect } from "react"
+import { useRouter } from "next/navigation"
+import { Info } from "lucide-react"
+
 import { Button } from "@/components/ui/button"
 import { joinCampaign } from "@/features/campaigns/actions/join-campaign"
-import { useRouter } from "next/navigation"
 import type { JoinCampaignState } from "../types/join-campaign-state"
 
 type JoinCampaignFormProps = {
@@ -15,9 +18,7 @@ const initialState: JoinCampaignState = {
   message: "",
 }
 
-const JoinCampaignForm = ({
-  campaignId,
-}: JoinCampaignFormProps) => {
+const JoinCampaignForm = ({ campaignId }: JoinCampaignFormProps) => {
   const router = useRouter()
   const action = joinCampaign.bind(null, campaignId)
 
@@ -42,6 +43,14 @@ const JoinCampaignForm = ({
       >
         {isPending ? "Joining..." : "Join Campaign"}
       </Button>
+
+      <div className="mt-3 flex items-start gap-2 text-xs leading-5 text-muted-foreground">
+        <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        <p>
+          By joining, you agree that the campaign owner can see your email
+          address and use it to add you to their Google Play testing programme.
+        </p>
+      </div>
 
       {state.message && (
         <p className="mt-2 text-sm">

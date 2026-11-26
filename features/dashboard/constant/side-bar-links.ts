@@ -1,15 +1,14 @@
+
 import {
   LayoutDashboard,
   Search,
-  Plus,
   FolderKanban,
-  Coins,
 } from "lucide-react";
 
 export const SIDEBAR_GROUPS = [
   {
-    id: "overview",
-    label: "Overview",
+    id: "main",
+    label: "Workspace",
     items: [
       {
         id: "dashboard",
@@ -17,12 +16,6 @@ export const SIDEBAR_GROUPS = [
         href: "/dashboard",
         icon: LayoutDashboard,
       },
-    ],
-  },
-  {
-    id: "campaigns",
-    label: "Campaigns",
-    items: [
       {
         id: "browse-campaigns",
         title: "Browse Campaigns",
@@ -30,28 +23,10 @@ export const SIDEBAR_GROUPS = [
         icon: Search,
       },
       {
-        id: "create-campaign",
-        title: "Create Campaign",
-        href: "/campaigns/create",
-        icon: Plus,
-      },
-      {
         id: "my-campaigns",
         title: "My Campaigns",
         href: "/dashboard/campaigns?tab=created&filter=all",
         icon: FolderKanban,
-      },
-    ],
-  },
-  {
-    id: "account",
-    label: "Account",
-    items: [
-      {
-        id: "credits",
-        title: "Credits",
-        href: "/dashboard/credits",
-        icon: Coins,
       },
     ],
   },

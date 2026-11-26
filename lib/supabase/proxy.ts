@@ -43,6 +43,7 @@ export async function updateSession(request: NextRequest) {
   const user = data?.claims
 
   const publicRoutes = [
+    "/",
     "/login",
     "/signup",
     "/forgot-password",
@@ -50,24 +51,24 @@ export async function updateSession(request: NextRequest) {
     "/resend-confirmation",
     "/auth",
     "/campaigns",
-    "/",
   ];
 
-  const isPublicRoute = publicRoutes.some(
-    (route) =>
-      request.nextUrl.pathname === route ||
-      request.nextUrl.pathname.startsWith(`${route}/`)
-  );
+  const pathname = request.nextUrl.pathname;
+
+  const isPublicRoute =
+    pathname === "/" ||
+    publicRoutes.some(
+      (route) =>
+        route !== "/" &&
+        (pathname === route || pathname.startsWith(`${route}/`))
+    );
 
   if (!user && !isPublicRoute) {
     const url = request.nextUrl.clone()
     url.pathname = "/login"
     url.search = ""
 
-    url.searchParams.set(
-      "next",
-      `${request.nextUrl.pathname}${request.nextUrl.search}`
-    )
+    url.searchParams.set("next", `${pathname}${request.nextUrl.search}`)
 
     return NextResponse.redirect(url)
   }

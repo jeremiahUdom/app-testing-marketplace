@@ -1,107 +1,76 @@
-// import { auth } from "@/auth"
-// import ErrorStack from "@/components/ui/error-stack"
-// import JoinedCampaignsCard from "@/features/dashboard/components/joined-campaigns-card"
-// import MyCampaignsCard from "@/features/dashboard/components/my-campaigns-card"
-// import QuickActionsCard from "@/features/dashboard/components/quick-actions-card"
-// import RecentActivityCard from "@/features/dashboard/components/recent-activity-card"
-// import { redirect } from "next/navigation"
-// import { getMyCreatedCampaigns, getJoinedCampaigns, getUserActivities } from "@/features/campaigns/actions"
 
-// const page = async () => {
-//   const session = await auth()
+import React from "react";
 
-//   if (!session?.user?.id) {
-//     redirect(`/auth?callbackUrl=/dashboard`)
-//   }
-
-//   const userId = session.user.id
-
-//   const [
-//     myCampaigns,
-//     joinedCampaigns,
-//     recentActivities,
-//   ] = await Promise.all([
-//     getMyCreatedCampaigns("active", userId),
-//     getJoinedCampaigns("active", userId),
-//     getUserActivities(userId),
-//   ])
-
-//   return (
-//     <div className="w-full flex flex-1 flex-col gap-6 lg:grid lg:grid-cols-[2fr_1fr] px-6 pb-6 relative">
-//       <ErrorStack
-//         errors={[
-//           ...(!myCampaigns.success
-//             ? [{
-//                 id: "my-campaigns",
-//                 title: "Failed to load your campaigns",
-//                 message: myCampaigns.message,
-//               }]
-//             : []),
-
-//           ...(!joinedCampaigns.success
-//             ? [{
-//                 id: "joined-campaigns",
-//                 title: "Failed to load joined campaigns",
-//                 message: joinedCampaigns.message,
-//               }]
-//             : []),
-
-//           ...(!recentActivities.success
-//             ? [{
-//                 id: "recent-activities",
-//                 title: "Failed to load recent activity",
-//                 message: recentActivities.message,
-//               }]
-//             : []),
-//         ]}
-//       />
-
-//       <div className="flex flex-col order-2 flex-1 lg:order-1 space-y-6 min-w-0">
-//         <MyCampaignsCard 
-//           myCampaigns={myCampaigns.data}
-//         />
-//         <JoinedCampaignsCard 
-//           joinedCampaigns={joinedCampaigns.data}
-//         />
-//       </div>
-
-//       <div className="flex flex-col order-1 flex-1 lg:order-2 space-y-6 min-w-0">
-//         <QuickActionsCard />
-//         <RecentActivityCard 
-//           recentActivities={recentActivities.data}
-//         />
-//       </div>
-//     </div>
-//   )
-// }
-
-// export default page
-
-import React from 'react'
-import { cookies } from 'next/headers'
-import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  FolderKanban,
+  Users,
+} from "lucide-react";
+import CreatedCampaignsTable from "@/features/dashboard/components/created-campaigns-table";
+import JoinedCampaignsTable from "@/features/dashboard/components/joined-campaigns-table";
 
 const page = async () => {
-  const cookieStore = await cookies();
-  const supabase = createClient(cookieStore);
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect("/login");
-  }
-
   return (
-    <main className="p-8">
-      <h1 className="text-2xl font-semibold">Dashboard</h1>
-      <p className="mt-2 text-muted-foreground">
-        Welcome, {user.email}
-      </p>
+    <main className="space-y-8 p-6 md:p-8">
+      {/* Welcome */}
+      <section>
+        <h1 className="text-2xl font-semibold tracking-tight">
+          Welcome back!
+        </h1>
+
+        <p className="mt-1 text-sm text-muted-foreground">
+          Here&apos;s an overview of your campaigns.
+        </p>
+      </section>
+
+      {/* Overview cards */}
+
+      <section className="grid gap-4 sm:grid-cols-2">
+        <Card>
+          <CardContent className="flex items-center justify-between p-6">
+            <div className="space-y-1">
+              <p className="text-sm text-muted-foreground">
+                Created Campaigns
+              </p>
+              <p className="text-3xl font-semibold tracking-tight">12</p>
+              <p className="text-xs text-muted-foreground">
+                Campaigns you&apos;ve published
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-primary/10 p-3 text-primary">
+              <FolderKanban className="size-5" />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="flex items-center justify-between p-6">
+            <div className="space-y-1">
+              <p className="text-sm text-muted-foreground">
+                Joined Campaigns
+              </p>
+              <p className="text-3xl font-semibold tracking-tight">8</p>
+              <p className="text-xs text-muted-foreground">
+                Campaigns you&apos;re participating in
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-primary/10 p-3 text-primary">
+              <Users className="size-5" />
+            </div>
+          </CardContent>
+        </Card>
+      </section>
+
+
+      {/* Campaign tables */}
+      <section className="flex flex-col gap-6">
+        <CreatedCampaignsTable />
+        <JoinedCampaignsTable />
+      </section>
     </main>
   );
-}
+};
 
-export default page
+export default page;

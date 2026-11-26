@@ -2,9 +2,15 @@
 import { Button } from "./button";
 import { signInWithGoogle } from "@/features/auth/actions/sign-in-with-google";
 
-const GoogleSignupButton = () => {
+type GoogleSignupButtonProps = {
+  next?: string;
+};
+
+const GoogleSignupButton = ({ next }: GoogleSignupButtonProps) => {
   return (
     <form action={signInWithGoogle}>
+      {next && <input type="hidden" name="next" value={next} />}
+      
       <Button type="submit" variant="secondary" className="h-11 w-full border border-input bg-background text-foreground shadow-sm hover:bg-muted">
         <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#4285F4" d="M23.49 12.27c0-.82-.07-1.6-.2-2.36H12v4.47h6.47c-.28 1.5-1.13 2.77-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.74z" />
