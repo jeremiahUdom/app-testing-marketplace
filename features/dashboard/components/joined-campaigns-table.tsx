@@ -15,10 +15,23 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import Image from "next/image";
 
-const joinedCampaigns = [];
+type JoinedCampaign = {
+  campaign_id: string;
+  app_name: string;
+  app_icon_url: string | null;
+  campaign_status: string;
+  participation_status: string | null;
+};
 
-const JoinedCampaignsTable = () => {
+type JoinedCampaignsTableProps = {
+  campaigns: JoinedCampaign[];
+};
+
+const JoinedCampaignsTable = ({
+  campaigns,
+}: JoinedCampaignsTableProps) => {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
@@ -47,16 +60,35 @@ const JoinedCampaignsTable = () => {
 
             <TableBody>
               {
-                joinedCampaigns.length > 0 ? (
-                  joinedCampaigns.map((campaign) => (
-                    <TableRow key={campaign.id} className="group relative cursor-pointer hover:bg-muted/50 transition-colors">
-                      <TableCell className="font-medium">
-                        <Link
-                          href={`/dashboard/joined-campaigns/${campaign.id}`}
-                          className="after:absolute after:inset-0"
-                        >
-                          {campaign.app_name}
-                        </Link>
+                campaigns.length > 0 ? (
+                  campaigns.map((campaign) => (
+                    <TableRow key={campaign.campaign_id} className="group relative cursor-pointer hover:bg-muted/50 transition-colors">
+                      <TableCell>
+                        <div className="flex items-center gap-3">
+                          <div className="relative size-8 shrink-0 overflow-hidden rounded-full bg-muted">
+                            {campaign.app_icon_url ? (
+                              <Image
+                                src={campaign.app_icon_url}
+                                alt={`${campaign.app_name} app icon`}
+                                fill
+                                sizes="40px"
+                                className="object-cover"
+                                unoptimized
+                              />
+                            ) : (
+                              <div className="flex size-full items-center justify-center text-sm font-semibold text-muted-foreground">
+                                {campaign.app_name.charAt(0).toUpperCase()}
+                              </div>
+                            )}
+                          </div>
+
+                          <Link
+                            href={`/dashboard/joined-campaigns/${campaign.campaign_id}`}
+                            className="after:absolute after:inset-0"
+                          >
+                            {campaign.app_name}
+                          </Link>
+                        </div>
                       </TableCell>
 
                       <TableCell className="capitalize">

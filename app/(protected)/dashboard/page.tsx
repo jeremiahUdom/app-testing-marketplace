@@ -8,8 +8,19 @@ import {
 } from "lucide-react";
 import CreatedCampaignsTable from "@/features/dashboard/components/created-campaigns-table";
 import JoinedCampaignsTable from "@/features/dashboard/components/joined-campaigns-table";
+import { getDashboardCampaigns } from "@/features/dashboard/actions/get-dashboard-campaigns";
 
 const page = async () => {
+  const result = await getDashboardCampaigns();
+
+  const rpcCreatedCampaigns = result.campaigns.filter(
+    (campaign) => campaign.relationship === "created"
+  );
+
+  const rpcJoinedCampaigns = result.campaigns.filter(
+    (campaign) => campaign.relationship === "joined"
+  );
+
   return (
     <main className="space-y-8 p-6 md:p-8">
       {/* Welcome */}
@@ -32,7 +43,7 @@ const page = async () => {
               <p className="text-sm text-muted-foreground">
                 Created Campaigns
               </p>
-              <p className="text-3xl font-semibold tracking-tight">12</p>
+              <p className="text-3xl font-semibold tracking-tight">{rpcCreatedCampaigns.length}</p>
               <p className="text-xs text-muted-foreground">
                 Campaigns you&apos;ve published
               </p>
@@ -50,7 +61,7 @@ const page = async () => {
               <p className="text-sm text-muted-foreground">
                 Joined Campaigns
               </p>
-              <p className="text-3xl font-semibold tracking-tight">8</p>
+              <p className="text-3xl font-semibold tracking-tight">{rpcJoinedCampaigns.length}</p>
               <p className="text-xs text-muted-foreground">
                 Campaigns you&apos;re participating in
               </p>
@@ -66,8 +77,8 @@ const page = async () => {
 
       {/* Campaign tables */}
       <section className="flex flex-col gap-6">
-        <CreatedCampaignsTable />
-        <JoinedCampaignsTable />
+        <CreatedCampaignsTable campaigns={rpcCreatedCampaigns} />
+        <JoinedCampaignsTable campaigns={rpcJoinedCampaigns} />
       </section>
     </main>
   );
