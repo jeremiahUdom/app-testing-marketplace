@@ -4,9 +4,10 @@ import { createClient } from "@/lib/supabase/server";
 
 import React from "react";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/app-sidebar";
+import AppSidebar from "@/components/app-sidebar";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { Plus } from "lucide-react";
 
 const DashboardLayout = async ({
   children,
@@ -42,6 +43,7 @@ const DashboardLayout = async ({
               render={<Link href="/create-campaign" />}
               nativeButton={false}
             >
+              <Plus className="size-4" />
               Create Campaign
             </Button>
           </div>

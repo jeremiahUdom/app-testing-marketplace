@@ -1,14 +1,16 @@
 
 import React from "react";
 
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
+  ChevronRight,
   FolderKanban,
   Users,
 } from "lucide-react";
 import CreatedCampaignsTable from "@/features/dashboard/components/created-campaigns-table";
 import JoinedCampaignsTable from "@/features/dashboard/components/joined-campaigns-table";
 import { getDashboardCampaigns } from "@/features/dashboard/actions/get-dashboard-campaigns";
+import Link from "next/link";
 
 const page = async () => {
   const result = await getDashboardCampaigns();
@@ -77,7 +79,23 @@ const page = async () => {
 
       {/* Campaign tables */}
       <section className="flex flex-col gap-6">
-        <CreatedCampaignsTable campaigns={rpcCreatedCampaigns} />
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between">
+            <CardTitle className="text-base">Created Campaigns</CardTitle>
+
+            <Link 
+              href="/dashboard/campaigns?tab=created&filter=all" 
+              className="inline-flex items-center text-primary"
+            >
+              View all <ChevronRight className="ml-1 size-4" />
+            </Link>
+          </CardHeader>
+
+          <CardContent>
+            <CreatedCampaignsTable campaigns={rpcCreatedCampaigns} />
+          </CardContent>
+        </Card>
+
         <JoinedCampaignsTable campaigns={rpcJoinedCampaigns} />
       </section>
     </main>

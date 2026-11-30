@@ -37,10 +37,10 @@ type AppSidebarProps = {
   userEmail: string | null
 }
 
-export function AppSidebar({
+const AppSidebar = ({
   userImage,
   userEmail,
-}: AppSidebarProps) {
+}: AppSidebarProps) => {
   const pathname = usePathname()
   const hasAvatar = Boolean(userImage?.trim())
 

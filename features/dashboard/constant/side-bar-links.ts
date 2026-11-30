@@ -23,9 +23,9 @@ export const SIDEBAR_GROUPS = [
         icon: Search,
       },
       {
-        id: "my-campaigns",
-        title: "My Campaigns",
-        href: "/dashboard/campaigns?tab=created&filter=all",
+        id: "created-campaigns",
+        title: "Created Campaigns",
+        href: "/dashboard/created-campaigns",
         icon: FolderKanban,
       },
     ],
