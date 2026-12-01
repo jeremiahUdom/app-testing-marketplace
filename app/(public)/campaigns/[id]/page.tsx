@@ -13,6 +13,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { notFound } from "next/navigation"
 import { getCampaignById } from "@/features/campaigns/actions/get-campaign-by-id"
 import JoinCampaignForm from "@/features/campaigns/components/join-campaign-form"
+import CampaignDetailsError from "@/features/campaigns/components/campaign-details-error"
 
 type CampaignDetailsPageProps = {
   params: Promise<{ id: string }>
@@ -33,13 +34,7 @@ const CampaignDetailsPage = async ({
       notFound()
     }
 
-    return (
-      <main className="flex flex-1 items-center justify-center px-5 py-16">
-        <p className="text-sm text-destructive">
-          Unable to load this campaign. Please try again later.
-        </p>
-      </main>
-    )
+    return <CampaignDetailsError campaignId={id} />
   }
 
   const campaign = result.campaign

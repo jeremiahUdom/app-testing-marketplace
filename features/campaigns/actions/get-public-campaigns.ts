@@ -15,7 +15,7 @@ export const getPublicCampaigns = async (page = 1) => {
       totalPages: 0,
     }
   }
-
+  
   const cookieStore = await cookies()
   const supabase = createClient(cookieStore)
   

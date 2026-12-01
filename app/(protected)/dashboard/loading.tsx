@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const DashboardLoading = () => {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 p-6 md:p-8">
       {/* Welcome section */}
       <div className="space-y-2">
         <Skeleton className="h-7 w-48" />

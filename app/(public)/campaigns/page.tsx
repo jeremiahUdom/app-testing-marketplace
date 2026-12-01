@@ -29,6 +29,8 @@ const page = async () => {
         <BrowseCampaignList
           initialCampaigns={result.campaigns}
           totalPages={result.totalPages}
+          initialSuccess={result.success}
+          initialMessage={result.message}
         />
       )}
     </main>

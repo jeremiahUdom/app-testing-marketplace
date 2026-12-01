@@ -3,11 +3,9 @@ import CreatedCampaignsList from "@/features/dashboard/components/created-campai
 
 const CreatedCampaignsPage = async () => {
   const result = await getCreatedCampaigns();
-
-  console.log(result)
-
+  
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-8 p-6 md:p-8">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
           <h1 className="text-2xl font-semibold tracking-tight">
@@ -21,6 +19,7 @@ const CreatedCampaignsPage = async () => {
 
       <CreatedCampaignsList
         campaigns={result.campaigns}
+        success={result.success}
       />
     </div>
   );

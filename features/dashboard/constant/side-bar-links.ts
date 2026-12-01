@@ -1,8 +1,8 @@
-
 import {
   LayoutDashboard,
   Search,
   FolderKanban,
+  Users,
 } from "lucide-react";
 
 export const SIDEBAR_GROUPS = [
@@ -27,6 +27,12 @@ export const SIDEBAR_GROUPS = [
         title: "Created Campaigns",
         href: "/dashboard/created-campaigns",
         icon: FolderKanban,
+      },
+      {
+        id: "joined-campaigns",
+        title: "Joined Campaigns",
+        href: "/dashboard/joined-campaigns",
+        icon: Users,
       },
     ],
   },
