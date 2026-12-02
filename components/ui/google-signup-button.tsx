@@ -1,6 +1,6 @@
 
-import { Button } from "./button";
 import { signInWithGoogle } from "@/features/auth/actions/sign-in-with-google";
+import { Button } from "./button";
 
 type GoogleSignupButtonProps = {
   next?: string;

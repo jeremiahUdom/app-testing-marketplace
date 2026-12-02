@@ -2,7 +2,7 @@
 "use client"
 
 import AppLogo from "@/components/ui/AppLogo"
-import GoogleSignupButton from "@/components/ui/GoogleSignupButton"
+import GoogleSignupButton from "@/components/ui/google-signup-button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import PasswordField from "./password-field"
