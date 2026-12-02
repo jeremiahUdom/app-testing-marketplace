@@ -49,32 +49,41 @@ const JoinedCampaignDetailsPage = async ({
           label="Joined campaign"
         />
 
-        {campaign.campaign_status === "open" && (
-          <aside className="lg:sticky lg:top-6">
-            <Card className="border-primary/20 bg-primary/3 py-0 shadow-sm">
-              <CardContent className="p-5 sm:p-6">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                  <ExternalLink className="size-4" aria-hidden="true" />
-                </div>
+        <aside className="lg:sticky lg:top-6">
+          <Card className="border-primary/20 bg-primary/3 py-0 shadow-sm">
+            <CardContent className="p-5 sm:p-6">
+              <div className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                <ExternalLink className="size-4" aria-hidden="true" />
+              </div>
 
-                <h2 className="mt-5 text-lg font-semibold text-foreground">
-                  Ready to test?
-                </h2>
+              <h2 className="mt-5 text-lg font-semibold text-foreground">
+                Ready to test?
+              </h2>
 
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  Open the Google Play testing link to access the app and begin testing.
-                </p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Open the Google Play testing link to access the app and begin testing.
+              </p>
 
-                <div className="mt-6">
-                  <Button render={<Link href={campaign.testing_link} target="_blank" rel="noopener noreferrer" />} size="lg" className="w-full" nativeButton={false}>
-                    Open testing link
-                    <ExternalLink className="ml-2 size-4" aria-hidden="true" />
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </aside>
-        )}
+              <div className="mt-6">
+                <Button
+                  render={
+                    <Link
+                      href={campaign.testing_link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
+                  }
+                  size="lg"
+                  className="w-full"
+                  nativeButton={false}
+                >
+                  Open testing link
+                  <ExternalLink className="ml-2 size-4" aria-hidden="true" />
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </aside>
       </div>
 
       <CampaignInstructions instructions={campaign.instructions} />
