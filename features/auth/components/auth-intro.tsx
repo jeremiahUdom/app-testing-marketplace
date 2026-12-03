@@ -1,4 +1,4 @@
-import AppLogo from '@/components/ui/AppLogo'
+import AppLogo from '@/components/ui/app-logo'
 import { ShieldCheck, Sparkles } from 'lucide-react'
 import React from 'react'
 

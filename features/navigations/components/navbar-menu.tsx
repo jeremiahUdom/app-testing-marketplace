@@ -6,7 +6,6 @@ import Link from "next/link"
 import { Menu, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { navbarLinks } from "../constants/navbar-links"
 import ProfileMenu from "./profile-menu"
 
 type NavbarMenuProps = {
@@ -15,6 +14,11 @@ type NavbarMenuProps = {
     avatarUrl: string | null
   } | null
 }
+
+const navbarLinks = [
+  { href: "/", label: "Home" },
+  { href: "/campaigns", label: "Campaigns" },
+]
 
 const NavbarMenu = ({ profile }: NavbarMenuProps) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)

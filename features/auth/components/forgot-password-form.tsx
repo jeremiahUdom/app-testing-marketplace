@@ -4,7 +4,7 @@ import { useActionState } from "react"
 import Link from "next/link"
 
 import { forgotPassword, type ForgotPasswordState } from "@/features/auth/actions/forgot-password"
-import AppLogo from "@/components/ui/AppLogo"
+import AppLogo from "@/components/ui/app-logo"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"

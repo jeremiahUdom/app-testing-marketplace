@@ -1,7 +1,7 @@
 import React, { useActionState } from 'react'
 import PasswordField from "@/features/auth/components/password-field"
 import { updatePassword, UpdatePasswordState } from '../actions/update-password'
-import AppLogo from '@/components/ui/AppLogo'
+import AppLogo from '@/components/ui/app-logo'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
   

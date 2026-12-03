@@ -1,4 +1,4 @@
-import AppLogo from '@/components/ui/AppLogo'
+import AppLogo from '@/components/ui/app-logo'
 import React from 'react'
 import { ErrorContent } from '../constants/error-content'
 import { buttonVariants } from '@/components/ui/button'

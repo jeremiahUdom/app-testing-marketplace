@@ -28,7 +28,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import AppLogo from "./ui/AppLogo"
+import AppLogo from "./ui/app-logo"
 import { SIDEBAR_GROUPS } from "@/features/dashboard/constant/side-bar-links"
 import { logout } from "@/features/auth/actions/logout"
 

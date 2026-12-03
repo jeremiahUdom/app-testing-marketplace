@@ -1,11 +1,11 @@
-import Footer from "@/components/layout/Footer"
-import Navbar from "@/components/layout/Navbar"
+import Footer from "@/features/navigations/components/footer";
+import Navbar from "@/features/navigations/components/navbar";
 
-export default function CampaignsLayout({
+const CampaignsLayout = ({
   children,
 }: Readonly<{
   children: React.ReactNode;
-}>) {
+}>) => {
   return (
     <div className="flex min-h-screen flex-1 flex-col">
       <Navbar />
@@ -16,3 +16,5 @@ export default function CampaignsLayout({
     </div>
   )
 }
+
+export default CampaignsLayout
