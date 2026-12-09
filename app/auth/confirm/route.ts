@@ -8,8 +8,6 @@ import { redirect } from "next/navigation";
 import { confirmationSchema } from "@/features/auth/schemas/auth-parameters-schema";
 
 export const redirectToRoutes = {
-  signup: "/dashboard",
-  email: "/dashboard",
   recovery: "/reset-password",
 } satisfies Partial<Record<EmailOtpType, string>>;
 

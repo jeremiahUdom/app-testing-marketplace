@@ -14,7 +14,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
-import { updateCampaignParticipation } from "../actions/update-participation"
+import { updateCampaignParticipation } from "../actions/update-campaign-participation"
 import { joinCampaign } from "@/features/campaigns/actions/join-campaign"
 import type { JoinCampaignState } from "@/features/campaigns/types/join-campaign-state"
 

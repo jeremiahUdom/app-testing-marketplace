@@ -48,7 +48,6 @@ export async function updateSession(request: NextRequest) {
     "/signup",
     "/forgot-password",
     "/reset-password",
-    "/resend-confirmation",
     "/auth",
     "/campaigns",
   ];

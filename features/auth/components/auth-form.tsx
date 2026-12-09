@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { useActionState } from "react"
 import { signup } from "@/features/auth/actions/signup"
-import EmailConfirmationMessage from "./email-confirmation-message"
 import { login } from "../actions/login"
 
 const initialState = {
@@ -20,7 +19,7 @@ const initialState = {
 const content = {
   login: {
     title: "Welcome back",
-    description: "Sign in to manage your testing campaigns and feedback.",
+    description: "Sign in to manage your testing campaigns and participation.",
     submitLabel: "Sign in",
     prompt: "New to Testas?",
     promptLink: "Create an account",
@@ -28,7 +27,7 @@ const content = {
   },
   signup: {
     title: "Create your account",
-    description: "Start collecting the feedback that moves your app forward.",
+    description: "Join TMA and connect with Android app testing campaigns.",
     submitLabel: "Create account",
     prompt: "Already have an account?",
     promptLink: "Sign in",
@@ -80,130 +79,114 @@ const AuthForm = ({
         </div>
 
         <div className="mt-8 space-y-6">
-          {isSignup && state.status === "success" ? (
-            <EmailConfirmationMessage />
-          ) : (
-            <>
-              <GoogleSignupButton next={isSignup ? undefined : next} />
+          <>
+            <GoogleSignupButton next={next} />
 
-              <div className="flex items-center gap-3" aria-hidden="true">
-                <div className="h-px flex-1 bg-border" />
-                <span className="text-xs font-medium text-muted-foreground">
-                  OR CONTINUE WITH EMAIL
-                </span>
-                <div className="h-px flex-1 bg-border" />
-              </div>
+            <div className="flex items-center gap-3" aria-hidden="true">
+              <div className="h-px flex-1 bg-border" />
+              <span className="text-xs font-medium text-muted-foreground">
+                OR CONTINUE WITH EMAIL
+              </span>
+              <div className="h-px flex-1 bg-border" />
+            </div>
 
-              <form action={formAction} className="space-y-5">
-                {!isSignup && next && (
-                  <input
-                    type="hidden"
-                    name="next"
-                    value={next}
-                  />
-                )}
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email address</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    placeholder="you@company.com"
-                    className="h-11"
-                    required
-                    aria-invalid={!!state.errors?.email}
-                    aria-describedby={
-                      state.errors?.email ? "email-error" : undefined
-                    }
-                  />
+            <form action={formAction} className="space-y-5">
+              {!isSignup && next && (
+                <input
+                  type="hidden"
+                  name="next"
+                  value={next}
+                />
+              )}
+              <div className="space-y-2">
+                <Label htmlFor="email">Email address</Label>
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  placeholder="you@company.com"
+                  className="h-11"
+                  required
+                  aria-invalid={!!state.errors?.email}
+                  aria-describedby={
+                    state.errors?.email ? "email-error" : undefined
+                  }
+                />
 
-                  {state.errors?.email && (
-                    <p
-                      id="email-error"
-                      className="text-xs text-destructive"
-                      role="alert"
-                    >
-                      {state.errors.email}
-                    </p>
-                  )}
-                </div>
-
-                <div className="space-y-3">
-                  <PasswordField
-                    id="password"
-                    name="password"
-                    label="Password"
-                    autoComplete={
-                      isSignup ? "new-password" : "current-password"
-                    }
-                    error={state.errors?.password}
-                  />
-
-                  {isSignup && (
-                    <div className="space-y-2 text-xs text-muted-foreground">
-                      <p className="font-medium">
-                        Password requirements
-                      </p>
-
-                      <ul className="space-y-1">
-                        <li>At least 8 characters</li>
-                        <li>One lowercase letter (a-z)</li>
-                        <li>One uppercase letter (A-Z)</li>
-                        <li>One number (0-9)</li>
-                        <li>One special character (!@#$...)</li>
-                      </ul>
-                    </div>
-                  )}
-                </div>
-
-                {!isSignup && (
-                  <div className="flex justify-end">
-                    <Link
-                      href="/forgot-password"
-                      className="text-sm font-medium text-primary underline-offset-4 hover:underline"
-                    >
-                      Forgot password?
-                    </Link>
-                  </div>
-                )}
-
-                {state.status === "error" && state.message && (
-                  <p className="text-sm text-destructive" role="alert">
-                    {state.message}
+                {state.errors?.email && (
+                  <p
+                    id="email-error"
+                    className="text-xs text-destructive"
+                    role="alert"
+                  >
+                    {state.errors.email}
                   </p>
                 )}
+              </div>
 
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="h-11 w-full"
-                  disabled={isPending}
-                  aria-busy={isPending}
-                >
-                  {isPending
-                    ? isSignup
-                      ? "Creating account..."
-                      : "Signing in..."
-                    : screenContent.submitLabel}
-                </Button>
-              </form>
-            </>
-          )}
+              <div className="space-y-3">
+                <PasswordField
+                  id="password"
+                  name="password"
+                  label="Password"
+                  autoComplete={
+                    isSignup ? "new-password" : "current-password"
+                  }
+                  error={state.errors?.password}
+                />
+
+                {isSignup && (
+                  <div className="space-y-2 text-xs text-muted-foreground">
+                    <p className="font-medium">
+                      Password requirements
+                    </p>
+
+                    <ul className="space-y-1">
+                      <li>At least 8 characters</li>
+                      <li>One lowercase letter (a-z)</li>
+                      <li>One uppercase letter (A-Z)</li>
+                      <li>One number (0-9)</li>
+                      <li>One special character (!@#$...)</li>
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              {!isSignup && (
+                <div className="flex justify-end">
+                  <Link
+                    href="/forgot-password"
+                    className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    Forgot password?
+                  </Link>
+                </div>
+              )}
+
+              {state.status === "error" && state.message && (
+                <p className="text-sm text-destructive" role="alert">
+                  {state.message}
+                </p>
+              )}
+
+              <Button
+                type="submit"
+                size="lg"
+                className="h-11 w-full"
+                disabled={isPending}
+                aria-busy={isPending}
+              >
+                {isPending
+                  ? isSignup
+                    ? "Creating account..."
+                    : "Signing in..."
+                  : screenContent.submitLabel}
+              </Button>
+            </form>
+          </>
         </div>
-
-        {!isSignup && (
-          <p className="mt-6 text-center text-xs leading-5 text-muted-foreground">
-            Recently created an account? Make sure you&apos;ve confirmed your email.{" "}
-            <Link
-              href="/resend-confirmation"
-              className="font-medium text-primary underline-offset-4 hover:underline"
-            >
-              Resend confirmation email
-            </Link>
-          </p>
-        )}
 
         <p className="mt-8 text-center text-sm text-muted-foreground">
           {screenContent.prompt}{" "}
