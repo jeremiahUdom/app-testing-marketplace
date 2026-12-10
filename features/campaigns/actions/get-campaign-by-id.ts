@@ -34,6 +34,7 @@ export const getCampaignById = async (campaignId: string) => {
         .from("campaigns")
         .select("id")
         .eq("id", parsedData.data.campaignId)
+        .eq("owner_id", user.id)
         .maybeSingle(),
 
       supabase
@@ -66,6 +67,7 @@ export const getCampaignById = async (campaignId: string) => {
     .select("id, app_name, app_icon_url, description, instructions")
     .eq("id", parsedData.data.campaignId)
     .maybeSingle()
+
 
   if (error) {
     console.error("Failed to fetch campaign:", error)

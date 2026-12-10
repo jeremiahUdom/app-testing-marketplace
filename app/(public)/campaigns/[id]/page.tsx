@@ -1,8 +1,6 @@
 import Link from "next/link"
 import {
   ArrowLeft,
-  Check,
-  ClipboardCheck,
   Play,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"

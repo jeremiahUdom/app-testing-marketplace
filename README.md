@@ -26,13 +26,9 @@ Developers can publish testing campaigns for their Android applications, while t
 - **Database:** PostgreSQL
 - **File Storage:** Supabase Storage
 
-## Screenshots
-
-Screenshots will be added here.
-
 ## Project Documentation
 
-Technical documentation covering the application's architecture, database, authentication, security policies, storage, and server-side operations can be found in the [`docs`](./docs) directory.
+Technical documentation covering authentication, database design, Row Level Security (RLS), storage, and server-side operations can be found in the [`docs`](./docs) directory.
 
 ## Getting Started
 
@@ -44,7 +40,7 @@ Technical documentation covering the application's architecture, database, authe
 
 ### Installation
 
-1. Clone the repository.
+1. Clone the repository and navigate into the project directory.
 
 2. Install dependencies:
 
@@ -57,7 +53,7 @@ Technical documentation covering the application's architecture, database, authe
    ```env
    NEXT_PUBLIC_SUPABASE_URL=
    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
-   NEXT_PUBLIC_BASE_URL=
+   NEXT_PUBLIC_BASE_URL=http://localhost:3000
    ```
 
 4. Start the development server:
@@ -67,3 +63,18 @@ Technical documentation covering the application's architecture, database, authe
    ```
 
 5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Project Structure
+
+```text
+app/          # Application routes and layouts
+components/   # Shared UI components
+features/     # Feature-specific components, actions, and schemas
+hooks/        # Custom React hooks
+lib/          # Shared libraries and utilities
+public/       # Static assets
+services/     # Application services
+supabase/     # Supabase configuration and migrations
+types/        # TypeScript types
+docs/         # Project documentation
+```

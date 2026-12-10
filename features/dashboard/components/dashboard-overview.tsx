@@ -152,7 +152,7 @@ const DashboardOverview = ({
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="text-base">Created Campaigns</CardTitle>
             <Link
-              href="/dashboard/campaigns?tab=created&filter=all"
+              href="/dashboard/created-campaigns"
               className="inline-flex items-center text-primary"
             >
               View all <ChevronRight className="ml-1 size-4" />
@@ -167,7 +167,7 @@ const DashboardOverview = ({
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="text-base">Joined Campaigns</CardTitle>
             <Link
-              href="/dashboard/campaigns?tab=joined&filter=all"
+              href="/dashboard/joined-campaigns"
               className="inline-flex items-center text-primary"
             >
               View all <ChevronRight className="ml-1 size-4" />
