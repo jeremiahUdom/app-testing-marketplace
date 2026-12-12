@@ -1,34 +1,24 @@
 # TMA — Testers Marketplace
 
-TMA is a platform that connects Android app developers with testers.
-
-Developers can publish testing campaigns for their Android applications, while testers can discover available campaigns and join them. Campaign owners can then access the email addresses of participating testers to coordinate testing through Google Play.
+TMA is a marketplace that connects Android app developers with testers. Developers can publish testing campaigns, while testers can discover available campaigns and join them.
 
 ## Features
 
-- **Authentication:** Sign up and log in using email and password or Google.
-- **Campaign Discovery:** Browse available Android app testing campaigns.
-- **Campaign Management:** Create, edit, close, and reopen campaigns.
-- **Campaign Participation:** Join campaigns and manage participation status.
-- **Tester Management:** View participating testers and access their email addresses.
-- **Campaign Icons:** Upload and display application icons.
-- **Dashboard:** Manage created campaigns and track joined campaigns.
+- **Campaign publishing:** Create, edit, close, and reopen testing campaigns.
+- **Campaign discovery:** Browse available campaigns and view campaign details.
+- **Campaign participation:** Join campaigns, leave them, and mark participation as completed.
+- **Tester management:** Campaign owners can view participating testers and their email addresses.
+- **Authentication:** Sign up and log in using email/password or Google.
 
 ## Tech Stack
 
-- **Framework:** Next.js
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS
-- **UI Components:** shadcn/ui
-- **Icons:** Lucide
-- **Backend and Database:** Supabase
-- **Authentication:** Supabase Auth
-- **Database:** PostgreSQL
-- **File Storage:** Supabase Storage
-
-## Project Documentation
-
-Technical documentation covering authentication, database design, Row Level Security (RLS), storage, and server-side operations can be found in the [`docs`](./docs) directory.
+- Next.js
+- TypeScript
+- Supabase (Auth, PostgreSQL, and Storage)
+- Tailwind CSS
+- shadcn/ui
+- Zod
+- Lucide React
 
 ## Getting Started
 
@@ -40,41 +30,44 @@ Technical documentation covering authentication, database design, Row Level Secu
 
 ### Installation
 
-1. Clone the repository and navigate into the project directory.
+Clone the repository:
 
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Create a `.env.local` file in the project root and add the following environment variables:
-
-   ```env
-   NEXT_PUBLIC_SUPABASE_URL=
-   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
-   NEXT_PUBLIC_BASE_URL=http://localhost:3000
-   ```
-
-4. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## Project Structure
-
-```text
-app/          # Application routes and layouts
-components/   # Shared UI components
-features/     # Feature-specific components, actions, and schemas
-hooks/        # Custom React hooks
-lib/          # Shared libraries and utilities
-public/       # Static assets
-services/     # Application services
-supabase/     # Supabase configuration and migrations
-types/        # TypeScript types
-docs/         # Project documentation
+```bash
+git clone https://github.com/jeremiahUdom/Testas.git
+cd Testas
 ```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+### Environment Variables
+
+Create a `.env.local` file in the project root:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+```
+
+Get the Supabase URL and publishable key from your Supabase project's API settings.
+
+### Run Locally
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Documentation
+
+Project documentation is available in the [`docs`](./docs) directory:
+
+- [Overview](./docs/overview.md)
+- [Authentication](./docs/authentication.md)
+- [Database](./docs/database.md)
+- [Setup Guide](./docs/setup.md)

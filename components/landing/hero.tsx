@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowUpRight, ClipboardList, Search, Smartphone } from "lucide-react"
+import { ArrowUpRight, Search, Smartphone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const Hero = () => {

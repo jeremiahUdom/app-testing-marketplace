@@ -2,9 +2,9 @@
 
 ## 1. Overview
 
-TMA uses PostgreSQL through Supabase as its relational database.
+TMA uses PostgreSQL through Supabase to store user profiles, campaigns, and campaign memberships.
 
-The database stores user profiles, campaigns, and campaign memberships. It also uses database functions, triggers, and views to support application operations.
+The database also contains custom functions, triggers, views, and Row Level Security policies that support the application's operations and access rules.
 
 ## 2. Entity Relationship Diagram
 
@@ -49,178 +49,208 @@ erDiagram
 
 ## 3. Tables
 
-### 3.1 Profiles
+### profiles
 
-Stores application-specific information about registered users. Each profile corresponds to a user in Supabase Authentication.
+Stores the profile information associated with each authenticated user.
 
-| Column | Type | Nullable | Default |
-|---|---|---|---|
-| id | UUID | No | — |
-| display_name | TEXT | Yes | — |
-| email | TEXT | No | — |
-| avatar_url | TEXT | Yes | — |
-| created_at | TIMESTAMPTZ | No | NOW() |
-| updated_at | TIMESTAMPTZ | No | NOW() |
+| Column | Type | Description |
+|---|---|---|
+| id | UUID | Primary key referencing `auth.users.id` |
+| display_name | TEXT | User's display name |
+| email | TEXT | User's email address |
+| avatar_url | TEXT | Profile image URL |
+| created_at | TIMESTAMPTZ | Creation timestamp |
+| updated_at | TIMESTAMPTZ | Last update timestamp |
 
-**Constraints:**
-- `id` is the primary key.
-- `id` references `auth.users(id)`.
-- Deleting an authentication user automatically deletes their profile through `ON DELETE CASCADE`.
+The profile ID uses the same UUID as the corresponding Supabase Auth user. Deleting an Auth user also deletes their profile.
 
-### 3.2 Campaigns
+### campaigns
 
-Stores testing campaigns published by users.
+Stores campaigns created by users.
 
-| Column | Type | Nullable | Default |
-|---|---|---|---|
-| id | UUID | No | gen_random_uuid() |
-| owner_id | UUID | No | — |
-| app_name | TEXT | No | — |
-| app_icon_url | TEXT | Yes | — |
-| description | TEXT | No | — |
-| instructions | TEXT[] | No | — |
-| testing_link | TEXT | No | — |
-| contact_email | TEXT | No | — |
-| status | campaign_status | No | open |
-| created_at | TIMESTAMPTZ | No | NOW() |
-| updated_at | TIMESTAMPTZ | No | NOW() |
+| Column | Type | Description |
+|---|---|---|
+| id | UUID | Primary key |
+| owner_id | UUID | References `profiles.id` |
+| app_name | TEXT | Application name |
+| app_icon_url | TEXT | Application icon URL |
+| description | TEXT | Campaign description |
+| instructions | TEXT[] | Testing instructions |
+| testing_link | TEXT | Link to the application |
+| contact_email | TEXT | Campaign contact email |
+| status | campaign_status | Campaign status |
+| created_at | TIMESTAMPTZ | Creation timestamp |
+| updated_at | TIMESTAMPTZ | Last update timestamp |
 
-**Constraints:**
-- `id` is the primary key.
-- `owner_id` references `profiles(id)`.
-- Deleting a profile automatically deletes campaigns owned by that profile.
-- `app_name` cannot be empty or contain only whitespace.
-- `description` cannot be empty or contain only whitespace.
-- `instructions` must contain at least one item, and no item can be an empty string.
+Constraints:
+- Campaign names and descriptions cannot be blank.
+- Instructions must contain at least one non-empty item.
+- Deleting a profile deletes campaigns owned by that profile.
 
-### 3.3 Campaign Members
+### campaign_members
 
-Stores users' participation in campaigns. It connects profiles to campaigns through a many-to-many relationship.
+Records users participating in campaigns.
 
-| Column | Type | Nullable | Default |
-|---|---|---|---|
-| id | UUID | No | gen_random_uuid() |
-| campaign_id | UUID | No | — |
-| user_id | UUID | No | — |
-| joined_at | TIMESTAMPTZ | No | NOW() |
-| participation_status | participation_status | No | joined |
-| updated_at | TIMESTAMPTZ | No | NOW() |
+| Column | Type | Description |
+|---|---|---|
+| id | UUID | Primary key |
+| campaign_id | UUID | References `campaigns.id` |
+| user_id | UUID | References `profiles.id` |
+| joined_at | TIMESTAMPTZ | Membership creation timestamp |
+| participation_status | participation_status | Current participation status |
+| updated_at | TIMESTAMPTZ | Last update timestamp |
 
-**Constraints:**
-- `id` is the primary key.
-- `campaign_id` references `campaigns(id)`.
-- `user_id` references `profiles(id)`.
-- The combination of `campaign_id` and `user_id` must be unique.
-- Deleting a campaign or profile automatically deletes its associated membership records.
+A unique constraint on `(campaign_id, user_id)` ensures that a user has only one membership record per campaign.
 
-## 4. Relationships
+Deleting a campaign or profile also deletes the associated membership records.
 
-- **Profiles and Campaigns:** One-to-many. A profile can own multiple campaigns, while each campaign has one owner.
-- **Profiles and Campaign Members:** One-to-many. A profile can have multiple campaign membership records.
-- **Campaigns and Campaign Members:** One-to-many. A campaign can have multiple members.
-
-`campaign_members` acts as the junction table connecting profiles and campaigns, implementing a many-to-many participation relationship.
-
-## 5. Enums
+## 4. Enums
 
 ### campaign_status
 
-Used by `campaigns.status`.
-
-| Value | Description |
-|---|---|
-| `open` | Campaign is open for participation. |
-| `closed` | Campaign is closed to new participation. |
-
-Default: `open`.
+- `open`
+- `closed`
 
 ### participation_status
 
-Used by `campaign_members.participation_status`.
+- `joined`
+- `completed`
+- `left`
 
-| Value | Description |
-|---|---|
-| `joined` | User has joined the campaign. |
-| `completed` | User has completed participation. |
-| `left` | User has left the campaign. |
+## 5. Database Functions
 
-Default: `joined`.
+TMA uses PostgreSQL functions for operations that require database-side logic or controlled access to related records.
 
-## 6. Database Functions
-
-### Application RPC Functions
+### Campaign operations
 
 | Function | Purpose |
 |---|---|
-| `join_campaign()` | Allows authenticated users to join or rejoin an open campaign while preventing owners from joining their own campaigns. |
-| `get_dashboard_campaigns()` | Retrieves created and joined campaigns for the user's dashboard, including campaign and tester counts. |
-| `get_created_campaigns()` | Retrieves campaigns owned by the authenticated user, including tester counts. |
-| `get_joined_campaigns()` | Retrieves campaigns the authenticated user has joined and their participation statuses. |
-| `get_created_campaign_members()` | Retrieves testers and their email addresses for a campaign owned by the authenticated user. |
-| `get_joined_campaign_details()` | Retrieves details of a campaign the authenticated user has joined. |
-| `update_campaign_participation()` | Updates the authenticated user's participation status to completed or left. |
+| `join_campaign(p_campaign_id)` | Joins an open campaign or reactivates a previously left membership. Prevents owners from joining their own campaigns. |
+| `update_campaign_participation(p_campaign_id, p_status)` | Allows a member to change their participation from `joined` to `completed` or `left`. |
+| `get_created_campaigns()` | Retrieves campaigns owned by the current user, including the number of currently joined testers. |
+| `get_joined_campaigns()` | Retrieves campaigns associated with the current user's membership records. |
+| `get_dashboard_campaigns()` | Retrieves the user's created and joined campaigns, including campaign counts and tester counts. |
+| `get_created_campaign_members(p_campaign_id)` | Retrieves tester information, including email addresses, for a campaign owned by the current user. |
+| `get_joined_campaign_details(p_campaign_id)` | Retrieves campaign details for a user with a membership record. |
 
-### Trigger Functions
+Additional behaviour:
+
+- `join_campaign` allows rejoining only when the existing membership status is `left`. Existing `joined` or `completed` memberships are not reactivated.
+- `update_campaign_participation` only updates memberships currently marked `joined`.
+- Dashboard campaign lists are limited to the five most recent campaigns in each category. The total counts are calculated separately.
+- Tester counts include only memberships with the `joined` status.
+- Membership retrieval functions can also return records marked `completed` or `left`.
+
+### Trigger functions
 
 | Function | Purpose |
 |---|---|
-| `handle_new_user()` | Creates a profile when a new Supabase Auth user is registered. |
-| `handle_updated_at()` | Automatically updates the `updated_at` timestamp when a record is modified. |
+| `handle_new_user()` | Creates a profile when a new Supabase Auth user is inserted. |
+| `handle_updated_at()` | Updates the `updated_at` timestamp whenever a record is modified. |
+| `rls_auto_enable()` | Automatically enables RLS on newly created tables in the `public` schema. |
 
-## 7. Triggers and Automation
+## 6. Triggers and Automation
 
-### Profile Creation
+### Profile creation
 
-The `on_auth_user_created` trigger executes `handle_new_user()` after a new record is inserted into `auth.users`.
+The `on_auth_user_created` trigger runs after a new record is inserted into `auth.users`.
 
-It creates a corresponding record in `public.profiles`, using the authentication user's ID, email, and available metadata.
+It executes `handle_new_user()`, which creates the corresponding profile using the Auth user's UUID, email, and available metadata.
 
-### Automatic Timestamp Updates
+This applies to both email/password and Google signups.
 
-The `handle_updated_at()` function updates the `updated_at` column before a record is updated.
+### Updated timestamps
 
-It is attached to all three application tables:
+The following triggers execute `handle_updated_at()` before updates:
 
-| Table | Trigger |
-|---|---|
-| profiles | `set_profiles_updated_at` |
-| campaigns | `set_campaigns_updated_at` |
-| campaign_members | `set_campaign_members_updated_at` |
+- `set_profiles_updated_at`
+- `set_campaigns_updated_at`
+- `set_campaign_members_updated_at`
 
-### Row Level Security (RLS)
+### Automatic RLS enablement
 
-Row Level Security is enabled on all three application tables:
+TMA has a custom event trigger named `ensure_rls`, which executes `rls_auto_enable()` after relevant DDL commands.
 
-- `profiles`
-- `campaigns`
-- `campaign_members`
+When a new table is created in the `public` schema, the function automatically enables RLS on that table. Policies must still be defined separately.
 
-RLS controls how users access and modify database records. The policies define which operations each user is permitted to perform.
+## 7. Row Level Security
 
-See [Row Level Security](./rls.md) for the policies and access rules.
+RLS is enabled on `profiles`, `campaigns`, and `campaign_members`.
+
+The policies define the following access rules.
+
+### profiles
+
+- Users can read their own profile.
+- Users can update their own profile.
+- There are no direct public read, insert, or delete policies.
+
+### campaigns
+
+- Anyone, including unauthenticated visitors, can read open campaigns.
+- Authenticated owners can read their own campaigns, including closed campaigns.
+- Authenticated users can create campaigns only when `owner_id` matches their authenticated user ID.
+- Only campaign owners can update their campaigns.
+- There is no direct delete policy.
+
+### campaign_members
+
+- Users can read their own membership records.
+- Direct inserts, updates, and deletes are not permitted through table policies.
+- Membership changes are handled through the database functions `join_campaign` and `update_campaign_participation`.
 
 ## 8. Database Views
 
-The database contains two views used to expose public campaign information to the application.
+TMA uses two public views to expose campaign information without exposing the full campaigns table.
 
 Both views:
-- Return only campaigns with `open` status.
-- Use `security_invoker = true`, meaning underlying permissions and RLS policies are evaluated using the querying user's privileges.
+- Return only campaigns with `status = 'open'`.
+- Use `security_invoker=true`.
+- Exclude sensitive campaign fields such as `owner_id`, `testing_link`, and `contact_email`.
 
 ### public_campaigns
 
-Exposes basic information about open campaigns.
+Exposes:
 
-**Columns:** `id`, `app_name`, `app_icon_url`, `description`, `created_at`.
+- `id`
+- `app_name`
+- `app_icon_url`
+- `description`
+- `created_at`
 
-**Usage:** Used on the campaign browsing page (`/campaigns`) to display the list of available campaigns.
+Used to retrieve campaign information for the public campaign listing.
 
 ### public_campaign_details
 
-Exposes additional information about open campaigns.
+Exposes the same fields as `public_campaigns`, with the addition of:
 
-**Columns:** `id`, `app_name`, `app_icon_url`, `description`, `instructions`, `created_at`.
+- `instructions`
 
-**Usage:** Used on the individual campaign details page (`/campaigns/[id]`) to display campaign information, including testing instructions.
+Used to retrieve the public details of an open campaign.
 
-The detailed view includes campaign instructions, while the listing view does not.
+## 9. Supabase Storage
+
+TMA uses Supabase Storage to store campaign application icons.
+
+### campaign-icons bucket
+
+| Setting | Value |
+|---|---|
+| Bucket name | `campaign-icons` |
+| Public | Yes |
+| Maximum file size | 2 MB |
+| Allowed formats | PNG, JPEG, WebP |
+
+### File organisation
+
+Campaign icons are stored using the campaign ID:
+
+```text
+campaign-icons/{campaign.id}/icon.png
+```
+
+### Access rules
+
+- Campaign icons can be retrieved publicly through their object URLs.
+- Uploading, updating, and deleting campaign icons are restricted to the campaign owner.
+- Storage policies control write access independently of public image retrieval.

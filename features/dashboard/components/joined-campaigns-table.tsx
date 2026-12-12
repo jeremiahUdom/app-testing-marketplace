@@ -2,12 +2,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
   Table,
   TableBody,
   TableCell,
