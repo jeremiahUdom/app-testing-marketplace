@@ -1,0 +1,2 @@
+ALTER TABLE public.campaigns
+ADD COLUMN is_demo BOOLEAN NOT NULL DEFAULT FALSE;

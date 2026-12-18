@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState } from "react"
@@ -5,6 +6,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Boxes } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
 import {
   Card,
   CardContent,
@@ -18,13 +20,14 @@ export type BrowseCampaign = {
   appName: string
   description: string
   appIconUrl: string | null
+  isDemo: boolean | null
 }
 
 type BrowseCampaignCardProps = {
   campaign: BrowseCampaign
 }
 
-export default function BrowseCampaignCard({ campaign }: BrowseCampaignCardProps) {
+const BrowseCampaignCard = ({ campaign }: BrowseCampaignCardProps) => {
   const [imageFailed, setImageFailed] = useState(false)
   const showFallback = !campaign.appIconUrl || imageFailed
   const imageSrc = campaign.appIconUrl ?? ""
@@ -46,9 +49,18 @@ export default function BrowseCampaignCard({ campaign }: BrowseCampaignCardProps
             />
           )}
         </div>
-        <CardTitle className="line-clamp-2 min-h-10 text-base leading-5">
-          {campaign.appName}
-        </CardTitle>
+
+        <div className="flex items-start justify-between gap-2">
+          <CardTitle className="line-clamp-2 min-h-10 text-base leading-5">
+            {campaign.appName}
+          </CardTitle>
+
+          {campaign.isDemo && (
+            <Badge variant="secondary" className="shrink-0">
+              Demo
+            </Badge>
+          )}
+        </div>
       </CardHeader>
 
       <CardContent className="flex-1 px-5">
@@ -71,3 +83,5 @@ export default function BrowseCampaignCard({ campaign }: BrowseCampaignCardProps
     </Card>
   )
 }
+
+export default BrowseCampaignCard

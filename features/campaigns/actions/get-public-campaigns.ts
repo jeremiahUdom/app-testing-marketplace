@@ -1,3 +1,4 @@
+
 "use server"
 
 import { cookies } from "next/headers"
@@ -15,16 +16,16 @@ export const getPublicCampaigns = async (page = 1) => {
       totalPages: 0,
     }
   }
-  
+
   const cookieStore = await cookies()
   const supabase = createClient(cookieStore)
-  
+
   const from = (page - 1) * PAGE_SIZE
   const to = from + PAGE_SIZE - 1
 
   const { data, count, error } = await supabase
     .from("public_campaigns")
-    .select("id, app_name, app_icon_url, description", {
+    .select("id, app_name, app_icon_url, description, is_demo", {
       count: "exact",
     })
     .order("created_at", { ascending: false })
@@ -58,6 +59,7 @@ export const getPublicCampaigns = async (page = 1) => {
         appName: campaign.app_name,
         appIconUrl: campaign.app_icon_url,
         description: campaign.description,
+        isDemo: campaign.is_demo,
       },
     ]
   })

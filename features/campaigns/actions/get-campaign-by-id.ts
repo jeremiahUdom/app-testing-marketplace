@@ -64,7 +64,7 @@ export const getCampaignById = async (campaignId: string) => {
 
   const { data, error } = await supabase
     .from("public_campaign_details")
-    .select("id, app_name, app_icon_url, description, instructions")
+    .select("id, app_name, app_icon_url, description, instructions, is_demo")
     .eq("id", parsedData.data.campaignId)
     .maybeSingle()
 
@@ -104,6 +104,7 @@ export const getCampaignById = async (campaignId: string) => {
       appIconUrl: data.app_icon_url,
       description: data.description,
       instructions: data.instructions ?? [],
+      isDemo: data.is_demo,
       isOwner,
       hasJoined,
     },

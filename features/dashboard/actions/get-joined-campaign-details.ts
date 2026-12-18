@@ -14,6 +14,7 @@ type JoinedCampaignDetails = {
   contact_email: string
   campaign_status: "open" | "closed"
   participation_status: "joined" | "completed" | "left"
+  is_demo: boolean
 }
 
 export const getJoinedCampaignDetails = async (campaignId: string) => {

@@ -41,6 +41,17 @@ const JoinedCampaignDetailsPage = async ({
 
   return (
     <main className="mx-auto my-0 flex w-full max-w-6xl flex-1 flex-col space-y-6 p-6 md:p-8">
+      {campaign.is_demo && (
+        <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-4 py-3">
+          <p className="text-sm font-medium text-foreground">
+            Demo campaign
+          </p>
+          <p className="mt-1 text-sm leading-5 text-muted-foreground">
+            This is a sample campaign created to demonstrate how the platform works.
+            You can explore its details and participate, but it is not a real testing opportunity.
+          </p>
+        </div>
+      )}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         <CampaignOverview
           appName={campaign.app_name}
