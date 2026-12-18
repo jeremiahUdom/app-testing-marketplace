@@ -1,6 +1,6 @@
 # TMA — Testers Marketplace
 
-TMA is a marketplace that connects Android app developers with testers. Developers can publish testing campaigns, while testers can discover available campaigns and join them.
+TMA (Testing Marketplace for Applications) is a marketplace that connects app developers with testers. Developers can publish testing campaigns, while testers can discover available campaigns and join them.
 
 # TMA — Testers Marketplace
 
