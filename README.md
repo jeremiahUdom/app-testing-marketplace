@@ -2,6 +2,10 @@
 
 TMA is a marketplace that connects Android app developers with testers. Developers can publish testing campaigns, while testers can discover available campaigns and join them.
 
+# TMA — Testers Marketplace
+
+**Live application:** https://app-testing-marketplace.vercel.app/
+
 ## Features
 
 - **Campaign publishing:** Create, edit, close, and reopen testing campaigns.
